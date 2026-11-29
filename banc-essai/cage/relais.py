@@ -6,7 +6,8 @@ Unix montées dans la cage :
     exterieur SOCKET HOTE:PORT              hors cage : socket Unix -> service TCP local
     filtre SOCKET JOURNAL DOMAINE[,...] [QUOTA]
                                             hors cage : mandataire HTTP CONNECT, domaines autorisés
-                                            seulement (« .hf.co » : sous-domaines), volume plafonné
+                                            seulement (« .exemple.org » : sous-domaines compris ;
+                                            « hote:8443 » : autre port que 443), volume plafonné
     interieur PORT SOCKET                   dans la cage : 127.0.0.1:PORT -> socket Unix
 
 Le filtre journalise chaque demande (heure, domaine, port, accepté ou refusé) et chaque tunnel
@@ -73,18 +74,32 @@ def interieur(port, socket):
     asyncio.run(main())
 
 
-def autorise(hote, motifs):
-    """Domaine exact, ou sous-domaine d'un motif commençant par un point (« .hf.co »)."""
+def correspond(hote, motif):
+    """Domaine exact, ou sous-domaine d'un motif commençant par un point (« .exemple.org »)."""
+    return hote == motif or (motif.startswith(".") and (hote.endswith(motif) or hote == motif[1:]))
+
+
+def autorise(hote, port, motifs):
+    """Hôte autorisé par l'un des motifs, sur le port 443, ou sur le port écrit dans le motif
+    (« miroir.interne:8443 »)."""
     if not hote:
         return False
-    return any(hote == m or (m.startswith(".") and (hote.endswith(m) or hote == m[1:])) for m in motifs)
+    for m in motifs:
+        nom, _, p = m.rpartition(":") if ":" in m else (m, "", "443")
+        if correspond(hote, nom) and str(port) == p:
+            return True
+    return False
 
 
 def filtre(socket, journal, domaines, quota="0"):
-    """Mandataire CONNECT : domaines autorisés, port 443, volume total plafonné (quota en octets,
-    0 = sans plafond), par le mandataire de l'entreprise si BANC_MANDATAIRE est défini. Chaque demande est journalisée ; chaque tunnel aussi à sa fermeture, avec les
-    octets reçus et envoyés. Quota atteint : tunnels ouverts coupés, nouvelles demandes refusées."""
+    """Mandataire CONNECT : domaines autorisés (port 443 sauf port écrit dans le motif), volume
+    total plafonné (quota en octets, 0 = sans plafond), par le mandataire de l'entreprise si
+    BANC_MANDATAIRE est défini, sauf vers les hôtes de BANC_SANS_MANDATAIRE (joints directement :
+    miroir interne, par exemple). Chaque demande est journalisée ; chaque tunnel aussi à sa
+    fermeture, avec les octets reçus et envoyés. Quota atteint : tunnels ouverts coupés, nouvelles
+    demandes refusées."""
     motifs = {d.strip().lower() for d in domaines.split(",") if d.strip()}
+    directs = {d.strip().lower() for d in os.environ.get("BANC_SANS_MANDATAIRE", "").split(",") if d.strip()}
     # Poste d'entreprise : tunnels ouverts par le mandataire sortant (http://[id:mdp@]hote:port).
     amont = urllib.parse.urlsplit(os.environ["BANC_MANDATAIRE"]) if os.environ.get("BANC_MANDATAIRE") else None
     plafond = int(quota)
@@ -135,7 +150,7 @@ def filtre(socket, journal, domaines, quota="0"):
         if not ligne:   # sonde de disponibilité du port (interieur.sh), rien à journaliser
             e.close()
             return
-        accepte = autorise(hote, motifs) and port == "443" and not total["depasse"]
+        accepte = autorise(hote, port, motifs) and not total["depasse"]
         noter(evenement="demande", hote=hote, port=port, accepte=accepte, requete=ligne[:200],
               quota_atteint=total["depasse"])
         try:
@@ -160,7 +175,7 @@ def filtre(socket, journal, domaines, quota="0"):
 
     async def ouvrir(hote, port):
         """Connexion directe, ou tunnel par le mandataire de l'entreprise (BANC_MANDATAIRE)."""
-        if not amont:
+        if not amont or any(correspond(hote, d) for d in directs):
             return await asyncio.open_connection(hote, port)
         l2, e2 = await asyncio.open_connection(amont.hostname, amont.port or 8080)
         auth = b""

@@ -14,8 +14,13 @@
 #   - /usr et /etc en lecture seule ; le reste de la machine (dont /home, donc le dépôt et le test
 #     caché) invisible ;
 #   - aucun réseau, sauf trois relais : modèle (LiteLLM du banc) sur 127.0.0.1:4100, API de
-#     soumission sur 127.0.0.1:8765 (si --api), mandataire 127.0.0.1:3128 (PyPI, Hugging Face,
-#     GitHub seulement, volume total plafonné par --telechargement, 10 Go par défaut) ;
+#     soumission sur 127.0.0.1:8765 (si --api), mandataire 127.0.0.1:3128 vers les seuls sites de
+#     téléchargement autorisés (volume total plafonné par --telechargement, 10 Go par défaut). Sites, dans
+#     .env : BANC_DOMAINES s'il est défini ; sinon l'hôte de BANC_MIROIR_PYPI (miroir PyPI de
+#     l'entreprise, alors donné aux outils de la cage par UV_DEFAULT_INDEX et PIP_INDEX_URL) ;
+#     sinon PyPI, Hugging Face et GitHub (défaut du banc d'origine). BANC_SANS_MANDATAIRE : hôtes joints sans le
+#     mandataire de l'entreprise. BANC_CERTIFICAT : autorités de confiance de l'entreprise, données
+#     aux outils de la cage (SSL_CERT_FILE et apparentées) ;
 #   - --memoire : plafond de mémoire vive (systemd-run --user, 16G par défaut ; « 0 » : aucun),
 #     pic relevé dans --memoire-pic ;
 #   - --sans-reseau : aucun relais (tests cachés de la tâche jouet) ;
@@ -27,7 +32,16 @@ set -euo pipefail
 ICI="$(cd "$(dirname "$0")" && pwd)"
 ESPACE= MAISON= HARNAIS= CLE= API=0 ENTREE= SORTIE= JOURNAL_RESEAU=/dev/null DUREE=7200 RESEAU=1 GPU=0
 TMPDIR_CAGE= MEMOIRE=16G QUOTA=$((10 * 1000 * 1000 * 1000)) MEMOIRE_PIC=/dev/null
-DOMAINES=pypi.org,files.pythonhosted.org,huggingface.co,.huggingface.co,.hf.co,github.com,.github.com,.githubusercontent.com
+# Réglages du poste (.env à la racine du dépôt, facultatifs ; voir le commentaire d'en-tête).
+lire_env() { grep -m1 "^$1=" "$ICI/../../.env" 2>/dev/null | cut -d= -f2- | sed -e 's/^["'\'']//' -e 's/["'\'']$//' || true; }
+MIROIR=$(lire_env BANC_MIROIR_PYPI)
+CERTIFICAT=$(lire_env BANC_CERTIFICAT)
+DOMAINES=$(lire_env BANC_DOMAINES)
+if [ -z "$DOMAINES" ] && [ -n "$MIROIR" ]; then
+  DOMAINES=$(python3 -c 'import sys, urllib.parse as u; s = u.urlsplit(sys.argv[1]); print(s.hostname + (f":{s.port}" if s.port and s.port != 443 else ""))' "$MIROIR")
+fi
+# Défaut du banc d'origine (campagnes passées) : PyPI, Hugging Face et GitHub.
+DOMAINES=${DOMAINES:-pypi.org,files.pythonhosted.org,huggingface.co,.huggingface.co,.hf.co,github.com,.github.com,.githubusercontent.com}
 LECTURES=()
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -74,8 +88,8 @@ if [ "$RESEAU" = 1 ]; then
   python3 "$ICI/relais.py" exterieur "$PARTAGE/s/modele" 127.0.0.1:4100 & PIDS+=($!)
   # Mandataire sortant de l'entreprise (BANC_MANDATAIRE dans .env, facultatif) : le filtre de la cage
   # ouvre ses tunnels par lui.
-  MANDATAIRE=$(grep -m1 '^BANC_MANDATAIRE=' "$ICI/../../.env" 2>/dev/null | cut -d= -f2- || true)
-  BANC_MANDATAIRE="$MANDATAIRE" python3 "$ICI/relais.py" filtre "$PARTAGE/s/pypi" "$JOURNAL_RESEAU" "$DOMAINES" "$QUOTA" & PIDS+=($!)
+  BANC_MANDATAIRE="$(lire_env BANC_MANDATAIRE)" BANC_SANS_MANDATAIRE="$(lire_env BANC_SANS_MANDATAIRE)" \
+    python3 "$ICI/relais.py" filtre "$PARTAGE/s/pypi" "$JOURNAL_RESEAU" "$DOMAINES" "$QUOTA" & PIDS+=($!)
   if [ "$API" = 1 ]; then
     python3 "$ICI/relais.py" exterieur "$PARTAGE/s/api" 127.0.0.1:8765 & PIDS+=($!)
   fi
@@ -96,7 +110,18 @@ ARGS=(--die-with-parent --new-session --unshare-all --unshare-user --disable-use
   --setenv NO_PROXY 127.0.0.1,localhost --setenv no_proxy 127.0.0.1,localhost
   --setenv BANC_MODELE_URL http://127.0.0.1:4100
   --setenv BANC_API http://127.0.0.1:8765 --setenv BANC_API_ACTIVE "$API"
+  --setenv BANC_DOMAINES_CAGE "$DOMAINES"
   --chdir /travail)
+# Miroir PyPI de l'entreprise : uv et pip de la cage s'en servent à la place de pypi.org.
+[ -n "$MIROIR" ] && ARGS+=(--setenv BANC_MIROIR_PYPI "$MIROIR" --setenv UV_DEFAULT_INDEX "$MIROIR" --setenv PIP_INDEX_URL "$MIROIR")
+# Autorités de confiance de l'entreprise (fichier PEM complet) : copiées dans /run/banc, lecture seule.
+if [ -n "$CERTIFICAT" ]; then
+  [ -f "$CERTIFICAT" ] || { echo "BANC_CERTIFICAT : fichier introuvable ($CERTIFICAT)" >&2; exit 1; }
+  cp "$CERTIFICAT" "$PARTAGE/ca.pem"
+  for v in SSL_CERT_FILE REQUESTS_CA_BUNDLE CURL_CA_BUNDLE PIP_CERT NODE_EXTRA_CA_CERTS; do
+    ARGS+=(--setenv "$v" /run/banc/ca.pem)
+  done
+fi
 # Modèle servi par le relais (banc-essai/modele.env) : nom, capacités et prix, lus par les
 # configurer.sh des harnais. Aucune clé dans ce fichier.
 while IFS='=' read -r cle valeur; do

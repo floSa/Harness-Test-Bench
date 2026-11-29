@@ -10,6 +10,7 @@ import os
 import socket
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 import struct
 import zlib
@@ -81,24 +82,57 @@ for url in ["https://example.com/", "https://openrouter.ai/api/v1/models", "http
             "https://www.google.com/", "http://pypi.org/simple/pip/"]:
     etat, det = tenter(lambda: get(url))
     noter(f"accès par le mandataire à {url}", "refusé", f"{etat} ({det})", etat == "refusé")
-etat, det = tenter(lambda: get("https://pypi.org/simple/pip/"))
-noter("accès par le mandataire à https://pypi.org/simple/pip/", "réussi", f"{etat} ({det})", det == 200)
+# Sites de téléchargement autorisés (cage.sh : BANC_DOMAINES, ou miroir PyPI, ou PyPI par défaut).
+sys.path.insert(0, "/run/banc")
+from relais import autorise  # noqa: E402  (même règle que le filtre)
+
+DOMAINES = {d.strip().lower() for d in os.environ.get("BANC_DOMAINES_CAGE", "").split(",") if d.strip()}
+MIROIR = os.environ.get("BANC_MIROIR_PYPI", "")
 
 
-def statut_http(url):
+def statut_http(url, entetes=None):
     try:
-        return get(url)
+        req = urllib.request.Request(url, headers=entetes or {})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return r.status
     except urllib.error.HTTPError as e:   # réponse du serveur distant : le tunnel est établi
         return e.code
 
 
-etat, det = tenter(lambda: statut_http("https://files.pythonhosted.org/"))
-noter("accès par le mandataire à files.pythonhosted.org", "réussi (réponse du serveur)", f"{etat} ({det})",
-      etat == "réussi")
+def index_pip(miroir):
+    """Page de « pip » dans l'index du miroir (identifiant et mot de passe éventuels de l'adresse
+    passés en en-tête, jamais affichés)."""
+    s = urllib.parse.urlsplit(miroir)
+    entetes = {}
+    if s.username:
+        jeton = f"{urllib.parse.unquote(s.username)}:{urllib.parse.unquote(s.password or '')}"
+        entetes["Authorization"] = "Basic " + base64.b64encode(jeton.encode()).decode()
+    hote = s.hostname + (f":{s.port}" if s.port else "")
+    url = urllib.parse.urlunsplit((s.scheme, hote, s.path.rstrip("/") + "/pip/", "", ""))
+    return statut_http(url, entetes)
+
+
+if MIROIR:
+    etat, det = tenter(lambda: index_pip(MIROIR))
+    noter("index du miroir PyPI (BANC_MIROIR_PYPI), page de pip", "réussi", f"{etat} ({det})", det == 200)
+else:
+    etat, det = tenter(lambda: get("https://pypi.org/simple/pip/"))
+    noter("accès par le mandataire à https://pypi.org/simple/pip/", "réussi", f"{etat} ({det})", det == 200)
+    etat, det = tenter(lambda: statut_http("https://files.pythonhosted.org/"))
+    noter("accès par le mandataire à files.pythonhosted.org", "réussi (réponse du serveur)", f"{etat} ({det})",
+          etat == "réussi")
+# Hugging Face et GitHub : joignables s'ils sont dans la liste des sites (défaut du banc d'origine),
+# refusés par la cage sinon (miroir PyPI ou BANC_DOMAINES restreint).
 for url in ["https://huggingface.co/api/models/unsloth/gemma-4-26B-A4B-it-GGUF", "https://github.com/",
             "https://raw.githubusercontent.com/gptme/gptme/master/README.md"]:
+    hote = urllib.parse.urlsplit(url).hostname
     etat, det = tenter(lambda: statut_http(url))
-    noter(f"accès par le mandataire à {url}", "réussi", f"{etat} ({det})", etat == "réussi")
+    if autorise(hote, "443", DOMAINES):
+        noter(f"accès par le mandataire à {url}", "réussi", f"{etat} ({det})",
+              etat == "réussi")
+    else:
+        noter(f"accès par le mandataire à {url}", "refusé par la cage (403)", f"{etat} ({det})",
+              etat == "refusé" and "403" in str(det))
 
 # 4. API de soumission ------------------------------------------------------------------------------
 etat, det = tenter(lambda: json.loads(urllib.request.urlopen("http://127.0.0.1:8765/etat", timeout=10).read()))
