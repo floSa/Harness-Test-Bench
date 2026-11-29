@@ -1,0 +1,15 @@
+{
+  "numero_serie": "TAL-6286-0",
+  "adresse_automate": "010.022.040.087",
+  "reference_rapport": null,
+  "site": "SAV-01",
+  "constructeur": "TALARLOR",
+  "modele": "TELTIK 160",
+  "technicien": "O'BRIEN Callum",
+  "date_intervention": null,
+  "date_validation": "2026-10-06",
+  "volume_dose_l": 1.239,
+  "debit_l_h": null,
+  "pression_bar": 2.6,
+  "statut": "CONFORME"
+}

@@ -1,0 +1,15 @@
+{
+  "numero_serie": null,
+  "adresse_automate": "192.168.045.050",
+  "reference_rapport": "REP-2026-1224",
+  "site": "SVD-01",
+  "constructeur": "BELVAN",
+  "modele": "CALIRIX 250",
+  "technicien": "BÉRANGER Élodie",
+  "date_intervention": "2026-10-04",
+  "date_validation": "2026-10-19",
+  "volume_dose_l": 1.496,
+  "debit_l_h": 2460,
+  "pression_bar": 1.9,
+  "statut": null
+}

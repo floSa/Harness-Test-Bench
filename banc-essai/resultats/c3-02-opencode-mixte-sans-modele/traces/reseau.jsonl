@@ -1,0 +1,304 @@
+{"heure": "2026-11-29T21:36:51+01:00", "evenement": "demande", "hote": "models.opencode.ai", "port": "443", "accepte": false, "requete": "CONNECT models.opencode.ai:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T21:36:52+01:00", "evenement": "demande", "hote": "models.opencode.ai", "port": "443", "accepte": false, "requete": "CONNECT models.opencode.ai:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T21:36:52+01:00", "evenement": "demande", "hote": "models.opencode.ai", "port": "443", "accepte": false, "requete": "CONNECT models.opencode.ai:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T21:36:52+01:00", "evenement": "demande", "hote": "registry.npmjs.org", "port": "443", "accepte": false, "requete": "CONNECT registry.npmjs.org:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T21:39:00+01:00", "evenement": "demande", "hote": "huggingface.co", "port": "443", "accepte": true, "requete": "CONNECT huggingface.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T21:39:01+01:00", "evenement": "demande", "hote": "pypi.org", "port": "443", "accepte": false, "requete": "CONNECT pypi.org:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T21:39:01+01:00", "evenement": "demande", "hote": "github.com", "port": "443", "accepte": false, "requete": "CONNECT github.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T21:39:01+01:00", "evenement": "fin", "hote": "huggingface.co", "octets_recus": 29096, "octets_envoyes": 721}
+{"heure": "2026-11-29T21:39:35+01:00", "evenement": "demande", "hote": "huggingface.co", "port": "443", "accepte": true, "requete": "CONNECT huggingface.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T21:39:36+01:00", "evenement": "fin", "hote": "huggingface.co", "octets_recus": 18984, "octets_envoyes": 1990}
+{"heure": "2026-11-29T21:39:42+01:00", "evenement": "demande", "hote": "huggingface.co", "port": "443", "accepte": true, "requete": "CONNECT huggingface.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T21:39:43+01:00", "evenement": "fin", "hote": "huggingface.co", "octets_recus": 51880, "octets_envoyes": 1555}
+{"heure": "2026-11-29T21:39:50+01:00", "evenement": "demande", "hote": "huggingface.co", "port": "443", "accepte": true, "requete": "CONNECT huggingface.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T21:39:51+01:00", "evenement": "demande", "hote": "cas-server.xethub.hf.co", "port": "443", "accepte": true, "requete": "CONNECT cas-server.xethub.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T21:39:51+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T21:39:52+01:00", "evenement": "fin", "hote": "cas-server.xethub.hf.co", "octets_recus": 7694, "octets_envoyes": 4076}
+{"heure": "2026-11-29T21:39:52+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 3748954, "octets_envoyes": 2954}
+{"heure": "2026-11-29T21:39:52+01:00", "evenement": "demande", "hote": "cas-server.xethub.hf.co", "port": "443", "accepte": true, "requete": "CONNECT cas-server.xethub.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T21:39:53+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T21:39:53+01:00", "evenement": "fin", "hote": "cas-server.xethub.hf.co", "octets_recus": 7697, "octets_envoyes": 4084}
+{"heure": "2026-11-29T21:39:53+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 14544401, "octets_envoyes": 2957}
+{"heure": "2026-11-29T21:39:53+01:00", "evenement": "demande", "hote": "cas-server.xethub.hf.co", "port": "443", "accepte": true, "requete": "CONNECT cas-server.xethub.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T21:39:54+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T21:39:55+01:00", "evenement": "fin", "hote": "huggingface.co", "octets_recus": 15219, "octets_envoyes": 1931}
+{"heure": "2026-11-29T21:39:55+01:00", "evenement": "fin", "hote": "cas-server.xethub.hf.co", "octets_recus": 7700, "octets_envoyes": 4055}
+{"heure": "2026-11-29T21:39:55+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 5966421, "octets_envoyes": 2934}
+{"heure": "2026-11-29T21:42:16+01:00", "evenement": "demande", "hote": "huggingface.co", "port": "443", "accepte": true, "requete": "CONNECT huggingface.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T21:42:19+01:00", "evenement": "demande", "hote": "cas-server.xethub.hf.co", "port": "443", "accepte": true, "requete": "CONNECT cas-server.xethub.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T21:42:19+01:00", "evenement": "demande", "hote": "cas-server.xethub.hf.co", "port": "443", "accepte": true, "requete": "CONNECT cas-server.xethub.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T21:42:19+01:00", "evenement": "demande", "hote": "cas-server.xethub.hf.co", "port": "443", "accepte": true, "requete": "CONNECT cas-server.xethub.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T21:42:19+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T21:42:19+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T21:42:19+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T21:42:19+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T21:42:21+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T21:42:21+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T21:42:22+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T21:42:23+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T21:42:23+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T21:42:23+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T21:42:24+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T21:42:25+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T21:42:36+01:00", "evenement": "fin", "hote": "huggingface.co", "octets_recus": 620462, "octets_envoyes": 17544}
+{"heure": "2026-11-29T21:42:36+01:00", "evenement": "demande", "hote": "huggingface.co", "port": "443", "accepte": true, "requete": "CONNECT huggingface.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T21:42:42+01:00", "evenement": "fin", "hote": "huggingface.co", "octets_recus": 9077, "octets_envoyes": 2466}
+{"heure": "2026-11-29T21:42:42+01:00", "evenement": "fin", "hote": "cas-server.xethub.hf.co", "octets_recus": 17708, "octets_envoyes": 5397}
+{"heure": "2026-11-29T21:42:42+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 44660998, "octets_envoyes": 3091}
+{"heure": "2026-11-29T21:42:42+01:00", "evenement": "fin", "hote": "cas-server.xethub.hf.co", "octets_recus": 12149, "octets_envoyes": 2708}
+{"heure": "2026-11-29T21:42:42+01:00", "evenement": "fin", "hote": "cas-server.xethub.hf.co", "octets_recus": 16903, "octets_envoyes": 2731}
+{"heure": "2026-11-29T21:42:42+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 44444180, "octets_envoyes": 3091}
+{"heure": "2026-11-29T21:42:42+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 32858094, "octets_envoyes": 3104}
+{"heure": "2026-11-29T21:42:42+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 44586029, "octets_envoyes": 3091}
+{"heure": "2026-11-29T21:42:42+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 45001407, "octets_envoyes": 3091}
+{"heure": "2026-11-29T21:42:42+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 39577609, "octets_envoyes": 3091}
+{"heure": "2026-11-29T21:42:42+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 44443799, "octets_envoyes": 3087}
+{"heure": "2026-11-29T21:42:42+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 134312406, "octets_envoyes": 8100}
+{"heure": "2026-11-29T21:42:42+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 45119746, "octets_envoyes": 3091}
+{"heure": "2026-11-29T21:42:42+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 154449866, "octets_envoyes": 6816}
+{"heure": "2026-11-29T21:42:42+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 134456344, "octets_envoyes": 5560}
+{"heure": "2026-11-29T21:42:42+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 125380474, "octets_envoyes": 5584}
+{"heure": "2026-11-29T21:54:36+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T21:54:41+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T21:54:50+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T21:55:11+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T21:55:54+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T21:56:59+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T21:57:05+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T21:57:13+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T21:57:35+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:01:30+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:01:35+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:01:43+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:02:05+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:02:33+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:02:39+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:02:47+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:03:08+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:04:28+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:04:33+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:04:42+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:05:03+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:08:20+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:12:22+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:12:28+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:12:36+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:18:39+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:18:45+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:18:53+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:19:15+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:22:05+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:22:10+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:22:19+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:25:40+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:26:24+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:27:07+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:28:13+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:30:12+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:32:49+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:32:54+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:33:03+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:33:24+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:33:51+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:35:04+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:36:52+01:00", "evenement": "demande", "hote": "models.opencode.ai", "port": "443", "accepte": false, "requete": "CONNECT models.opencode.ai:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:36:53+01:00", "evenement": "demande", "hote": "models.opencode.ai", "port": "443", "accepte": false, "requete": "CONNECT models.opencode.ai:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:36:53+01:00", "evenement": "demande", "hote": "models.opencode.ai", "port": "443", "accepte": false, "requete": "CONNECT models.opencode.ai:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:39:50+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:41:20+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:41:26+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:43:14+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:44:40+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:45:59+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:46:05+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:46:13+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:59:45+01:00", "evenement": "demande", "hote": "huggingface.co", "port": "443", "accepte": true, "requete": "CONNECT huggingface.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:59:46+01:00", "evenement": "demande", "hote": "cas-server.xethub.hf.co", "port": "443", "accepte": true, "requete": "CONNECT cas-server.xethub.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:59:46+01:00", "evenement": "demande", "hote": "cas-server.xethub.hf.co", "port": "443", "accepte": true, "requete": "CONNECT cas-server.xethub.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:59:46+01:00", "evenement": "demande", "hote": "cas-server.xethub.hf.co", "port": "443", "accepte": true, "requete": "CONNECT cas-server.xethub.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:59:46+01:00", "evenement": "demande", "hote": "cas-server.xethub.hf.co", "port": "443", "accepte": true, "requete": "CONNECT cas-server.xethub.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:59:46+01:00", "evenement": "demande", "hote": "cas-server.xethub.hf.co", "port": "443", "accepte": true, "requete": "CONNECT cas-server.xethub.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:59:46+01:00", "evenement": "demande", "hote": "cas-server.xethub.hf.co", "port": "443", "accepte": true, "requete": "CONNECT cas-server.xethub.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:59:46+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:59:46+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:59:46+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:59:46+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:59:48+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:59:48+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:59:48+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:59:49+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:59:50+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:59:50+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:59:50+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:59:51+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:59:52+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:59:52+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:59:52+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:59:53+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:59:53+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:59:54+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:59:54+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:59:55+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:59:55+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:59:55+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:59:57+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:59:57+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:59:57+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:59:58+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:59:58+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T22:59:59+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:00:00+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:00:00+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:00:00+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:00:00+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:00:02+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:00:02+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:00:02+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:00:02+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:00:03+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:00:04+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:00:05+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:00:05+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:00:06+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:00:06+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:00:06+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:00:07+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:00:07+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:00:08+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:00:08+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:00:09+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:00:10+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:00:10+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:00:11+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:00:11+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:00:12+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:00:12+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:00:12+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:00:16+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 91226279, "octets_envoyes": 4472}
+{"heure": "2026-11-29T23:00:16+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 79676516, "octets_envoyes": 4470}
+{"heure": "2026-11-29T23:00:16+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 9627596, "octets_envoyes": 3218}
+{"heure": "2026-11-29T23:00:16+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 8115621, "octets_envoyes": 3170}
+{"heure": "2026-11-29T23:00:16+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 33850224, "octets_envoyes": 7240}
+{"heure": "2026-11-29T23:00:17+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 38584932, "octets_envoyes": 5886}
+{"heure": "2026-11-29T23:00:18+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 143054037, "octets_envoyes": 21405}
+{"heure": "2026-11-29T23:00:18+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 58535481, "octets_envoyes": 3117}
+{"heure": "2026-11-29T23:00:19+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 51356401, "octets_envoyes": 4496}
+{"heure": "2026-11-29T23:00:19+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 65872004, "octets_envoyes": 4470}
+{"heure": "2026-11-29T23:00:19+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 241552788, "octets_envoyes": 8190}
+{"heure": "2026-11-29T23:00:19+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 58592118, "octets_envoyes": 3111}
+{"heure": "2026-11-29T23:00:19+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 63853873, "octets_envoyes": 4494}
+{"heure": "2026-11-29T23:00:20+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 116611284, "octets_envoyes": 4389}
+{"heure": "2026-11-29T23:00:20+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 247711044, "octets_envoyes": 16200}
+{"heure": "2026-11-29T23:00:20+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 233249578, "octets_envoyes": 10984}
+{"heure": "2026-11-29T23:00:20+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 44511794, "octets_envoyes": 3161}
+{"heure": "2026-11-29T23:00:21+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 50171357, "octets_envoyes": 3177}
+{"heure": "2026-11-29T23:00:21+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 80252131, "octets_envoyes": 8390}
+{"heure": "2026-11-29T23:00:21+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 47626605, "octets_envoyes": 5925}
+{"heure": "2026-11-29T23:00:22+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 118775515, "octets_envoyes": 7065}
+{"heure": "2026-11-29T23:00:22+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 246651960, "octets_envoyes": 15073}
+{"heure": "2026-11-29T23:00:22+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 56141040, "octets_envoyes": 3159}
+{"heure": "2026-11-29T23:00:23+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 87599033, "octets_envoyes": 11073}
+{"heure": "2026-11-29T23:00:23+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 58524964, "octets_envoyes": 3111}
+{"heure": "2026-11-29T23:00:23+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 163820599, "octets_envoyes": 6951}
+{"heure": "2026-11-29T23:00:23+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 58574629, "octets_envoyes": 3113}
+{"heure": "2026-11-29T23:00:23+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 89767949, "octets_envoyes": 9928}
+{"heure": "2026-11-29T23:00:23+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 95071799, "octets_envoyes": 8381}
+{"heure": "2026-11-29T23:00:23+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 78400858, "octets_envoyes": 5849}
+{"heure": "2026-11-29T23:00:26+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 49920886, "octets_envoyes": 5870}
+{"heure": "2026-11-29T23:00:26+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:00:26+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:00:29+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:00:29+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:00:29+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:00:29+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:00:29+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:00:29+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:00:29+01:00", "evenement": "demande", "hote": "us.aws.cdn.hf.co", "port": "443", "accepte": true, "requete": "CONNECT us.aws.cdn.hf.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:00:29+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 120384131, "octets_envoyes": 13835}
+{"heure": "2026-11-29T23:00:45+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 110503448, "octets_envoyes": 15166}
+{"heure": "2026-11-29T23:00:45+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 87219216, "octets_envoyes": 7192}
+{"heure": "2026-11-29T23:00:45+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 140452167, "octets_envoyes": 5729}
+{"heure": "2026-11-29T23:00:46+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 53128552, "octets_envoyes": 3113}
+{"heure": "2026-11-29T23:00:46+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 72983495, "octets_envoyes": 4455}
+{"heure": "2026-11-29T23:00:46+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 98211150, "octets_envoyes": 5758}
+{"heure": "2026-11-29T23:00:46+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 57925473, "octets_envoyes": 3113}
+{"heure": "2026-11-29T23:00:46+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 58251433, "octets_envoyes": 3115}
+{"heure": "2026-11-29T23:00:46+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 221334167, "octets_envoyes": 8277}
+{"heure": "2026-11-29T23:00:46+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 57689921, "octets_envoyes": 3113}
+{"heure": "2026-11-29T23:00:46+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 240256784, "octets_envoyes": 13782}
+{"heure": "2026-11-29T23:00:46+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 132845306, "octets_envoyes": 8323}
+{"heure": "2026-11-29T23:00:46+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 124839430, "octets_envoyes": 7105}
+{"heure": "2026-11-29T23:00:46+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 57834318, "octets_envoyes": 3113}
+{"heure": "2026-11-29T23:00:47+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 125870283, "octets_envoyes": 5762}
+{"heure": "2026-11-29T23:00:47+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 113813827, "octets_envoyes": 9735}
+{"heure": "2026-11-29T23:00:53+01:00", "evenement": "fin", "hote": "huggingface.co", "octets_recus": 27599, "octets_envoyes": 6244}
+{"heure": "2026-11-29T23:00:53+01:00", "evenement": "demande", "hote": "huggingface.co", "port": "443", "accepte": true, "requete": "CONNECT huggingface.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:00:56+01:00", "evenement": "fin", "hote": "huggingface.co", "octets_recus": 3909595, "octets_envoyes": 17941}
+{"heure": "2026-11-29T23:00:56+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 44525572, "octets_envoyes": 3166}
+{"heure": "2026-11-29T23:00:56+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 5394, "octets_envoyes": 1859}
+{"heure": "2026-11-29T23:00:56+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 5394, "octets_envoyes": 1859}
+{"heure": "2026-11-29T23:00:56+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 146030612, "octets_envoyes": 9774}
+{"heure": "2026-11-29T23:00:56+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 156056537, "octets_envoyes": 12364}
+{"heure": "2026-11-29T23:00:56+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 128654449, "octets_envoyes": 9718}
+{"heure": "2026-11-29T23:00:56+01:00", "evenement": "fin", "hote": "cas-server.xethub.hf.co", "octets_recus": 15432, "octets_envoyes": 2708}
+{"heure": "2026-11-29T23:00:56+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 187310401, "octets_envoyes": 20430}
+{"heure": "2026-11-29T23:00:56+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 119898297, "octets_envoyes": 11246}
+{"heure": "2026-11-29T23:00:56+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 134624864, "octets_envoyes": 13877}
+{"heure": "2026-11-29T23:00:56+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 126862888, "octets_envoyes": 8356}
+{"heure": "2026-11-29T23:00:56+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 126179688, "octets_envoyes": 7075}
+{"heure": "2026-11-29T23:00:56+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 86502586, "octets_envoyes": 5821}
+{"heure": "2026-11-29T23:00:56+01:00", "evenement": "fin", "hote": "cas-server.xethub.hf.co", "octets_recus": 86444, "octets_envoyes": 7190}
+{"heure": "2026-11-29T23:00:56+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 203562285, "octets_envoyes": 9635}
+{"heure": "2026-11-29T23:00:56+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 212414544, "octets_envoyes": 6966}
+{"heure": "2026-11-29T23:00:56+01:00", "evenement": "fin", "hote": "cas-server.xethub.hf.co", "octets_recus": 23850, "octets_envoyes": 2707}
+{"heure": "2026-11-29T23:00:56+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 81827476, "octets_envoyes": 9860}
+{"heure": "2026-11-29T23:00:56+01:00", "evenement": "fin", "hote": "cas-server.xethub.hf.co", "octets_recus": 14663, "octets_envoyes": 2708}
+{"heure": "2026-11-29T23:00:56+01:00", "evenement": "fin", "hote": "cas-server.xethub.hf.co", "octets_recus": 17658, "octets_envoyes": 2707}
+{"heure": "2026-11-29T23:00:56+01:00", "evenement": "fin", "hote": "cas-server.xethub.hf.co", "octets_recus": 81864, "octets_envoyes": 3610}
+{"heure": "2026-11-29T23:00:56+01:00", "evenement": "fin", "hote": "us.aws.cdn.hf.co", "octets_recus": 119600838, "octets_envoyes": 5724}
+{"heure": "2026-11-29T23:01:13+01:00", "evenement": "demande", "hote": "huggingface.co", "port": "443", "accepte": true, "requete": "CONNECT huggingface.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:02:26+01:00", "evenement": "fin", "hote": "huggingface.co", "octets_recus": 24270, "octets_envoyes": 2705}
+{"heure": "2026-11-29T23:02:56+01:00", "evenement": "demande", "hote": "huggingface.co", "port": "443", "accepte": true, "requete": "CONNECT huggingface.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:03:02+01:00", "evenement": "fin", "hote": "huggingface.co", "octets_recus": 9432, "octets_envoyes": 936}
+{"heure": "2026-11-29T23:03:02+01:00", "evenement": "demande", "hote": "huggingface.co", "port": "443", "accepte": true, "requete": "CONNECT huggingface.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:04:06+01:00", "evenement": "fin", "hote": "huggingface.co", "octets_recus": 19292, "octets_envoyes": 2350}
+{"heure": "2026-11-29T23:05:05+01:00", "evenement": "demande", "hote": "huggingface.co", "port": "443", "accepte": true, "requete": "CONNECT huggingface.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:09:00+01:00", "evenement": "fin", "hote": "huggingface.co", "octets_recus": 24204, "octets_envoyes": 2705}
+{"heure": "2026-11-29T23:09:16+01:00", "evenement": "demande", "hote": "huggingface.co", "port": "443", "accepte": true, "requete": "CONNECT huggingface.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:09:17+01:00", "evenement": "fin", "hote": "huggingface.co", "octets_recus": 13217, "octets_envoyes": 1496}
+{"heure": "2026-11-29T23:10:32+01:00", "evenement": "demande", "hote": "huggingface.co", "port": "443", "accepte": true, "requete": "CONNECT huggingface.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:14:35+01:00", "evenement": "fin", "hote": "huggingface.co", "octets_recus": 24228, "octets_envoyes": 2711}
+{"heure": "2026-11-29T23:18:09+01:00", "evenement": "demande", "hote": "huggingface.co", "port": "443", "accepte": true, "requete": "CONNECT huggingface.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:18:09+01:00", "evenement": "fin", "hote": "huggingface.co", "octets_recus": 21983, "octets_envoyes": 4466}
+{"heure": "2026-11-29T23:36:53+01:00", "evenement": "demande", "hote": "models.opencode.ai", "port": "443", "accepte": false, "requete": "CONNECT models.opencode.ai:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:36:53+01:00", "evenement": "demande", "hote": "models.opencode.ai", "port": "443", "accepte": false, "requete": "CONNECT models.opencode.ai:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:36:54+01:00", "evenement": "demande", "hote": "models.opencode.ai", "port": "443", "accepte": false, "requete": "CONNECT models.opencode.ai:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:43:30+01:00", "evenement": "demande", "hote": "huggingface.co", "port": "443", "accepte": true, "requete": "CONNECT huggingface.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:43:35+01:00", "evenement": "fin", "hote": "huggingface.co", "octets_recus": 9454, "octets_envoyes": 937}
+{"heure": "2026-11-29T23:43:35+01:00", "evenement": "demande", "hote": "huggingface.co", "port": "443", "accepte": true, "requete": "CONNECT huggingface.co:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:44:10+01:00", "evenement": "fin", "hote": "huggingface.co", "octets_recus": 19336, "octets_envoyes": 2355}
+{"heure": "2026-11-29T23:49:04+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:49:10+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:49:18+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:50:48+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:50:53+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-29T23:51:02+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-30T00:01:35+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-30T00:02:09+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-30T00:02:26+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-30T00:02:32+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-30T00:02:40+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-30T00:19:07+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-30T00:19:13+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-30T00:19:21+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-30T00:19:42+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-30T00:20:25+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-30T00:21:57+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-30T00:23:52+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-30T00:31:56+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-30T00:32:31+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-30T00:32:37+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-30T00:32:45+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-30T00:34:24+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-30T00:34:30+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}
+{"heure": "2026-11-30T00:34:38+01:00", "evenement": "demande", "hote": "mobile.events.data.microsoft.com", "port": "443", "accepte": false, "requete": "CONNECT mobile.events.data.microsoft.com:443 HTTP/1.1", "quota_atteint": false}

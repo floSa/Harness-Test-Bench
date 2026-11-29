@@ -1,0 +1,15 @@
+{
+  "numero_serie": "NER-4391-9",
+  "adresse_automate": "010.027.048.092",
+  "reference_rapport": "REG-2026-2733",
+  "site": "SGM-01",
+  "constructeur": "NERULTON",
+  "modele": "TELTIK 300",
+  "technicien": "DELMAS Pauline",
+  "date_intervention": "2026-05-01",
+  "date_validation": "2026-05-02",
+  "volume_dose_l": 0.252,
+  "debit_l_h": 3780,
+  "pression_bar": 2.5,
+  "statut": "NON_CONFORME"
+}

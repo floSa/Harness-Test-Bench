@@ -1,0 +1,15 @@
+{
+  "numero_serie": "BEL-5713-3",
+  "adresse_automate": "010.004.005.076",
+  "reference_rapport": "REP-2026-2750",
+  "site": null,
+  "constructeur": "BELVAN",
+  "modele": "SARGEN 85",
+  "technicien": "WHITFIELD Olivia NN",
+  "date_intervention": "2026-07-15",
+  "date_validation": null,
+  "volume_dose_l": 1.5,
+  "debit_l_h": 2340,
+  "pression_bar": 4.0,
+  "statut": "CONFORME"
+}

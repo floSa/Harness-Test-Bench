@@ -1,0 +1,15 @@
+{
+  "numero_serie": null,
+  "adresse_automate": "010.017.018.000",
+  "reference_rapport": "ETA-2026-1339",
+  "site": "SRB-01",
+  "constructeur": null,
+  "modele": "MIRGEN 40",
+  "technicien": null,
+  "date_intervention": null,
+  "date_validation": null,
+  "volume_dose_l": null,
+  "debit_l_h": 50,
+  "pression_bar": null,
+  "statut": "CONFORME"
+}

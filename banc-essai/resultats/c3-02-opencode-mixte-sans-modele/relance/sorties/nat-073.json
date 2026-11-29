@@ -1,0 +1,15 @@
+{
+  "numero_serie": "VER-6239-8",
+  "adresse_automate": "192.168.014.072",
+  "reference_rapport": "DEP-2026-8287",
+  "site": "SSS-01",
+  "constructeur": "VERPAX",
+  "modele": "QUENIOZOR 160",
+  "technicien": "D'ALMEIDA Yann",
+  "date_intervention": "2026-03-06",
+  "date_validation": "2026-04-31",
+  "volume_dose_l": 0.254,
+  "debit_l_h": null,
+  "pression_bar": null,
+  "statut": "CONFORME"
+}

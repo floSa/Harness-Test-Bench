@@ -1,0 +1,15 @@
+{
+  "numero_serie": "PYR-6789-2",
+  "adresse_automate": "010.027.048.063",
+  "reference_rapport": "VER-2026-2549",
+  "site": "BEL-03",
+  "constructeur": "PYRDOR",
+  "modele": "KALIOVAN 300",
+  "technicien": "ASHBY James",
+  "date_intervention": "2026-11-03",
+  "date_validation": "2027-03-11",
+  "volume_dose_l": 1.967,
+  "debit_l_h": 3480,
+  "pression_bar": null,
+  "statut": "NON_CONFORME"
+}

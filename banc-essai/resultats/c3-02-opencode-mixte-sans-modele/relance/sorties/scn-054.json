@@ -1,0 +1,15 @@
+{
+  "numero_serie": "NER-0730-0",
+  "adresse_automate": "172.016.018.043",
+  "reference_rapport": "REP-2026-4165",
+  "site": null,
+  "constructeur": "NERULTON",
+  "modele": "TELTIK 900",
+  "technicien": "Checked by",
+  "date_intervention": "2026-03-03",
+  "date_validation": "2026-07-04",
+  "volume_dose_l": null,
+  "debit_l_h": null,
+  "pression_bar": 1.96,
+  "statut": "NON_CONFORME"
+}

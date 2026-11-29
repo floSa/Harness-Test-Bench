@@ -1,0 +1,15 @@
+{
+  "numero_serie": "VER-4778-7",
+  "adresse_automate": "192.168.000.015",
+  "reference_rapport": "ETA-2026-9365",
+  "site": null,
+  "constructeur": "VERPAX",
+  "modele": "LUMTON 120",
+  "technicien": null,
+  "date_intervention": "2026-10-06",
+  "date_validation": "2026-09-11",
+  "volume_dose_l": 0.761,
+  "debit_l_h": null,
+  "pression_bar": null,
+  "statut": "CONFORME"
+}

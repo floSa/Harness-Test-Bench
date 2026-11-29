@@ -1,0 +1,15 @@
+{
+  "numero_serie": "MAB-0202-6",
+  "adresse_automate": null,
+  "reference_rapport": "REG-2026-3057",
+  "site": "SGM-01",
+  "constructeur": "MABMOS",
+  "modele": "CORELQUIN 40",
+  "technicien": "D'ALMEIDA Yann",
+  "date_intervention": "2026-04-31",
+  "date_validation": "2026-04-27",
+  "volume_dose_l": 1.264,
+  "debit_l_h": 1020,
+  "pression_bar": 3.67,
+  "statut": "CONFORME"
+}

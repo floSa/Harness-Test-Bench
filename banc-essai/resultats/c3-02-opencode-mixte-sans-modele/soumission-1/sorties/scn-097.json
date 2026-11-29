@@ -1,0 +1,15 @@
+{
+  "numero_serie": "ZEN-8094-5",
+  "adresse_automate": "010.008.002.042",
+  "reference_rapport": "REP-2026-8129",
+  "site": "SAV-02",
+  "constructeur": "ZENINLOR",
+  "modele": "JUVNIS 160",
+  "technicien": "CACLC WAY Liam HAN",
+  "date_intervention": "2026-07-04",
+  "date_validation": "2026-12-08",
+  "volume_dose_l": null,
+  "debit_l_h": null,
+  "pression_bar": 25.0,
+  "statut": "CONFORME"
+}

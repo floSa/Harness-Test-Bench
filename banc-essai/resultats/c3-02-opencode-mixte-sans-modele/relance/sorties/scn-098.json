@@ -1,0 +1,15 @@
+{
+  "numero_serie": "KAL-0565-2",
+  "adresse_automate": "010.035.009.004",
+  "reference_rapport": "QUA-2026-6080",
+  "site": null,
+  "constructeur": "KALAEDOR",
+  "modele": "MIRVEX 160",
+  "technicien": "CALLQWAY Grace A",
+  "date_intervention": null,
+  "date_validation": "2026-10-26",
+  "volume_dose_l": 1.0,
+  "debit_l_h": 4680,
+  "pression_bar": 2.84,
+  "statut": "CONFORME"
+}

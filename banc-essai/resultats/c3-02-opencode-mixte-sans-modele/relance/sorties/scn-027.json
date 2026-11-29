@@ -1,0 +1,15 @@
+{
+  "numero_serie": "GAL-0285-7",
+  "adresse_automate": "192.168.050.040",
+  "reference_rapport": "DEP-2026-9603",
+  "site": null,
+  "constructeur": "GALAMOS",
+  "modele": "DEP 2026",
+  "technicien": "ROYER Yann HN INN",
+  "date_intervention": "2026-08-10",
+  "date_validation": "2026-10-11",
+  "volume_dose_l": 2.036,
+  "debit_l_h": 4080,
+  "pression_bar": 5.0,
+  "statut": null
+}

@@ -1,0 +1,15 @@
+{
+  "numero_serie": "ULV-3687-1",
+  "adresse_automate": "010.004.014.022",
+  "reference_rapport": "DEP-2026-9076",
+  "site": "KER-02",
+  "constructeur": "ULVELSOL",
+  "modele": "ULVARPAX 900",
+  "technicien": "N’DIAYE Yann",
+  "date_intervention": "2026-02-06",
+  "date_validation": "2026-06-17",
+  "volume_dose_l": 2.034,
+  "debit_l_h": 2640,
+  "pression_bar": 2.7,
+  "statut": "CONFORME"
+}

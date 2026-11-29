@@ -1,0 +1,15 @@
+{
+  "numero_serie": null,
+  "adresse_automate": "192.168.032.065",
+  "reference_rapport": "ETA-2026-8154",
+  "site": "SAV-01",
+  "constructeur": null,
+  "modele": null,
+  "technicien": "LEFEVRE Hélène LEFENRE Hels",
+  "date_intervention": "2026-04-07",
+  "date_validation": "2026-04-11",
+  "volume_dose_l": 2.0,
+  "debit_l_h": null,
+  "pression_bar": 3.4,
+  "statut": "CONFORME"
+}

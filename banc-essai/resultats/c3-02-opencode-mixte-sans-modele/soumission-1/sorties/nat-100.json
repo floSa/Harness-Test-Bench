@@ -1,0 +1,15 @@
+{
+  "numero_serie": "HEL-6779-3",
+  "adresse_automate": "192.168.023.025",
+  "reference_rapport": null,
+  "site": "VAA-01",
+  "constructeur": "HELVAN",
+  "modele": "CORZOR 300",
+  "technicien": "L’HOSTIS Gaël",
+  "date_intervention": "2026-09-05",
+  "date_validation": null,
+  "volume_dose_l": 1.225,
+  "debit_l_h": null,
+  "pression_bar": 2.92,
+  "statut": "A_REVOIR"
+}

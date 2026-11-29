@@ -1,0 +1,15 @@
+{
+  "numero_serie": "MAB-1187-4",
+  "adresse_automate": null,
+  "reference_rapport": "QUA-2026-2641",
+  "site": null,
+  "constructeur": "MABMOS",
+  "modele": "CORARNIS 160",
+  "technicien": null,
+  "date_intervention": null,
+  "date_validation": null,
+  "volume_dose_l": 0.991,
+  "debit_l_h": null,
+  "pression_bar": 0.5,
+  "statut": "CONFORME"
+}

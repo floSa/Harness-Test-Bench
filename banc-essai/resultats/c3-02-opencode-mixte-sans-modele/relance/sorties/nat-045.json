@@ -1,0 +1,15 @@
+{
+  "numero_serie": "GAL-3942-0",
+  "adresse_automate": "172.016.031.058",
+  "reference_rapport": "REP-2026-9267",
+  "site": "SSS-01",
+  "constructeur": "GALAMOS",
+  "modele": "DRAIMAR 450",
+  "technicien": "DELMAS Pauline",
+  "date_intervention": "2026-04-09",
+  "date_validation": "2026-09-19",
+  "volume_dose_l": 0.246,
+  "debit_l_h": 900,
+  "pression_bar": 3.3,
+  "statut": "CONFORME"
+}

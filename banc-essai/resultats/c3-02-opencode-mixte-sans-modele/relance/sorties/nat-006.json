@@ -1,0 +1,15 @@
+{
+  "numero_serie": "VER-7704-0",
+  "adresse_automate": null,
+  "reference_rapport": "VER-2026-3668",
+  "site": "SYB-01",
+  "constructeur": "VERPAX",
+  "modele": "QUENIOZOR 120",
+  "technicien": "GARNIER Manon",
+  "date_intervention": "2026-04-06",
+  "date_validation": "2026-04-21",
+  "volume_dose_l": 1.475,
+  "debit_l_h": 2580,
+  "pression_bar": null,
+  "statut": "CONFORME"
+}

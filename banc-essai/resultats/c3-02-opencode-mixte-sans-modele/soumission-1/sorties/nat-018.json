@@ -1,0 +1,15 @@
+{
+  "numero_serie": null,
+  "adresse_automate": null,
+  "reference_rapport": "ETA-2026-0205",
+  "site": "SAB-02",
+  "constructeur": "ZENINLOR",
+  "modele": "SARAELOR 85",
+  "technicien": "VAN DYKE Daniel",
+  "date_intervention": "2026-07-06",
+  "date_validation": "2026-04-08",
+  "volume_dose_l": 5.22,
+  "debit_l_h": 5220,
+  "pression_bar": null,
+  "statut": "CONFORME"
+}

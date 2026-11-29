@@ -1,0 +1,6 @@
+
+    __( O)>  ● new session · openai deepseek-v4.1-flash
+   \____)    20261129_1 · /travail
+     L L     goose is ready
+{"type":"message","message":{"id":"gen-1795995714-3VxZQt5mRHgiEVZuKvEO","role":"assistant","created":1795995715,"content":[{"type":"text","text":"OK."}],"metadata":{"userVisible":true,"agentVisible":true,"inference":{"provider":"openai","requestedModel":"deepseek-v4.1-flash"},"operations":{"llm":{"advertised_tools":["analyze","apps__create_app","apps__delete_app","apps__iterate_app","apps__list_apps","delegate","edit","extensionmanager__list_resources","extensionmanager__manage_extensions","extensionmanager__read_resource","extensionmanager__search_available_extensions","load","load_skill","read_image","shell","tree","write"]}}}}}
+{"type":"complete","total_tokens":4428,"input_tokens":4424,"output_tokens":4,"cache_read_input_tokens":0,"cache_write_input_tokens":0,"cost_usd":0.0002224}

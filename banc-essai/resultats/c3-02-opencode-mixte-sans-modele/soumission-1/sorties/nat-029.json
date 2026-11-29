@@ -1,0 +1,15 @@
+{
+  "numero_serie": "PYR-4387-7",
+  "adresse_automate": "192.168.006.025",
+  "reference_rapport": "REG-2026-8657",
+  "site": "SGM-01",
+  "constructeur": "PYRDOR",
+  "modele": "KALIOVAN 160",
+  "technicien": "STROUD Ryan",
+  "date_intervention": "2026-04-13",
+  "date_validation": "2026-04-25",
+  "volume_dose_l": 0.246,
+  "debit_l_h": 1020,
+  "pression_bar": null,
+  "statut": "CONFORME"
+}

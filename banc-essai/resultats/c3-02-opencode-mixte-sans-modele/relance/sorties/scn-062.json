@@ -1,0 +1,15 @@
+{
+  "numero_serie": "GAL-9280-9",
+  "adresse_automate": "023.006.202.006",
+  "reference_rapport": "REG-2026-3136",
+  "site": "SRB-01",
+  "constructeur": "GALAMOS",
+  "modele": "DRAIMAR 300",
+  "technicien": "MENARD Todi MENARY Elodie",
+  "date_intervention": null,
+  "date_validation": "2026-07-21",
+  "volume_dose_l": 1.0,
+  "debit_l_h": 1740,
+  "pression_bar": 1.87,
+  "statut": "A_REVOIR"
+}

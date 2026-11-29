@@ -1,0 +1,15 @@
+{
+  "numero_serie": "HEL-7094-6",
+  "adresse_automate": "172.016.055.016",
+  "reference_rapport": "VER-2026-1987",
+  "site": null,
+  "constructeur": "HELVAN",
+  "modele": "POLMAR 250",
+  "technicien": "MAG LEAN Erin VEN",
+  "date_intervention": null,
+  "date_validation": "2026-05-01",
+  "volume_dose_l": 0.509,
+  "debit_l_h": 2520,
+  "pression_bar": 2.04,
+  "statut": "NON_CONFORME"
+}

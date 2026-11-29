@@ -1,0 +1,15 @@
+{
+  "numero_serie": "DRA-7761-0",
+  "adresse_automate": "010.012.053.029",
+  "reference_rapport": "ETA-2026-5806",
+  "site": "BEL-02",
+  "constructeur": "DRAPAX",
+  "modele": "BELIREL 120",
+  "technicien": "HOLLIS Rhys",
+  "date_intervention": null,
+  "date_validation": "2026-02-17",
+  "volume_dose_l": 0.246,
+  "debit_l_h": 1020,
+  "pression_bar": null,
+  "statut": "CONFORME"
+}

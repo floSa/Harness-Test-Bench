@@ -1,0 +1,15 @@
+{
+  "numero_serie": "VER-0273-3",
+  "adresse_automate": "172.016.058.015",
+  "reference_rapport": "REP-2026-1413",
+  "site": "SMA-01",
+  "constructeur": "VERPAX",
+  "modele": "LUMTON 300",
+  "technicien": "JOLY Élode ré SENN",
+  "date_intervention": "2026-09-04",
+  "date_validation": "2027-09-04",
+  "volume_dose_l": 1.017,
+  "debit_l_h": 3480,
+  "pression_bar": 4.0,
+  "statut": "A_REVOIR"
+}

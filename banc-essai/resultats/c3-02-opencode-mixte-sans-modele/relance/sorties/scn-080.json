@@ -1,0 +1,15 @@
+{
+  "numero_serie": null,
+  "adresse_automate": "192.168.050.082",
+  "reference_rapport": "ETA-2026-4759",
+  "site": "BER-01",
+  "constructeur": null,
+  "modele": "MIRGEN 120",
+  "technicien": "FAURE Notice FAURE Vaimie",
+  "date_intervention": "2026-01-31",
+  "date_validation": "2026-02-31",
+  "volume_dose_l": 1.052,
+  "debit_l_h": 1020,
+  "pression_bar": 3.2,
+  "statut": "NON_CONFORME"
+}

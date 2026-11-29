@@ -1,0 +1,15 @@
+{
+  "numero_serie": "DRA-5036-9",
+  "adresse_automate": "010.029.047.020",
+  "reference_rapport": "DEP-2026-6491",
+  "site": "SVD-01",
+  "constructeur": "DRAPAX",
+  "modele": "BELULVAN 600",
+  "technicien": null,
+  "date_intervention": "2026-05-19",
+  "date_validation": "2026-06-04",
+  "volume_dose_l": 5.192,
+  "debit_l_h": null,
+  "pression_bar": 2.4,
+  "statut": "CONFORME"
+}

@@ -1,0 +1,15 @@
+{
+  "numero_serie": "PYR-3596-4",
+  "adresse_automate": "192.168.034.056",
+  "reference_rapport": "VER-2026-3270",
+  "site": "SRA-01",
+  "constructeur": "PYRDOR",
+  "modele": "KALIOVAN 85",
+  "technicien": "JOLY Steffie",
+  "date_intervention": "2026-09-31",
+  "date_validation": "2026-09-30",
+  "volume_dose_l": 5.073,
+  "debit_l_h": 3900,
+  "pression_bar": null,
+  "statut": "CONFORME"
+}

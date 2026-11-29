@@ -1,0 +1,15 @@
+{
+  "numero_serie": "ULV-5626-7",
+  "adresse_automate": "172.016.043.062",
+  "reference_rapport": "QUA-2026-2437",
+  "site": null,
+  "constructeur": "ULVELSOL",
+  "modele": "ULVARPAX 300",
+  "technicien": "WHTHELD Liam WHITH EXO Han",
+  "date_intervention": "2026-07-03",
+  "date_validation": "2026-07-10",
+  "volume_dose_l": 0.906,
+  "debit_l_h": 2760,
+  "pression_bar": 3.1,
+  "statut": "CONFORME"
+}

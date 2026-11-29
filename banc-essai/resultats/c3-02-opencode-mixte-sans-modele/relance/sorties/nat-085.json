@@ -1,0 +1,15 @@
+{
+  "numero_serie": "FEN-2607-0",
+  "adresse_automate": "010.028.007.000",
+  "reference_rapport": null,
+  "site": "SAU-01",
+  "constructeur": "FENGEN",
+  "modele": "CORELQUIN 40",
+  "technicien": "ROYER Steffie",
+  "date_intervention": "2026-08-02",
+  "date_validation": "2026-04-09",
+  "volume_dose_l": 0.324,
+  "debit_l_h": null,
+  "pression_bar": 1.6,
+  "statut": "CONFORME"
+}

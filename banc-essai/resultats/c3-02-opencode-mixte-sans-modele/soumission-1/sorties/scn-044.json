@@ -1,0 +1,15 @@
+{
+  "numero_serie": "PYR-3452-0",
+  "adresse_automate": "010.019.052.086",
+  "reference_rapport": "DEP-2026-5438",
+  "site": "SMB-01",
+  "constructeur": "PYRDOR",
+  "modele": "KALIOVAN 40",
+  "technicien": "O'NEILL Erin ONE Nott Chin",
+  "date_intervention": null,
+  "date_validation": "2026-06-04",
+  "volume_dose_l": 0.324,
+  "debit_l_h": 5880,
+  "pression_bar": 2.0,
+  "statut": "CONFORME"
+}

@@ -1,0 +1,15 @@
+{
+  "numero_serie": "VER-1362-1",
+  "adresse_automate": "010.004.002.008",
+  "reference_rapport": "QUA-2026-0747",
+  "site": null,
+  "constructeur": "VERPAX",
+  "modele": null,
+  "technicien": "BRÉGEON Julien NNW",
+  "date_intervention": null,
+  "date_validation": "2026-04-21",
+  "volume_dose_l": null,
+  "debit_l_h": 1860,
+  "pression_bar": 18.0,
+  "statut": "CONFORME"
+}

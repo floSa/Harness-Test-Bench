@@ -1,0 +1,3 @@
+[0;93m2026-11-30 00:37:02.749016002 [W:onnxruntime:Default, telemetry_1ds.cc:613 operator()] Failed to persist telemetry device ID; using an in-memory identifier[m
+/travail/run.py:569: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  dark = sum(1 for px in gray.getdata() if px < 128)

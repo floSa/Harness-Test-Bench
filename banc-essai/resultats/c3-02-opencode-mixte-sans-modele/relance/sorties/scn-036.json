@@ -1,0 +1,15 @@
+{
+  "numero_serie": "MAB-0225-0",
+  "adresse_automate": "010.030.022.012",
+  "reference_rapport": "QUA-2026-5325",
+  "site": "SEA-01",
+  "constructeur": "MABMOS",
+  "modele": "LORILOR 300",
+  "technicien": null,
+  "date_intervention": null,
+  "date_validation": "2026-04-03",
+  "volume_dose_l": 1.986,
+  "debit_l_h": null,
+  "pression_bar": 0.53,
+  "statut": "CONFORME"
+}

@@ -1,0 +1,15 @@
+{
+  "numero_serie": "MAB-0202-7",
+  "adresse_automate": "172.016.021.068",
+  "reference_rapport": "REP-2026-4078",
+  "site": null,
+  "constructeur": "MABMOS",
+  "modele": "MIRVEX 450",
+  "technicien": "DOYLE Fiona",
+  "date_intervention": null,
+  "date_validation": "2026-06-05",
+  "volume_dose_l": 1.494,
+  "debit_l_h": 3,
+  "pression_bar": 2.9,
+  "statut": "CONFORME"
+}

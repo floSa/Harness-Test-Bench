@@ -1,0 +1,15 @@
+{
+  "numero_serie": "BEL-5105-8",
+  "adresse_automate": "172.016.058.091",
+  "reference_rapport": "ETA-2026-7420",
+  "site": "SEA-01",
+  "constructeur": "BELVAN",
+  "modele": "JUVNIS 900",
+  "technicien": "BÉRANGER Jérôme ANA",
+  "date_intervention": "2026-02-07",
+  "date_validation": "2026-02-14",
+  "volume_dose_l": 0.495,
+  "debit_l_h": 780,
+  "pression_bar": 1.22,
+  "statut": "A_REVOIR"
+}

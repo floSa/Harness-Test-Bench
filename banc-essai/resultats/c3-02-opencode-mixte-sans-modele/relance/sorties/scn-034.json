@@ -1,0 +1,15 @@
+{
+  "numero_serie": "NER-0007-1",
+  "adresse_automate": "172.016.028.055",
+  "reference_rapport": "ETA-2026-1148",
+  "site": "SOB-01",
+  "constructeur": "NERULTON",
+  "modele": "OST 4417",
+  "technicien": "LECUYER Yann ART Ti)",
+  "date_intervention": "2026-09-02",
+  "date_validation": null,
+  "volume_dose_l": null,
+  "debit_l_h": 6660,
+  "pression_bar": 2.2,
+  "statut": null
+}

@@ -1,0 +1,15 @@
+{
+  "numero_serie": "BEL-5524-4",
+  "adresse_automate": "192.168.055.002",
+  "reference_rapport": "REP-2026-9211",
+  "site": null,
+  "constructeur": "BELVAN",
+  "modele": null,
+  "technicien": "Saint-Amaury-sur-Morge LE GOFF Noémie",
+  "date_intervention": "2026-04-02",
+  "date_validation": "2026-05-10",
+  "volume_dose_l": null,
+  "debit_l_h": null,
+  "pression_bar": 1.96,
+  "statut": "A_REVOIR"
+}

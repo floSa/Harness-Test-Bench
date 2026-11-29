@@ -1,0 +1,15 @@
+{
+  "numero_serie": "HEL-4634-2",
+  "adresse_automate": null,
+  "reference_rapport": "REP-2026-0682",
+  "site": "SMB-01",
+  "constructeur": "HELVAN",
+  "modele": "POLMAR 160",
+  "technicien": "HEBERT Margot Xebel azo",
+  "date_intervention": "2026-07-08",
+  "date_validation": "2026-07-16",
+  "volume_dose_l": 1.0,
+  "debit_l_h": 960,
+  "pression_bar": 2.3,
+  "statut": "CONFORME"
+}

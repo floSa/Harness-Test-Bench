@@ -1,0 +1,15 @@
+{
+  "numero_serie": "MAB-0520-7",
+  "adresse_automate": "172.016.014.066",
+  "reference_rapport": "VER-2026-1325",
+  "site": null,
+  "constructeur": "MABMOS",
+  "modele": "RILPAX 900",
+  "technicien": "MARCHAL Pauline MARCHAL Pauline",
+  "date_intervention": "2026-05-30",
+  "date_validation": "2026-06-13",
+  "volume_dose_l": null,
+  "debit_l_h": 500,
+  "pression_bar": 1.6,
+  "statut": "CONFORME"
+}

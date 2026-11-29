@@ -1,0 +1,15 @@
+{
+  "numero_serie": "MAB-1234-4",
+  "adresse_automate": "192.168.025.048",
+  "reference_rapport": "REP-2026-5699",
+  "site": "GBR-01",
+  "constructeur": "MABMOS",
+  "modele": "CORARNIS 600",
+  "technicien": "HOLLIS Olivia HOSLLA Otivie",
+  "date_intervention": "2026-10-07",
+  "date_validation": "2026-10-18",
+  "volume_dose_l": 0.333,
+  "debit_l_h": 1200,
+  "pression_bar": 7.5,
+  "statut": "A_REVOIR"
+}

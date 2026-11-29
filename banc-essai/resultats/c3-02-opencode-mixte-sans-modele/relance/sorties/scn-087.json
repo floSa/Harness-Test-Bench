@@ -1,0 +1,15 @@
+{
+  "numero_serie": "VER-0202-6",
+  "adresse_automate": "010.005.000.254",
+  "reference_rapport": "VER-2026-8978",
+  "site": null,
+  "constructeur": "VERPAX",
+  "modele": null,
+  "technicien": null,
+  "date_intervention": "2026-09-27",
+  "date_validation": "2026-03-10",
+  "volume_dose_l": 1.559,
+  "debit_l_h": null,
+  "pression_bar": 2.3,
+  "statut": "A_REVOIR"
+}

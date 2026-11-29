@@ -1,0 +1,15 @@
+{
+  "numero_serie": "MAB-0450-0",
+  "adresse_automate": "192.168.051.071",
+  "reference_rapport": "ETA-2026-9312",
+  "site": null,
+  "constructeur": "MABMOS",
+  "modele": "VERMOS 250",
+  "technicien": "HOLLIS Erin",
+  "date_intervention": "2026-09-13",
+  "date_validation": "2026-09-17",
+  "volume_dose_l": 1.0,
+  "debit_l_h": 2940,
+  "pression_bar": 3.37,
+  "statut": "NON_CONFORME"
+}

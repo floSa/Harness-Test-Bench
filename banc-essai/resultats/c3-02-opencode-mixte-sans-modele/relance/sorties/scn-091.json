@@ -1,0 +1,15 @@
+{
+  "numero_serie": "NER-4911-4",
+  "adresse_automate": null,
+  "reference_rapport": "DEP-2026-1638",
+  "site": "VER-02",
+  "constructeur": "NERULTON",
+  "modele": "ULVORBEL 120",
+  "technicien": null,
+  "date_intervention": "2026-03-05",
+  "date_validation": "2026-04-13",
+  "volume_dose_l": null,
+  "debit_l_h": 960,
+  "pression_bar": 2.18,
+  "statut": "CONFORME"
+}

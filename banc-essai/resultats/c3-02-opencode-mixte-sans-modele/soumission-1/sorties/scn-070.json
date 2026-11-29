@@ -1,0 +1,15 @@
+{
+  "numero_serie": "ULV-9508-3",
+  "adresse_automate": "192.168.052.040",
+  "reference_rapport": null,
+  "site": null,
+  "constructeur": "ULVELSOL",
+  "modele": null,
+  "technicien": null,
+  "date_intervention": "2026-07-26",
+  "date_validation": "2026-08-03",
+  "volume_dose_l": 4.942,
+  "debit_l_h": 480,
+  "pression_bar": 1.27,
+  "statut": "CONFORME"
+}

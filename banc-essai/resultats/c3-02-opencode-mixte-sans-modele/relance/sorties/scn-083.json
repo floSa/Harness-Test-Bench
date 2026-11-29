@@ -1,0 +1,15 @@
+{
+  "numero_serie": "KAL-3964-4",
+  "adresse_automate": "172.016.006.037",
+  "reference_rapport": "QUA-2026-2054",
+  "site": "BEL-01",
+  "constructeur": "KALAEDOR",
+  "modele": "MIRVEX 600",
+  "technicien": "STROUD Sarah STROUD Barak",
+  "date_intervention": "2026-04-31",
+  "date_validation": "2026-06-31",
+  "volume_dose_l": 0.742,
+  "debit_l_h": null,
+  "pression_bar": 2.56,
+  "statut": "CONFORME"
+}

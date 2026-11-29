@@ -1,0 +1,15 @@
+{
+  "numero_serie": "NER-5910-5",
+  "adresse_automate": "192.168.036.001",
+  "reference_rapport": "VER-2026-2254",
+  "site": "SAA-01",
+  "constructeur": "NERULTON",
+  "modele": "NEVELTON 40",
+  "technicien": null,
+  "date_intervention": "2026-03-02",
+  "date_validation": "2026-04-16",
+  "volume_dose_l": 2.026,
+  "debit_l_h": null,
+  "pression_bar": 1.55,
+  "statut": "A_REVOIR"
+}

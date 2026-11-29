@@ -1,0 +1,15 @@
+{
+  "numero_serie": "MAB-2649-8",
+  "adresse_automate": "192.168.035.002",
+  "reference_rapport": "DEP-2026-0498",
+  "site": "SYA-01",
+  "constructeur": "MABMOS",
+  "modele": "BELULVAN 40",
+  "technicien": "DOYLE Owen VA",
+  "date_intervention": "2026-01-08",
+  "date_validation": "2026-08-10",
+  "volume_dose_l": 0.744,
+  "debit_l_h": null,
+  "pression_bar": 7.5,
+  "statut": "NON_CONFORME"
+}
