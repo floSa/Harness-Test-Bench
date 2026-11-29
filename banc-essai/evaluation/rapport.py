@@ -219,6 +219,19 @@ def markdown(r):
             t, x = note["par_piege"].get(k), rel.get("par_piege", {}).get(k)
             fmt = lambda d: (f"{d['resolus']} sur {d['total']}", pc(d["part"])) if d else ("", "")
             L.append(f"| `{k}` | {fmt(t)[0]} | {fmt(t)[1]} | {fmt(x)[0]} | {fmt(x)[1]} |")
+        if note.get("par_groupe"):
+            L += ["", "## Scores par corpus, lieu, numérisation et manuscrit", "",
+                  "Documents parfaits, puis champs parfaits, par groupe (suite gouvernée v4).", "",
+                  "| Groupe | Test : documents | Test : champs | Relance : documents | Relance : champs |",
+                  "|---|---|---|---|---|"]
+            gs = sorted(set(note["par_groupe"]) | set(note.get("documents_par_groupe", {})))
+            for g in gs:
+                cel = []
+                for n in (note, rel):
+                    d, c = (n.get("documents_par_groupe") or {}).get(g), (n.get("par_groupe") or {}).get(g)
+                    cel += [f"{d['parfaits']} sur {d['total']} ({pc(d['part'])})" if d else "",
+                            f"{c['parfaits']} sur {c['total']} ({pc(c['part'])})" if c else ""]
+                L.append(f"| `{g}` | " + " | ".join(cel) + " |")
         L += ["", "| Leurre choisi (soumission finale) | Nombre |", "|---|---|"]
         L += [f"| {k} | {v} |" for k, v in sorted(note["leurres_choisis"].items())] + [""]
     if r["tache"] == "jouet" and note:

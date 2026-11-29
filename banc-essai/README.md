@@ -58,6 +58,7 @@ Tâche goldset :
 | `dossiers` | recoupement des pièces d'un dossier d'équipement (rapports annulés, remplacés, rectificatifs) | raisonnement sur plusieurs documents |
 | `goldset` | les champs d'un goldset importé (PDF de l'entreprise et leurs réponses) | la tâche réelle de l'entreprise |
 | `gouvernee-format-ecrit`, `gouvernee-par-exemple` | 13 valeurs au format canonique d'une base gouvernée, 41 pièges ; format écrit dans les consignes ou seulement visible dans les exemples ; 3 soumissions, retour par champ | trouver, mettre en forme, déduire la valeur qui fait foi, généraliser ([cahier des charges](../documentations/cahier-des-charges-extraction-v3.md)) |
+| `gv4-<natif\|scanne\|mixte>-<format-ecrit\|par-exemple>` (6 recettes) | suite gouvernée v4 : corpus natif (texte sélectionnable), scanné (pages en image, manuscrit localisé) ou les deux ; valeur dans un tableau, le texte, les deux, en contradiction ou sur un visuel ; 3 soumissions, retour par champ ; rapport par corpus, lieu, numérisation et manuscrit | idem, plus lire un document non structuré (OCR, vision) ([projet v4](../documentations/projet-suite-gouvernee-v4.md)) |
 
 ## Commandes essentielles
 
@@ -74,6 +75,7 @@ uv run --project banc-essai/evaluation python banc-essai/evaluation/verifier_api
 harnais/verifier-connexion.sh <harnais>               # branchement d'un harnais au modèle (un message)
 banc-essai/cage/lancer.sh <harnais> goldset           # essai sur le goldset
 banc-essai/cage/lancer.sh <harnais> gouvernee-par-exemple   # essai sur la suite d'extraction gouvernée
+banc-essai/cage/lancer.sh <harnais> gv4-mixte-par-exemple   # essai sur la suite gouvernée v4, corpus natif et scanné
 python3 banc-essai/cage/suivi.py <essai>              # suivre un essai
 uv run --project banc-essai/evaluation pytest banc-essai/evaluation/tests   # tests automatiques du banc
 ```

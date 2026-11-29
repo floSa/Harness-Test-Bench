@@ -228,9 +228,29 @@ def retour(st):
 
 # Note d'une soumission ------------------------------------------------------------------------
 
+def groupes_document(v):
+    """Version 4 : support (natif, scanné), qualité de numérisation, éléments manuscrits du document."""
+    if "support" not in v:
+        return []
+    g = [f"support|{v['support']}"]
+    if v.get("scan"):
+        g.append(f"scan|{v['scan']}")
+    g += [f"manuscrit|{m}" for m in v.get("manuscrit", [])]
+    return g
+
+
+def groupes_champ(v, cle):
+    """Groupes d'un champ : ceux du document et le lieu de la bonne valeur (tableau, texte, les deux,
+    contradiction, visuel ; « placement » quand un piège de placement ou d'absence le fixe)."""
+    if "support" not in v:
+        return []
+    return groupes_document(v) + [f"lieu|{v.get('lieux', {}).get(cle, 'placement')}"]
+
+
 def noter(reponses, attendus, verites):
     cles = champs(verites)
     detail, par_piege, leurres = {}, defaultdict(lambda: [0, 0]), Counter()
+    par_groupe, docs_groupe = defaultdict(lambda: [0, 0]), defaultdict(lambda: [0, 0])   # version 4
     compte = Counter()
     docs_parfaits = 0
     nulls = valeurs = 0
@@ -254,8 +274,15 @@ def noter(reponses, attendus, verites):
                 for k in (f"{p['id']}|{p['etiquette']}", f"*|{p['etiquette']}", f"{p['id']}|*"):
                     par_piege[k][1] += 1
                     par_piege[k][0] += st == "parfait"
+            for g in groupes_champ(v, cle):
+                par_groupe[g][1] += 1
+                par_groupe[g][0] += st == "parfait"
         detail[i] = d
-        docs_parfaits += all(x["statut"] == "parfait" for x in d.values())
+        parfait = all(x["statut"] == "parfait" for x in d.values())
+        docs_parfaits += parfait
+        for g in groupes_document(v):
+            docs_groupe[g][1] += 1
+            docs_groupe[g][0] += parfait
     n_champs = len(verites) * len(cles)
     fond_ok = compte["parfait"] + compte["format_inattendu"]
     return {
@@ -269,6 +296,9 @@ def noter(reponses, attendus, verites):
         "taux_invention": round(compte["invente"] / nulls, 4) if nulls else None,
         "taux_oubli": round(compte["oublie"] / valeurs, 4) if valeurs else None,
         "par_piege": {k: {"resolus": a, "total": b, "part": round(a / b, 4)} for k, (a, b) in sorted(par_piege.items())},
+        "par_groupe": {k: {"parfaits": a, "total": b, "part": round(a / b, 4)} for k, (a, b) in sorted(par_groupe.items())},
+        "documents_par_groupe": {k: {"parfaits": a, "total": b, "part": round(a / b, 4)}
+                                 for k, (a, b) in sorted(docs_groupe.items())},
         "detail": detail,
     }
 

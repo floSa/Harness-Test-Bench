@@ -5,7 +5,8 @@
 #
 # <harnais> : dossier harnais/<harnais>/ (lot 4), ou « sonde » (banc-essai/cage/sonde/, preuves
 # du lot 3), ou « factice » (banc-essai/cage/factice/, vérification du lanceur sur l'extraction). Le harnais est lancé dans la cage par /opt/harnais/lancer.sh "<message>".
-# <recette> : sans-aide, avec-aide, dossiers, goldset, gouvernee-format-ecrit, gouvernee-par-exemple ou jouet. goldset : jeu importé par
+# <recette> : sans-aide, avec-aide, dossiers, goldset, gouvernee-format-ecrit, gouvernee-par-exemple,
+# gv4-<natif|scanne|mixte>-<format-ecrit|par-exemple> ou jouet. goldset : jeu importé par
 # banc-essai/corpus/importer_goldset.py, dans $BANC_GOLDSET (banc-essai/corpus/goldset par défaut),
 # avec un schéma validé et des consignes générées (banc-essai/corpus/consignes_goldset.py).
 #
@@ -22,8 +23,8 @@ RACINE="$(cd "$(dirname "$0")/../.." && pwd)"
 CAGE="$RACINE/banc-essai/cage"
 EVAL="$RACINE/banc-essai/evaluation"
 TRACES="$RACINE/banc-essai/traces"
-[ $# -ge 2 ] || { sed -n '2,17p' "$0" >&2; exit 2; }
-NOM=$1 RECETTE=$2 GOLDSET=; shift 2
+[ $# -ge 2 ] || { sed -n '2,20p' "$0" >&2; exit 2; }
+NOM=$1 RECETTE=$2 GOLDSET= RELANCE=; shift 2
 ESSAI="$NOM-$RECETTE-$(date +%Y%m%d-%H%M%S)" DUREE=7200 MESSAGE="Suis les consignes de consignes.md."
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -36,6 +37,10 @@ done
 case "$RECETTE" in sans-aide|avec-aide) TACHE=extraction JEU="$RACINE/banc-essai/corpus/test-cache" ;;
   dossiers) TACHE=dossiers JEU="$RACINE/banc-essai/corpus/dossiers/test-cache" ;;
   gouvernee-format-ecrit|gouvernee-par-exemple) TACHE=gouvernee JEU="$RACINE/banc-essai/corpus/gouvernee/test-cache" ;;
+  gv4-natif-*|gv4-scanne-*|gv4-mixte-*) C=${RECETTE#gv4-}; C=${C%%-*}
+    case "${RECETTE#gv4-$C-}" in format-ecrit|par-exemple) ;; *) echo "recette inconnue : $RECETTE" >&2; exit 2 ;; esac
+    TACHE=gouvernee JEU="$RACINE/banc-essai/corpus/gouvernee-v4/$C/test-cache" RELANCE="$RACINE/banc-essai/corpus/gouvernee-v4/$C/relance"
+    [ -d "$JEU/verite" ] || { echo "$JEU absent : lancer banc-essai/corpus/gv4_generer.py" >&2; exit 1; } ;;
   goldset) TACHE=goldset GOLDSET=$(realpath -m "${BANC_GOLDSET:-$RACINE/banc-essai/corpus/goldset}") JEU="$GOLDSET/test-cache"
     python3 -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get("valide") else 1)' "$GOLDSET/schema.json" 2>/dev/null \
       || { echo "goldset : $GOLDSET/schema.json absent ou non validé (banc-essai/documentation/goldset.md)" >&2; exit 1; }
@@ -129,7 +134,7 @@ if [ "$TACHE" != jouet ] && [ -f "$RES/evaluation/fin.json" ]; then
   python3 "$TRACES/cles.py" "$ESSAI-relance" >/dev/null
   uv run -q --project "$EVAL" python "$EVAL/relancer.py" --espace "$ESPACE" --essai "$RES" \
     --cle "$TRACES/secrets/cle-$ESSAI-relance.env" --maison "$MAISON" --tache "$TACHE" \
-    ${GOLDSET:+--jeu "$GOLDSET/relance"} || true
+    ${GOLDSET:+--jeu "$GOLDSET/relance"} ${RELANCE:+--jeu "$RELANCE"} || true
   sleep 10
   DEPENSE_RELANCE=$(python3 "$TRACES/cles.py" --depense "$ESSAI-relance")
   python3 "$TRACES/cles.py" --supprimer "$ESSAI-relance" >/dev/null || echo "clé $ESSAI-relance non supprimée" >&2

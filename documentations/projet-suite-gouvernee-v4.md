@@ -108,7 +108,7 @@ Sources : Augraphy, licence MIT ([PyPI](https://pypi.org/project/augraphy/), [ar
 1. Validation de ce projet (fait, avec les ajustements des sections 5 et 6).
 2. Trois documents d'exemple avec leurs annotations ; validation (fait).
 3. Génération complète (100 natifs, 100 scannés), contrôles, tests, empreintes (fait, section 9).
-4. Cahier des charges version 4, recettes et API par corpus, rapport par corpus, journal.
+4. Recettes, API et rapport par corpus (fait, section 10) ; cahier des charges version 4.
 
 ## 8. Exemples à valider
 
@@ -146,4 +146,19 @@ Contrôles sur les trois : solution de référence à 100 % ; texte imprimé pr�
 | Reproductibilité | exemples régénérés identiques octet pour octet aux mêmes documents du corpus complet |
 
 Versionnés : jeux fournis des deux corpus (sans les annotations du scanné, régénérables), exemples, référentiels, bilan de lecture, empreintes (`gouvernee-v4/empreintes.sha256`). Jamais versionnés : `test-cache/` et `relance/`.
+
+## 10. Branchement sur le banc
+
+| Critère | `gv4-natif-*` | `gv4-scanne-*` | `gv4-mixte-*` |
+|---|---|---|---|
+| Documents fournis au harnais | 40 natifs | 40 scannés | 80 (40 + 40) |
+| Test caché (API) | 30 | 30 | 60 |
+| Relance | 30 | 30 | 60 |
+| Jeu de l'API | `gouvernee-v4/natif/test-cache` | `gouvernee-v4/scanne/test-cache` | `gouvernee-v4/mixte/test-cache` (liens vers les deux, `gv4_generer.py --mixte`) |
+
+Chaque corpus existe en deux recettes : `format-ecrit` (tableau des formats dans les consignes) et `par-exemple` (format visible dans les réponses fournies seulement). Les consignes sont composées par `preparer.py` depuis `banc-essai/recettes/gouvernee-v4/` (modèle, clés de chaque mode) ; elles décrivent le support des PDF (texte sélectionnable, pages en image, complétés à la main) sans rien dire des pièges.
+
+API, 3 soumissions et retour par champ : ceux de la version 3 (tâche `gouvernee`). La note ajoute, pour la v4, les documents parfaits et les champs parfaits par groupe : corpus (`support|natif`, `support|scanne`), lieu de la bonne valeur (`lieu|tableau`, `lieu|texte`, `lieu|les_deux`, `lieu|contradiction`, `lieu|visuel`, `lieu|placement`), qualité de numérisation (`scan|propre`, `scan|moyen`, `scan|degrade`) et élément manuscrit (`manuscrit|…`). Le rapport d'essai les présente au test et à la relance.
+
+Lancement : `banc-essai/cage/lancer.sh <harnais> gv4-<corpus>-<mode>`, après `banc-essai/traces/demarrer.sh`.
 

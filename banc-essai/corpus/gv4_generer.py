@@ -4,6 +4,7 @@ Usage (depuis banc-essai/corpus/) :
     uv run python gv4_generer.py                       les 200 documents dans gouvernee-v4/
     uv run python gv4_generer.py --ids nat-004 scn-011 quelques documents (mise au point)
     uv run python gv4_generer.py --exemples            trois documents d'exemple dans gouvernee-v4/exemples/
+    uv run python gv4_generer.py --mixte               jeux cachés des deux corpus réunis (gouvernee-v4/mixte/)
 
 Arborescence : gouvernee-v4/<natif|scanne>/<fourni|test-cache|relance>/ avec <id>.pdf, reponses/, verite/,
 annotations/, schema.json, verite.csv ; référentiels dans gouvernee-v4/referentiels/.
@@ -14,6 +15,8 @@ Les annotations d'un document scanné sont posées sur ses pages numérisées.
 import argparse
 import io
 import json
+import os
+import shutil
 from pathlib import Path
 
 import pymupdf
@@ -117,6 +120,24 @@ def controler(v, final, rendu, refs_csv):
     return ecarts
 
 
+def mixte(racine):
+    """Jeux cachés des deux corpus réunis (recettes gv4-mixte-*) : liens relatifs, sans copie."""
+    for dossier in ("test-cache", "relance"):
+        d = racine / "mixte" / dossier
+        if d.exists():
+            shutil.rmtree(d)
+        for sous in ("", "verite", "reponses"):
+            (d / sous).mkdir(parents=True, exist_ok=True)
+        for s in ("natif", "scanne"):
+            src = racine / s / dossier
+            for f in sorted(src.glob("*.pdf")):
+                (d / f.name).symlink_to(os.path.relpath(f, d))
+            for sous in ("verite", "reponses"):
+                for f in sorted((src / sous).glob("*.json")):
+                    (d / sous / f.name).symlink_to(os.path.relpath(f, d / sous))
+        shutil.copy2(racine / "natif" / dossier / "schema.json", d / "schema.json")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--graine", type=int, default=GRAINE)
@@ -124,6 +145,7 @@ def main():
     ap.add_argument("--ids", nargs="*")
     ap.add_argument("--exemples", action="store_true")
     ap.add_argument("--lister", action="store_true", help="résumé des documents fournis (choix des exemples)")
+    ap.add_argument("--mixte", action="store_true", help="réunit seulement les jeux cachés des deux corpus (gouvernee-v4/mixte/)")
     a = ap.parse_args()
     racine = Path(a.sortie) if a.sortie else ICI / "gouvernee-v4"
     docs, prest, cons = planifier4(a.graine)
@@ -132,6 +154,9 @@ def main():
             if d["jeu"] == "fourni":
                 from collections import Counter
                 print(d["id"], d["gabarit"], d["langue"], dict(Counter(d["lieux"].values())), d["manuscrit"])
+        return
+    if a.mixte:
+        mixte(racine)
         return
     refs = referentiels(a.graine, racine, prest, cons)
     refs_csv = rs.charger_refs(racine)
@@ -154,6 +179,7 @@ def main():
         for s in ("natif", "scanne"):
             for dossier in DOSSIERS.values():
                 ecrire_csv(racine / s / dossier)
+        mixte(racine)
     print(f"{n} documents ; {len(ecarts)} écart(s)")
     for e in ecarts[:40]:
         print("  ", e)

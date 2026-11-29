@@ -51,3 +51,34 @@ def test_jeux_fournis():
             assert (d / f"{v['id']}.pdf").exists()
             modes = {o["mode"] for o in v["occurrences"]}
             assert v["support"] == s and (s == "scanne" or "manuscrit" not in modes), v["id"]
+
+
+def test_recettes_v4(tmp_path):
+    import preparer
+    for recette in preparer.RECETTES_V4:
+        d = preparer.preparer(recette, tmp_path / recette)
+        corpus = preparer.recette_v4(recette)[0]
+        n = 40 * len(preparer.CORPUS_V4[corpus])
+        assert len(list((d / "fourni").glob("*.pdf"))) == n
+        assert len(list((d / "fourni" / "reponses").glob("*.json"))) == n
+        assert (d / "referentiels" / "sites.csv").exists()
+        assert not list(d.rglob("verite*")) and not list(d.rglob("annotations"))
+        c = (d / "consignes.md").read_text()
+        assert "{{" not in c and "<!--" not in c and f"{n} rapports" in c
+        assert ("NNN.NNN.NNN.NNN" in c) == recette.endswith("format-ecrit")
+
+
+def test_notation_par_groupe():
+    import notation_gouvernee as ng
+    ids, attendus, verites = ng.charger_jeu(V4 / "scanne" / "fourni")
+    n = ng.noter(attendus, attendus, verites)
+    assert n["score"] == 1.0
+    assert n["documents_par_groupe"]["support|scanne"]["total"] == 40
+    assert {"lieu|tableau", "lieu|texte", "lieu|les_deux", "lieu|contradiction", "lieu|visuel"} <= set(n["par_groupe"])
+    rep = {i: dict(a) for i, a in attendus.items()}
+    i = next(i for i, v in verites.items() if v["lieux"].get("statut") == "contradiction")
+    rep[i]["statut"] = next(o["valeur"] for o in verites[i]["occurrences"]
+                            if o["cle"] == "statut" and "annule" in o["contexte"])
+    n = ng.noter(rep, attendus, verites)
+    assert n["detail"][i]["statut"]["statut"] == "leurre_choisi"
+    assert n["par_groupe"]["lieu|contradiction"]["part"] < 1

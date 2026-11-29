@@ -14,6 +14,7 @@ banc-essai/corpus/gouvernee/test-cache/
 banc-essai/corpus/gouvernee/relance/
 banc-essai/corpus/gouvernee-v4/*/test-cache/
 banc-essai/corpus/gouvernee-v4/*/relance/
+banc-essai/corpus/gouvernee-v4/mixte/
 # Annotations du corpus scanné : images de pages (environ 35 Mo), régénérables par gv4_generer.py.
 banc-essai/corpus/gouvernee-v4/scanne/*/annotations/
 banc-essai/corpus/augraphy_cache/
