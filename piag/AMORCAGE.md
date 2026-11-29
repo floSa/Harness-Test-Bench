@@ -1,6 +1,6 @@
 # Consigne d'amorçage : mettre en place le banc des harnais sur un poste d'entreprise
 
-Ce fichier est le prompt à donner à un agent de code sur le poste, dans le clone de la branche `PIAG` (par exemple : « Lis piag/AMORCAGE.md et exécute-le niveau par niveau, en t'arrêtant à chaque décision réservée. »).
+Ce fichier est le prompt à donner à un agent de code sur le poste, dans la copie de la branche `PIAG` récupérée en archive et versionnée sur le poste (`piag/README.md`, « Mise en route sur le poste » ; par exemple : « Lis piag/AMORCAGE.md et exécute-le niveau par niveau, en t'arrêtant à chaque décision réservée. »).
 
 ## Mission
 
@@ -36,21 +36,18 @@ Lire d'abord, dans cet ordre : `README.md`, `banc-essai/README.md`, `banc-essai/
 
 À lire : `banc-essai/documentation/securite-et-donnees.md`, `banc-essai/documentation/lancer-un-essai.md` (section 1).
 
-1. Garde-fous, avant toute autre chose :
+1. Dépôt, garde-fous et identité, avant toute autre chose. La mise en route (`piag/README.md`, « Mise en route sur le poste ») crée un dépôt git neuf sur le poste, avec l'identité du poste et les garde-fous. Vérifier :
 
    ```bash
-   outils/installer-garde-fous.sh --poste-entreprise
-   git config core.hooksPath        # doit afficher outils/git
-   ```
-
-2. Identité git : l'utilisateur copie `piag/identite.exemple` en `piag/identite.local` et le remplit. Puis :
-
-   ```bash
+   git config core.hooksPath                         # outils/git
+   test -e .poste-entreprise && echo "push refusé"
    git check-ignore piag/identite.local && . piag/identite.local
-   git config user.name "$GIT_UTILISATEUR" && git config user.email "$GIT_EMAIL"
+   git config user.name; git config user.email       # identité du poste ($GIT_UTILISATEUR, $GIT_EMAIL)
+   git log --format='%an <%ae>' | sort -u            # aucune autre identité que celle du poste
    ```
 
-   Vérifier `git config user.name` et `git config user.email`, et garder `COAUTEUR` pour la ligne `Co-authored-by` des commits.
+   Garder `COAUTEUR` pour la ligne `Co-authored-by` des commits. Si l'une de ces vérifications échoue, appliquer la partie manquante de la mise en route. Si `git log` montre une autre identité (dépôt obtenu par `git clone`), s'arrêter : repartir d'un dépôt neuf efface les commits locaux, c'est une décision de l'utilisateur.
+2. Lire `piag/identite.local` sans en recopier les valeurs dans un fichier versionné.
 3. Diagnostic, sans rien installer, écrit dans `piag/etat-du-poste.md` (tableau : élément, commande, résultat, OK ou KO, correction proposée) :
 
    | Élément | Commande | Attendu |
@@ -69,8 +66,8 @@ Lire d'abord, dans cet ordre : `README.md`, `banc-essai/README.md`, `banc-essai/
 
 4. Pour chaque KO : décrire la correction à l'utilisateur ; celles qui demandent des droits d'administration ou un réglage Windows sont à sa main.
 
-**Décision réservée :** toute installation système ou tout réglage Windows.
-**Fin du niveau 0 :** garde-fous et identité en place ; diagnostic complet ; tous les éléments indispensables (systemd, bubblewrap, Docker et images, uv, PyPI et GitHub joignables) à OK.
+**Décisions réservées :** toute installation système ou tout réglage Windows ; repartir d'un dépôt git neuf.
+**Fin du niveau 0 :** garde-fous et identité du poste en place, aucune autre identité dans `git log` ; diagnostic complet ; tous les éléments indispensables (systemd, bubblewrap, Docker et images, uv, PyPI et GitHub joignables) à OK.
 
 ## Niveau 1. Portail IAG et modèle Gemini 3.7 Flash
 

@@ -30,7 +30,7 @@ Le dépôt est public. Sur le poste d'entreprise, tout ce qui touche au goldset 
 | Secrets et identité | `.env`, `banc-essai/traces/secrets/`, `banc-essai/traces/certificats/`, `piag/identite.local` | non |
 | Espace de travail et dossier personnel de chaque essai (copies des documents, code et sessions du harnais) | `~/banc-espaces/<essai>/`, hors du dépôt | non ; à effacer à la fin de la campagne si les documents ne doivent pas rester sur le poste |
 
-Garde-fous git, installés une fois par clone :
+Garde-fous git, installés une fois par dépôt :
 
 ```bash
 outils/installer-garde-fous.sh --poste-entreprise

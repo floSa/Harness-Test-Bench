@@ -10,14 +10,24 @@ Branche `PIAG` : le banc des harnais, préparé pour un poste d'entreprise sous 
 
 ## Mise en route sur le poste
 
+La branche est récupérée en **archive**, sans le dossier `.git` : le poste n'emporte ni l'historique du dépôt ni l'identité de ses auteurs (nom et adresse inscrits dans chaque commit). Un dépôt git neuf est créé sur le poste, avec l'identité du poste.
+
 ```bash
-git clone --depth 1 --single-branch -b PIAG https://github.com/floSa/Harness-Test-Bench.git
-cd Harness-Test-Bench
+curl -fL -o PIAG.tar.gz https://github.com/floSa/Harness-Test-Bench/archive/refs/heads/PIAG.tar.gz
+tar -xzf PIAG.tar.gz && rm PIAG.tar.gz
+mv Harness-Test-Bench-PIAG Harness-Test-Bench && cd Harness-Test-Bench
+cp piag/identite.exemple piag/identite.local      # puis le remplir (valeurs entre guillemets)
+. piag/identite.local
+git init -b PIAG
+git config user.name "$GIT_UTILISATEUR" && git config user.email "$GIT_EMAIL"
 outils/installer-garde-fous.sh --poste-entreprise
-cp piag/identite.exemple piag/identite.local      # puis le remplir
+git add -A && git commit -q -m "PIAG : état de départ" -m "Co-authored-by: $COAUTEUR"
+git log --format='%an <%ae>' | sort -u           # seule l'identité du poste
 ```
 
-`--depth 1 --single-branch` : seul le dernier état de la branche est téléchargé, sans l'historique du dépôt.
+Si `github.com` n'est pas joignable depuis WSL : ouvrir la branche `PIAG` sur GitHub dans le navigateur, « Code », « Download ZIP », copier l'archive dans WSL, `unzip`, puis reprendre à la troisième ligne.
+
+Poste où la branche a déjà été clonée avec `git clone` : l'historique de ce clone garde l'identité des auteurs. Pour repartir d'un dépôt neuf sans perdre les fichiers : `rm -rf .git`, puis reprendre à `git init -b PIAG` ; les commits locaux déjà faits disparaissent (pas les fichiers, ni ce qui est hors git : `.env`, `goldset/`, import, résultats).
 
 Copier ensuite le goldset dans `goldset/` à la racine (forme attendue : [banc-essai/documentation/goldset.md](../banc-essai/documentation/goldset.md)), puis donner à l'agent de code :
 

@@ -6,6 +6,7 @@
 # GIT_UTILISATEUR : identifiant du compte qui commite sur le poste
 # GIT_EMAIL       : adresse associée à ce compte
 # COAUTEUR        : co-auteur de chaque commit, sous la forme « Nom <adresse> »
-GIT_UTILISATEUR=
-GIT_EMAIL=
-COAUTEUR=
+# Valeurs entre guillemets : le fichier est lu par le shell (. piag/identite.local).
+GIT_UTILISATEUR=""
+GIT_EMAIL=""
+COAUTEUR=""
