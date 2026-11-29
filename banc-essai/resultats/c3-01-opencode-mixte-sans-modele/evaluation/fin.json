@@ -1,0 +1,7 @@
+{
+  "heure": "2026-11-29T20:53:36+01:00",
+  "soumission_finale": 3,
+  "score_validation": 0.3,
+  "commande": ".venv/bin/python app/programme.py {entree} {sortie}",
+  "commentaire": null
+}

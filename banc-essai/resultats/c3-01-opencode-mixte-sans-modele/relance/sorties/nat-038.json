@@ -1,0 +1,15 @@
+{
+  "numero_serie": "GAL-9941-6",
+  "adresse_automate": "010.024.014.003",
+  "reference_rapport": "REG-2026-3800",
+  "site": "SMA-01",
+  "constructeur": "GALAMOS",
+  "modele": "DRAIMAR 900",
+  "technicien": "BRÉGEON Julien",
+  "date_intervention": "2026-02-13",
+  "date_validation": "2026-03-01",
+  "volume_dose_l": 0.253,
+  "debit_l_h": 3780.0,
+  "pression_bar": 5.6,
+  "statut": "A_REVOIR"
+}

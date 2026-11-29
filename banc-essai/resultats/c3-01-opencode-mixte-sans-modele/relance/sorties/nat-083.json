@@ -1,0 +1,15 @@
+{
+  "numero_serie": "VER-5811-5",
+  "adresse_automate": "010.014.045.017",
+  "reference_rapport": "DEP-2026-0754",
+  "site": "BEL-03",
+  "constructeur": "VERPAX",
+  "modele": "LUMTON 900",
+  "technicien": "RIVIÈRE Margot",
+  "date_intervention": "2026-02-28",
+  "date_validation": "2026-04-06",
+  "volume_dose_l": 0.254,
+  "debit_l_h": 5280.0,
+  "pression_bar": 3.3,
+  "statut": "CONFORME"
+}

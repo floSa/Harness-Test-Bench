@@ -1,0 +1,15 @@
+{
+  "numero_serie": "BEL-4208-5",
+  "adresse_automate": "010.021.024.013",
+  "reference_rapport": "DEP-2026-8329",
+  "site": "SRA-01",
+  "constructeur": "BELVAN",
+  "modele": "CALIRIX 85",
+  "technicien": "MERCIER Hugo",
+  "date_intervention": "2026-08-28",
+  "date_validation": "2026-08-29",
+  "volume_dose_l": 0.494,
+  "debit_l_h": null,
+  "pression_bar": 2.5,
+  "statut": "A_REVOIR"
+}

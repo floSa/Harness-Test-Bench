@@ -1,0 +1,15 @@
+{
+  "numero_serie": "VER-0273-3",
+  "adresse_automate": null,
+  "reference_rapport": "REP-2026-1413",
+  "site": "KER-01",
+  "constructeur": "VERPAX",
+  "modele": "LUMTON 300",
+  "technicien": "JOLY Élodie",
+  "date_intervention": null,
+  "date_validation": null,
+  "volume_dose_l": 1.017,
+  "debit_l_h": 3480.0,
+  "pression_bar": null,
+  "statut": "CONFORME"
+}

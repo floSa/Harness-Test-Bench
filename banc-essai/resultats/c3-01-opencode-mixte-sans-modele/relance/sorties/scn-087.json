@@ -1,0 +1,15 @@
+{
+  "numero_serie": "TAL-0530-6",
+  "adresse_automate": null,
+  "reference_rapport": "VER-2026-8978",
+  "site": "SAA-01",
+  "constructeur": "TALARLOR",
+  "modele": "CALIDAL 85",
+  "technicien": null,
+  "date_intervention": "2026-10-03",
+  "date_validation": "2026-10-03",
+  "volume_dose_l": 1.53,
+  "debit_l_h": 1500.0,
+  "pression_bar": 2.3,
+  "statut": "A_REVOIR"
+}

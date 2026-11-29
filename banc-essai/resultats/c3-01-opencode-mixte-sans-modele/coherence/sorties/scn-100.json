@@ -1,0 +1,15 @@
+{
+  "numero_serie": "CAL-7542-4",
+  "adresse_automate": "172.016.013.028",
+  "reference_rapport": "ETA-2026-6101",
+  "site": "SAV-02",
+  "constructeur": "CALAETIS",
+  "modele": "CORZOR 160",
+  "technicien": "DELMAS Noémie",
+  "date_intervention": null,
+  "date_validation": "2026-03-04",
+  "volume_dose_l": null,
+  "debit_l_h": 25.0,
+  "pression_bar": 1.66,
+  "statut": "NON_CONFORME"
+}

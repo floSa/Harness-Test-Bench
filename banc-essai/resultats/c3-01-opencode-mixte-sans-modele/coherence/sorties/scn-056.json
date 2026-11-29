@@ -1,0 +1,15 @@
+{
+  "numero_serie": "ZEN-1234-4",
+  "adresse_automate": "192.168.025.048",
+  "reference_rapport": "REP-2026-5699",
+  "site": "GBR-01",
+  "constructeur": "ZENINLOR",
+  "modele": "CORARNIS 600",
+  "technicien": "HOLLIS Olivia",
+  "date_intervention": "2026-10-07",
+  "date_validation": "2027-10-07",
+  "volume_dose_l": null,
+  "debit_l_h": 1200.0,
+  "pression_bar": 3.1,
+  "statut": "CONFORME"
+}

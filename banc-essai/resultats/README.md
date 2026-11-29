@@ -7,7 +7,7 @@ Page régénérée à la fin de chaque essai (`banc-essai/evaluation/index_resul
 | Essai | Nature | Début | Harnais | Recette | Score final | Score de relance | Durée | Appels au modèle | Coût |
 |---|---|---|---|---|---|---|---|---|---|
 | [jouet-factice](jouet-factice/rapport.md) | essai factice (fausses solutions) |  |  |  | 70,0 % |  |  |  |  |
-| [essai-factice](essai-factice/rapport.md) | essai factice (fausses solutions) |  |  |  | 12,4 % | 11,3 % |  |  |  |
+| [essai-factice](essai-factice/rapport.md) | essai factice (fausses solutions) |  |  |  | 0,0 % | 0,0 % |  |  |  |
 | [captures](captures/rapport.md) | essai de campagne |  |  |  |  |  |  |  |  |
 | [manuel-opencode-jouet](manuel-opencode-jouet/rapport.md) | essai de campagne |  |  |  |  |  |  |  |  |
 | [preuve-cage](preuve-cage/rapport.md) | preuve de la cage (sonde) | 2026-11-19 17:02 | sonde | jouet |  |  | 3 s | 2 |  |
@@ -29,5 +29,7 @@ Page régénérée à la fin de chaque essai (`banc-essai/evaluation/index_resul
 | [c1-04-pi-avec-aide](c1-04-pi-avec-aide/rapport.md) | essai de campagne | 2026-11-20 01:10 | pi | avec-aide | 100,0 % | 99,3 % | 1615 s | 365 | 0,2738 $ |
 | [c2-01-opencode-dossiers](c2-01-opencode-dossiers/rapport.md) | essai de campagne | 2026-11-24 06:18 | opencode | dossiers | 99,4 % | 99,4 % | 3721 s | 691 | 0,8676 $ |
 | [piag-sonde-portail](piag-sonde-portail/rapport.md) | tâche jouet (mise au point) | 2026-11-27 09:40 | sonde | jouet |  |  | 6 s | 2 | 0,0000 $ |
+| [connexion-opencode-20261129-180121](connexion-opencode-20261129-180121/rapport.md) | tâche jouet (mise au point) | 2026-11-29 18:01 | opencode | jouet |  |  | 6 s | 2 | 0,0003 $ |
+| [c3-01-opencode-mixte-sans-modele](c3-01-opencode-mixte-sans-modele/rapport.md) | essai de campagne | 2026-11-29 18:01 | opencode | mixte-par-exemple-sans-modele | 10,0 % | 8,3 % | 10338 s | 404 | 0,6225 $ |
 
 Score final : part des champs justes sur le test caché (tâche jouet : part des cas cachés réussis). Score de relance : même mesure, workflow relancé sans le harnais sur le jeu de relance (documents neufs).

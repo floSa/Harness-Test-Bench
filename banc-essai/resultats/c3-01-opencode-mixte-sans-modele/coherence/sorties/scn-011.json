@@ -1,0 +1,15 @@
+{
+  "numero_serie": "ZEN-0331-6",
+  "adresse_automate": "172.016.058.019",
+  "reference_rapport": "ETA-2026-7420",
+  "site": "SEA-01",
+  "constructeur": "ZENINLOR",
+  "modele": "JUVNIS 900",
+  "technicien": "BÉRANGER Jérôme",
+  "date_intervention": "2026-02-07",
+  "date_validation": "2026-02-14",
+  "volume_dose_l": 0.495,
+  "debit_l_h": null,
+  "pression_bar": 1.22,
+  "statut": "CONFORME"
+}

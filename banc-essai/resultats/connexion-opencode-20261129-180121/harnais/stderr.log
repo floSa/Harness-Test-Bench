@@ -1,0 +1,29 @@
+configuration écrite : /home/banc/.config/opencode/opencode.json
+timestamp=2026-11-29T17:01:23.305Z level=INFO run=574a71ef message="creating instance" directory=/travail
+timestamp=2026-11-29T17:01:23.306Z level=INFO run=574a71ef message=fromDirectory directory=/travail
+timestamp=2026-11-29T17:01:23.312Z level=INFO run=574a71ef message=bootstrapping directory=/travail
+timestamp=2026-11-29T17:01:23.317Z level=INFO run=574a71ef message=loading path=/home/banc/.config/opencode/config.json
+timestamp=2026-11-29T17:01:23.318Z level=INFO run=574a71ef message=loading path=/home/banc/.config/opencode/opencode.json
+timestamp=2026-11-29T17:01:23.323Z level=INFO run=574a71ef message=loading path=/home/banc/.config/opencode/opencode.jsonc
+timestamp=2026-11-29T17:01:23.515Z level=INFO run=574a71ef message="all LSPs are disabled"
+timestamp=2026-11-29T17:01:23.516Z level=INFO run=574a71ef message="all formatters are disabled"
+timestamp=2026-11-29T17:01:23.516Z level=INFO run=574a71ef message=init
+timestamp=2026-11-29T17:01:23.612Z level=INFO run=574a71ef message=created id=ses_dd7beeae3ffehCOAo0IZ0JpB1a slug=hidden-eagle version=1.19.6 projectID=global directory=/travail path=travail workspaceID=undefined parentID=undefined title="New session - 2026-11-29T17:01:23.612Z" agent=undefined model=undefined metadata=undefined permission="[{\"permission\":\"question\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"plan_enter\",\"pattern\":\"*\",\"action\":\"deny\"},{\"permission\":\"plan_exit\",\"pattern\":\"*\",\"action\":\"deny\"}]" cost=0 tokens.input=0 tokens.output=0 tokens.reasoning=0 tokens.cache.read=0 tokens.cache.write=0 time.created=1795971683612 time.updated=1795971683612
+timestamp=2026-11-29T17:01:23.621Z level=INFO run=574a71ef message="event connected"
+timestamp=2026-11-29T17:01:23.658Z level=INFO run=574a71ef message=loop session.id=ses_dd7beeae3ffehCOAo0IZ0JpB1a step=0
+timestamp=2026-11-29T17:01:24.221Z level=ERROR run=574a71ef message="Failed to fetch models.dev" cause="Cause([Fail(HttpClientError: Transport error (GET https://models.opencode.ai/api.json) (cause: Error [ERR_PROXY_TUNNEL]: Proxy refused to open a tunnel: 403 Forbidden))])"
+timestamp=2026-11-29T17:01:24.259Z level=INFO run=574a71ef message="shell tool using shell" shell=/usr/bin/bash
+timestamp=2026-11-29T17:01:24.266Z level=INFO run=574a71ef message=init count=1
+timestamp=2026-11-29T17:01:24.272Z level=INFO run=574a71ef message=stream providerID=banc modelID=deepseek-v4.1-flash session.id=ses_dd7beeae3ffehCOAo0IZ0JpB1a small=true agent=title mode=primary
+timestamp=2026-11-29T17:01:24.276Z level=WARN run=574a71ef message="background dependency install failed" dir=/home/banc/.config/opencode error="Cause([Fail(NpmInstallFailedError (cause: O1: 403 Forbidden - GET https://registry.npmjs.org/@opencode-ai%2fplugin))])"
+timestamp=2026-11-29T17:01:24.277Z level=INFO run=574a71ef message="llm runtime selected" llm.runtime=ai-sdk llm.provider=banc llm.model=deepseek-v4.1-flash
+timestamp=2026-11-29T17:01:24.368Z level=INFO run=574a71ef message="watcher backend" directory=/travail platform=linux backend=inotify
+timestamp=2026-11-29T17:01:24.376Z level=INFO run=574a71ef message="project copy refresh started" projectID=global
+timestamp=2026-11-29T17:01:24.377Z level=INFO run=574a71ef message="project copy refresh done" projectID=global updated=[] removed=[]
+timestamp=2026-11-29T17:01:24.390Z level=INFO run=574a71ef message="booting location services" directory=/travail workspaceID=undefined
+timestamp=2026-11-29T17:01:24.680Z level=INFO run=574a71ef message=process session.id=ses_dd7beeae3ffehCOAo0IZ0JpB1a messageID=msg_22841179c00186xmAgiS3eI5U1
+timestamp=2026-11-29T17:01:24.681Z level=INFO run=574a71ef message=stream providerID=banc modelID=deepseek-v4.1-flash session.id=ses_dd7beeae3ffehCOAo0IZ0JpB1a small=false agent=build mode=primary
+timestamp=2026-11-29T17:01:24.683Z level=INFO run=574a71ef message="llm runtime selected" llm.runtime=ai-sdk llm.provider=banc llm.model=deepseek-v4.1-flash
+timestamp=2026-11-29T17:01:26.470Z level=INFO run=574a71ef message=loop session.id=ses_dd7beeae3ffehCOAo0IZ0JpB1a step=1
+timestamp=2026-11-29T17:01:26.473Z level=INFO run=574a71ef message="exiting loop" session.id=ses_dd7beeae3ffehCOAo0IZ0JpB1a
+timestamp=2026-11-29T17:01:26.480Z level=INFO run=574a71ef message="disposing instance" directory=/travail

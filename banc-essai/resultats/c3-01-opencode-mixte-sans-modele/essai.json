@@ -1,0 +1,58 @@
+{
+  "essai": "c3-01-opencode-mixte-sans-modele",
+  "harnais": "opencode",
+  "version_harnais": "opencode 1.19.6",
+  "recette": "mixte-par-exemple-sans-modele",
+  "tache": "extraction",
+  "debut": "2026-11-29T18:01:43+01:00",
+  "fin": "2026-11-29T20:54:01+01:00",
+  "duree_s": 10337.6,
+  "code_retour": 0,
+  "garde_fou_s": 10800,
+  "garde_fou_atteint": false,
+  "espace": "/home/florian/banc-espaces/c3-01-opencode-mixte-sans-modele/travail",
+  "modeles": [
+    "openrouter/deepseek/deepseek-v4.1-flash-1017"
+  ],
+  "fournisseurs": [
+    "Pearl Research"
+  ],
+  "appels_modele": 404,
+  "appels_echoues": 1,
+  "appels_429": 0,
+  "attente_429_s": 0.0,
+  "appels_avec_image": 359,
+  "jetons_entree": 99817195,
+  "jetons_cache": 96142208,
+  "jetons_sortie": 500927,
+  "cout_usd": 0.622454,
+  "cout_openrouter_usd": 0.622454,
+  "depense_cle_usd": 0.6224540740000002,
+  "ecart_depense_journal_usd": 0.0,
+  "depense_cle_relance_usd": null,
+  "temps_modele_s": 5889.3,
+  "demandes_reseau": 174,
+  "demandes_reseau_refusees": 125,
+  "hotes_refuses": [
+    "mobile.events.data.microsoft.com",
+    "models.opencode.ai",
+    "registry.npmjs.org",
+    "www.modelscope.cn"
+  ],
+  "telechargement_octets": 395557658,
+  "telechargement_par_hote_octets": {
+    "huggingface.co": 905783,
+    "us.aws.cdn.hf.co": 394565423,
+    "cas-server.xethub.hf.co": 86452
+  },
+  "telechargement_max_octets": 10000000000,
+  "telechargement_plafond_atteint": false,
+  "memoire_max": "16G",
+  "memoire_pic_octets": 7966109696,
+  "arrets_memoire": 0,
+  "gpu_memoire_avant_mio": 3866,
+  "gpu_memoire_pic_essai_mio": 1064,
+  "disque_pic_octets": 5611517653,
+  "disque_max_octets": 30000000000,
+  "disque_depasse": false
+}

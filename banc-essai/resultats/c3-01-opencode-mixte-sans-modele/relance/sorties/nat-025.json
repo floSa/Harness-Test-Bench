@@ -1,0 +1,15 @@
+{
+  "numero_serie": "NER-2559-3",
+  "adresse_automate": "010.022.040.087",
+  "reference_rapport": null,
+  "site": "SAV-01",
+  "constructeur": "NERULTON",
+  "modele": "TELTIK 160",
+  "technicien": "O'BRIEN Callum",
+  "date_intervention": null,
+  "date_validation": "2026-10-21",
+  "volume_dose_l": 1.239,
+  "debit_l_h": 6600.0,
+  "pression_bar": 2.6,
+  "statut": "CONFORME"
+}

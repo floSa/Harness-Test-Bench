@@ -1,0 +1,15 @@
+{
+  "numero_serie": "BRA-7494-8",
+  "adresse_automate": "192.168.045.050",
+  "reference_rapport": "REP-2026-1224",
+  "site": "SVD-01",
+  "constructeur": "BELVAN",
+  "modele": "CALIRIX 250",
+  "technicien": "BÉARNGER Élodie",
+  "date_intervention": "2026-10-04",
+  "date_validation": "2026-10-19",
+  "volume_dose_l": 1.496,
+  "debit_l_h": 2460.0,
+  "pression_bar": 1.9,
+  "statut": "NON_CONFORME"
+}

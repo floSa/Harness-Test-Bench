@@ -1,0 +1,15 @@
+{
+  "numero_serie": "BEL-8625-6",
+  "adresse_automate": null,
+  "reference_rapport": "VER-2026-4340",
+  "site": "SGD-01",
+  "constructeur": "BELVAN",
+  "modele": "SARGEN 900",
+  "technicien": "LE BIHAN Rémi",
+  "date_intervention": null,
+  "date_validation": "2026-09-29",
+  "volume_dose_l": 5.03,
+  "debit_l_h": 3600.0,
+  "pression_bar": 2.5,
+  "statut": "CONFORME"
+}

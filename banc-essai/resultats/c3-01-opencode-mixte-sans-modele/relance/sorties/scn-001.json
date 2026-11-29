@@ -1,0 +1,15 @@
+{
+  "numero_serie": "VER-1491-0",
+  "adresse_automate": "010.007.015.099",
+  "reference_rapport": "REP-2026-7081",
+  "site": "BEL-02",
+  "constructeur": "VERPAX",
+  "modele": "LUMTON 900",
+  "technicien": "DELMAS Julien",
+  "date_intervention": "2026-09-10",
+  "date_validation": "2026-09-10",
+  "volume_dose_l": null,
+  "debit_l_h": 3180.0,
+  "pression_bar": 4.4,
+  "statut": "CONFORME"
+}

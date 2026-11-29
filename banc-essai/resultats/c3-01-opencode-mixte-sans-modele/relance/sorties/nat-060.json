@@ -1,0 +1,15 @@
+{
+  "numero_serie": "GAL-8197-6",
+  "adresse_automate": "172.016.032.075",
+  "reference_rapport": "QUA-2026-0540",
+  "site": "SVD-01",
+  "constructeur": "GALAMOS",
+  "modele": "DRAIMAR 85",
+  "technicien": "N'DIAYE Loïc",
+  "date_intervention": "2026-09-05",
+  "date_validation": "2026-09-10",
+  "volume_dose_l": 4.917,
+  "debit_l_h": 5400.0,
+  "pression_bar": 2.3,
+  "statut": "NON_CONFORME"
+}

@@ -1,0 +1,15 @@
+{
+  "numero_serie": "ULV-9508-3",
+  "adresse_automate": "192.168.052.040",
+  "reference_rapport": "VER-2026-8324",
+  "site": "SVD-01",
+  "constructeur": "ULVELSOL",
+  "modele": null,
+  "technicien": "PRIGENT Gaël",
+  "date_intervention": "2026-07-26",
+  "date_validation": "2026-08-03",
+  "volume_dose_l": null,
+  "debit_l_h": null,
+  "pression_bar": 1.7,
+  "statut": "CONFORME"
+}

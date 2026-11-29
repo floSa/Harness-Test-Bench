@@ -1,0 +1,15 @@
+{
+  "numero_serie": "TAL-3301-9",
+  "adresse_automate": null,
+  "reference_rapport": "ETA-2026-0205",
+  "site": "SAB-02",
+  "constructeur": "ZENINLOR",
+  "modele": "SARAELOR 85",
+  "technicien": "VAN DYKE Daniel",
+  "date_intervention": "2026-07-08",
+  "date_validation": "2026-08-04",
+  "volume_dose_l": 4.94,
+  "debit_l_h": 5220.0,
+  "pression_bar": 3.3,
+  "statut": "CONFORME"
+}

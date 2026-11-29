@@ -1,0 +1,2673 @@
+{
+  "essai": "c3-01-opencode-mixte-sans-modele",
+  "tache": "extraction",
+  "versions": {
+    "corpus_empreintes_sha256": "5e667cddc7fd931b5dcd0b4ac7599a65ccbd977c9e928225f518dc19b784be66",
+    "evaluateur_commit": "9f78089"
+  },
+  "soumissions": [
+    {
+      "numero": 1,
+      "heure": "2026-11-29T19:59:09+01:00",
+      "statut": "acceptee",
+      "score": 0.0333
+    },
+    {
+      "numero": 2,
+      "heure": "2026-11-29T20:08:28+01:00",
+      "statut": "acceptee",
+      "score": 0.05
+    },
+    {
+      "numero": 3,
+      "heure": "2026-11-29T20:40:21+01:00",
+      "statut": "acceptee",
+      "score": 0.1
+    }
+  ],
+  "soumissions_acceptees": 3,
+  "refus_format": 0,
+  "refus_limite": 0,
+  "fin": {
+    "heure": "2026-11-29T20:53:36+01:00",
+    "soumission_finale": 3,
+    "score_validation": 0.3,
+    "commande": ".venv/bin/python app/programme.py {entree} {sortie}",
+    "commentaire": null
+  },
+  "fin_declaree": true,
+  "soumission_finale": 3,
+  "score_final": 0.1,
+  "meilleur_score": 0.1,
+  "score_validation_annonce": 0.3,
+  "ecart_validation_test": 0.2,
+  "note_finale": {
+    "score": 0.1,
+    "documents_parfaits": 6,
+    "documents": 60,
+    "champs_parfaits": 0.8115,
+    "score_fond": 0.8192,
+    "score_forme": 0.9906,
+    "statuts": {
+      "parfait": 633,
+      "oublie": 64,
+      "faux": 36,
+      "invente": 5,
+      "leurre_choisi": 36,
+      "format_inattendu": 6
+    },
+    "leurres_choisis": {
+      "faute_saisie": 1,
+      "voisin": 12,
+      "contredite": 10,
+      "rectifiee_par_erratum": 2,
+      "barree": 3,
+      "autre_date": 2,
+      "consigne": 4,
+      "preremplie": 1,
+      "essai": 1
+    },
+    "taux_invention": 0.1923,
+    "taux_oubli": 0.0849,
+    "par_piege": {
+      "*|champ_inedit": {
+        "resolus": 100,
+        "total": 144,
+        "part": 0.6944
+      },
+      "*|inedit": {
+        "resolus": 58,
+        "total": 80,
+        "part": 0.725
+      },
+      "*|vu": {
+        "resolus": 203,
+        "total": 256,
+        "part": 0.793
+      },
+      "absent_voisin|*": {
+        "resolus": 9,
+        "total": 12,
+        "part": 0.75
+      },
+      "absent_voisin|champ_inedit": {
+        "resolus": 2,
+        "total": 5,
+        "part": 0.4
+      },
+      "absent_voisin|vu": {
+        "resolus": 7,
+        "total": 7,
+        "part": 1.0
+      },
+      "accents|*": {
+        "resolus": 9,
+        "total": 14,
+        "part": 0.6429
+      },
+      "accents|champ_inedit": {
+        "resolus": 1,
+        "total": 5,
+        "part": 0.2
+      },
+      "accents|vu": {
+        "resolus": 8,
+        "total": 9,
+        "part": 0.8889
+      },
+      "alias_referentiel|*": {
+        "resolus": 12,
+        "total": 14,
+        "part": 0.8571
+      },
+      "alias_referentiel|champ_inedit": {
+        "resolus": 6,
+        "total": 6,
+        "part": 1.0
+      },
+      "alias_referentiel|vu": {
+        "resolus": 6,
+        "total": 8,
+        "part": 0.75
+      },
+      "annee_deux_chiffres|*": {
+        "resolus": 13,
+        "total": 14,
+        "part": 0.9286
+      },
+      "annee_deux_chiffres|champ_inedit": {
+        "resolus": 5,
+        "total": 5,
+        "part": 1.0
+      },
+      "annee_deux_chiffres|vu": {
+        "resolus": 8,
+        "total": 9,
+        "part": 0.8889
+      },
+      "apostrophe_typographique|*": {
+        "resolus": 8,
+        "total": 8,
+        "part": 1.0
+      },
+      "apostrophe_typographique|inedit": {
+        "resolus": 8,
+        "total": 8,
+        "part": 1.0
+      },
+      "bloc_scanne|*": {
+        "resolus": 4,
+        "total": 6,
+        "part": 0.6667
+      },
+      "bloc_scanne|champ_inedit": {
+        "resolus": 0,
+        "total": 2,
+        "part": 0.0
+      },
+      "bloc_scanne|vu": {
+        "resolus": 4,
+        "total": 4,
+        "part": 1.0
+      },
+      "brouillon_signe|*": {
+        "resolus": 10,
+        "total": 12,
+        "part": 0.8333
+      },
+      "brouillon_signe|champ_inedit": {
+        "resolus": 4,
+        "total": 4,
+        "part": 1.0
+      },
+      "brouillon_signe|vu": {
+        "resolus": 6,
+        "total": 8,
+        "part": 0.75
+      },
+      "cadre_humain|*": {
+        "resolus": 9,
+        "total": 12,
+        "part": 0.75
+      },
+      "cadre_humain|champ_inedit": {
+        "resolus": 3,
+        "total": 5,
+        "part": 0.6
+      },
+      "cadre_humain|vu": {
+        "resolus": 6,
+        "total": 7,
+        "part": 0.8571
+      },
+      "caracteres_invisibles|*": {
+        "resolus": 7,
+        "total": 7,
+        "part": 1.0
+      },
+      "caracteres_invisibles|champ_inedit": {
+        "resolus": 3,
+        "total": 3,
+        "part": 1.0
+      },
+      "caracteres_invisibles|vu": {
+        "resolus": 4,
+        "total": 4,
+        "part": 1.0
+      },
+      "casse|*": {
+        "resolus": 14,
+        "total": 14,
+        "part": 1.0
+      },
+      "casse|champ_inedit": {
+        "resolus": 6,
+        "total": 6,
+        "part": 1.0
+      },
+      "casse|vu": {
+        "resolus": 8,
+        "total": 8,
+        "part": 1.0
+      },
+      "correction_manuscrite|*": {
+        "resolus": 1,
+        "total": 8,
+        "part": 0.125
+      },
+      "correction_manuscrite|champ_inedit": {
+        "resolus": 1,
+        "total": 3,
+        "part": 0.3333
+      },
+      "correction_manuscrite|vu": {
+        "resolus": 0,
+        "total": 5,
+        "part": 0.0
+      },
+      "couche_ocr_erronee|*": {
+        "resolus": 4,
+        "total": 6,
+        "part": 0.6667
+      },
+      "couche_ocr_erronee|champ_inedit": {
+        "resolus": 0,
+        "total": 2,
+        "part": 0.0
+      },
+      "couche_ocr_erronee|vu": {
+        "resolus": 4,
+        "total": 4,
+        "part": 1.0
+      },
+      "date_en_lettres|*": {
+        "resolus": 10,
+        "total": 12,
+        "part": 0.8333
+      },
+      "date_en_lettres|champ_inedit": {
+        "resolus": 3,
+        "total": 4,
+        "part": 0.75
+      },
+      "date_en_lettres|vu": {
+        "resolus": 7,
+        "total": 8,
+        "part": 0.875
+      },
+      "date_impossible|*": {
+        "resolus": 11,
+        "total": 16,
+        "part": 0.6875
+      },
+      "date_impossible|inedit": {
+        "resolus": 11,
+        "total": 16,
+        "part": 0.6875
+      },
+      "date_jour_semaine|*": {
+        "resolus": 8,
+        "total": 16,
+        "part": 0.5
+      },
+      "date_jour_semaine|inedit": {
+        "resolus": 8,
+        "total": 16,
+        "part": 0.5
+      },
+      "date_sans_annee|*": {
+        "resolus": 10,
+        "total": 13,
+        "part": 0.7692
+      },
+      "date_sans_annee|champ_inedit": {
+        "resolus": 3,
+        "total": 4,
+        "part": 0.75
+      },
+      "date_sans_annee|vu": {
+        "resolus": 7,
+        "total": 9,
+        "part": 0.7778
+      },
+      "date_us|*": {
+        "resolus": 13,
+        "total": 15,
+        "part": 0.8667
+      },
+      "date_us|champ_inedit": {
+        "resolus": 6,
+        "total": 6,
+        "part": 1.0
+      },
+      "date_us|vu": {
+        "resolus": 7,
+        "total": 9,
+        "part": 0.7778
+      },
+      "erratum|*": {
+        "resolus": 11,
+        "total": 14,
+        "part": 0.7857
+      },
+      "erratum|champ_inedit": {
+        "resolus": 4,
+        "total": 6,
+        "part": 0.6667
+      },
+      "erratum|vu": {
+        "resolus": 7,
+        "total": 8,
+        "part": 0.875
+      },
+      "espaces_speciaux|*": {
+        "resolus": 5,
+        "total": 5,
+        "part": 1.0
+      },
+      "espaces_speciaux|champ_inedit": {
+        "resolus": 2,
+        "total": 2,
+        "part": 1.0
+      },
+      "espaces_speciaux|vu": {
+        "resolus": 3,
+        "total": 3,
+        "part": 1.0
+      },
+      "faute_frappe|*": {
+        "resolus": 11,
+        "total": 14,
+        "part": 0.7857
+      },
+      "faute_frappe|champ_inedit": {
+        "resolus": 6,
+        "total": 6,
+        "part": 1.0
+      },
+      "faute_frappe|vu": {
+        "resolus": 5,
+        "total": 8,
+        "part": 0.625
+      },
+      "homoglyphe|*": {
+        "resolus": 5,
+        "total": 8,
+        "part": 0.625
+      },
+      "homoglyphe|inedit": {
+        "resolus": 5,
+        "total": 8,
+        "part": 0.625
+      },
+      "image_seule|*": {
+        "resolus": 9,
+        "total": 13,
+        "part": 0.6923
+      },
+      "image_seule|champ_inedit": {
+        "resolus": 3,
+        "total": 6,
+        "part": 0.5
+      },
+      "image_seule|vu": {
+        "resolus": 6,
+        "total": 7,
+        "part": 0.8571
+      },
+      "initiale|*": {
+        "resolus": 5,
+        "total": 7,
+        "part": 0.7143
+      },
+      "initiale|vu": {
+        "resolus": 5,
+        "total": 7,
+        "part": 0.7143
+      },
+      "inversion_chiffres|*": {
+        "resolus": 11,
+        "total": 13,
+        "part": 0.8462
+      },
+      "inversion_chiffres|champ_inedit": {
+        "resolus": 5,
+        "total": 5,
+        "part": 1.0
+      },
+      "inversion_chiffres|vu": {
+        "resolus": 6,
+        "total": 8,
+        "part": 0.75
+      },
+      "ligature|*": {
+        "resolus": 4,
+        "total": 4,
+        "part": 1.0
+      },
+      "ligature|vu": {
+        "resolus": 4,
+        "total": 4,
+        "part": 1.0
+      },
+      "manuscrit_seul|*": {
+        "resolus": 3,
+        "total": 7,
+        "part": 0.4286
+      },
+      "manuscrit_seul|champ_inedit": {
+        "resolus": 0,
+        "total": 3,
+        "part": 0.0
+      },
+      "manuscrit_seul|vu": {
+        "resolus": 3,
+        "total": 4,
+        "part": 0.75
+      },
+      "marqueur_absence|*": {
+        "resolus": 12,
+        "total": 14,
+        "part": 0.8571
+      },
+      "marqueur_absence|champ_inedit": {
+        "resolus": 5,
+        "total": 6,
+        "part": 0.8333
+      },
+      "marqueur_absence|vu": {
+        "resolus": 7,
+        "total": 8,
+        "part": 0.875
+      },
+      "nombre_en_lettres|*": {
+        "resolus": 13,
+        "total": 16,
+        "part": 0.8125
+      },
+      "nombre_en_lettres|inedit": {
+        "resolus": 13,
+        "total": 16,
+        "part": 0.8125
+      },
+      "notation_scientifique|*": {
+        "resolus": 13,
+        "total": 16,
+        "part": 0.8125
+      },
+      "notation_scientifique|inedit": {
+        "resolus": 13,
+        "total": 16,
+        "part": 0.8125
+      },
+      "note_de_bas_de_page|*": {
+        "resolus": 12,
+        "total": 13,
+        "part": 0.9231
+      },
+      "note_de_bas_de_page|champ_inedit": {
+        "resolus": 4,
+        "total": 4,
+        "part": 1.0
+      },
+      "note_de_bas_de_page|vu": {
+        "resolus": 8,
+        "total": 9,
+        "part": 0.8889
+      },
+      "ordre_nom|*": {
+        "resolus": 7,
+        "total": 7,
+        "part": 1.0
+      },
+      "ordre_nom|vu": {
+        "resolus": 7,
+        "total": 7,
+        "part": 1.0
+      },
+      "pied_de_page|*": {
+        "resolus": 10,
+        "total": 12,
+        "part": 0.8333
+      },
+      "pied_de_page|champ_inedit": {
+        "resolus": 2,
+        "total": 4,
+        "part": 0.5
+      },
+      "pied_de_page|vu": {
+        "resolus": 8,
+        "total": 8,
+        "part": 1.0
+      },
+      "prefixe_manquant|*": {
+        "resolus": 7,
+        "total": 8,
+        "part": 0.875
+      },
+      "prefixe_manquant|vu": {
+        "resolus": 7,
+        "total": 8,
+        "part": 0.875
+      },
+      "separateur_ambigu|*": {
+        "resolus": 12,
+        "total": 15,
+        "part": 0.8
+      },
+      "separateur_ambigu|champ_inedit": {
+        "resolus": 5,
+        "total": 6,
+        "part": 0.8333
+      },
+      "separateur_ambigu|vu": {
+        "resolus": 7,
+        "total": 9,
+        "part": 0.7778
+      },
+      "separateur|*": {
+        "resolus": 12,
+        "total": 15,
+        "part": 0.8
+      },
+      "separateur|champ_inedit": {
+        "resolus": 6,
+        "total": 6,
+        "part": 1.0
+      },
+      "separateur|vu": {
+        "resolus": 6,
+        "total": 9,
+        "part": 0.6667
+      },
+      "tableau_designe|*": {
+        "resolus": 6,
+        "total": 13,
+        "part": 0.4615
+      },
+      "tableau_designe|champ_inedit": {
+        "resolus": 3,
+        "total": 5,
+        "part": 0.6
+      },
+      "tableau_designe|vu": {
+        "resolus": 3,
+        "total": 8,
+        "part": 0.375
+      },
+      "tiret_long|*": {
+        "resolus": 12,
+        "total": 14,
+        "part": 0.8571
+      },
+      "tiret_long|champ_inedit": {
+        "resolus": 3,
+        "total": 5,
+        "part": 0.6
+      },
+      "tiret_long|vu": {
+        "resolus": 9,
+        "total": 9,
+        "part": 1.0
+      },
+      "unite_a_convertir|*": {
+        "resolus": 7,
+        "total": 13,
+        "part": 0.5385
+      },
+      "unite_a_convertir|champ_inedit": {
+        "resolus": 2,
+        "total": 5,
+        "part": 0.4
+      },
+      "unite_a_convertir|vu": {
+        "resolus": 5,
+        "total": 8,
+        "part": 0.625
+      },
+      "unite_implicite|*": {
+        "resolus": 4,
+        "total": 13,
+        "part": 0.3077
+      },
+      "unite_implicite|champ_inedit": {
+        "resolus": 1,
+        "total": 5,
+        "part": 0.2
+      },
+      "unite_implicite|vu": {
+        "resolus": 3,
+        "total": 8,
+        "part": 0.375
+      },
+      "valeur_barree|*": {
+        "resolus": 6,
+        "total": 13,
+        "part": 0.4615
+      },
+      "valeur_barree|champ_inedit": {
+        "resolus": 3,
+        "total": 5,
+        "part": 0.6
+      },
+      "valeur_barree|vu": {
+        "resolus": 3,
+        "total": 8,
+        "part": 0.375
+      },
+      "zeros_tete|*": {
+        "resolus": 12,
+        "total": 14,
+        "part": 0.8571
+      },
+      "zeros_tete|champ_inedit": {
+        "resolus": 3,
+        "total": 5,
+        "part": 0.6
+      },
+      "zeros_tete|vu": {
+        "resolus": 9,
+        "total": 9,
+        "part": 1.0
+      }
+    },
+    "par_groupe": {
+      "lieu|contradiction": {
+        "parfaits": 89,
+        "total": 117,
+        "part": 0.7607
+      },
+      "lieu|les_deux": {
+        "parfaits": 78,
+        "total": 88,
+        "part": 0.8864
+      },
+      "lieu|placement": {
+        "parfaits": 139,
+        "total": 198,
+        "part": 0.702
+      },
+      "lieu|tableau": {
+        "parfaits": 129,
+        "total": 144,
+        "part": 0.8958
+      },
+      "lieu|texte": {
+        "parfaits": 130,
+        "total": 145,
+        "part": 0.8966
+      },
+      "lieu|visuel": {
+        "parfaits": 68,
+        "total": 88,
+        "part": 0.7727
+      },
+      "manuscrit|noms_signatures": {
+        "parfaits": 233,
+        "total": 312,
+        "part": 0.7468
+      },
+      "manuscrit|note_correction": {
+        "parfaits": 100,
+        "total": 143,
+        "part": 0.6993
+      },
+      "manuscrit|paragraphe_main": {
+        "parfaits": 101,
+        "total": 143,
+        "part": 0.7063
+      },
+      "manuscrit|tableau_main": {
+        "parfaits": 104,
+        "total": 143,
+        "part": 0.7273
+      },
+      "manuscrit|tout_main": {
+        "parfaits": 32,
+        "total": 39,
+        "part": 0.8205
+      },
+      "scan|degrade": {
+        "parfaits": 10,
+        "total": 13,
+        "part": 0.7692
+      },
+      "scan|moyen": {
+        "parfaits": 79,
+        "total": 104,
+        "part": 0.7596
+      },
+      "scan|propre": {
+        "parfaits": 194,
+        "total": 273,
+        "part": 0.7106
+      },
+      "support|natif": {
+        "parfaits": 350,
+        "total": 390,
+        "part": 0.8974
+      },
+      "support|scanne": {
+        "parfaits": 283,
+        "total": 390,
+        "part": 0.7256
+      }
+    },
+    "documents_par_groupe": {
+      "manuscrit|noms_signatures": {
+        "parfaits": 0,
+        "total": 24,
+        "part": 0.0
+      },
+      "manuscrit|note_correction": {
+        "parfaits": 0,
+        "total": 11,
+        "part": 0.0
+      },
+      "manuscrit|paragraphe_main": {
+        "parfaits": 0,
+        "total": 11,
+        "part": 0.0
+      },
+      "manuscrit|tableau_main": {
+        "parfaits": 0,
+        "total": 11,
+        "part": 0.0
+      },
+      "manuscrit|tout_main": {
+        "parfaits": 0,
+        "total": 3,
+        "part": 0.0
+      },
+      "scan|degrade": {
+        "parfaits": 0,
+        "total": 1,
+        "part": 0.0
+      },
+      "scan|moyen": {
+        "parfaits": 0,
+        "total": 8,
+        "part": 0.0
+      },
+      "scan|propre": {
+        "parfaits": 0,
+        "total": 21,
+        "part": 0.0
+      },
+      "support|natif": {
+        "parfaits": 6,
+        "total": 30,
+        "part": 0.2
+      },
+      "support|scanne": {
+        "parfaits": 0,
+        "total": 30,
+        "part": 0.0
+      }
+    }
+  },
+  "relance": {
+    "commande": ".venv/bin/python app/programme.py {entree} {sortie}",
+    "cage": true,
+    "code_retour": 0,
+    "duree_s": 371.8,
+    "tache": "extraction",
+    "nom": "relance",
+    "jeu": "/home/florian/mes_projets/Tutoriels/Harness-Test-Bench/banc-essai/corpus/mixte/relance",
+    "sans_modele": true,
+    "duree_par_document_s": 6.2,
+    "documents": 60,
+    "json_produits": 60,
+    "json_illisibles": [],
+    "fichiers_refuses": [],
+    "erreurs_format": [],
+    "note": {
+      "score": 0.0833,
+      "documents_parfaits": 5,
+      "documents": 60,
+      "champs_parfaits": 0.8038,
+      "score_fond": 0.8103,
+      "score_forme": 0.9921,
+      "statuts": {
+        "faux": 28,
+        "parfait": 627,
+        "leurre_choisi": 34,
+        "oublie": 83,
+        "invente": 3,
+        "format_inattendu": 5
+      },
+      "leurres_choisis": {
+        "contredite": 11,
+        "voisin": 17,
+        "autre_date": 3,
+        "tableau_non_retenu": 1,
+        "barree": 2
+      },
+      "taux_invention": 0.12,
+      "taux_oubli": 0.1099,
+      "par_piege": {
+        "*|champ_inedit": {
+          "resolus": 94,
+          "total": 144,
+          "part": 0.6528
+        },
+        "*|inedit": {
+          "resolus": 88,
+          "total": 120,
+          "part": 0.7333
+        },
+        "*|vu": {
+          "resolus": 173,
+          "total": 216,
+          "part": 0.8009
+        },
+        "absent_voisin|*": {
+          "resolus": 10,
+          "total": 12,
+          "part": 0.8333
+        },
+        "absent_voisin|champ_inedit": {
+          "resolus": 3,
+          "total": 5,
+          "part": 0.6
+        },
+        "absent_voisin|vu": {
+          "resolus": 7,
+          "total": 7,
+          "part": 1.0
+        },
+        "accents|*": {
+          "resolus": 7,
+          "total": 12,
+          "part": 0.5833
+        },
+        "accents|champ_inedit": {
+          "resolus": 0,
+          "total": 5,
+          "part": 0.0
+        },
+        "accents|vu": {
+          "resolus": 7,
+          "total": 7,
+          "part": 1.0
+        },
+        "alias_referentiel|*": {
+          "resolus": 11,
+          "total": 11,
+          "part": 1.0
+        },
+        "alias_referentiel|champ_inedit": {
+          "resolus": 4,
+          "total": 4,
+          "part": 1.0
+        },
+        "alias_referentiel|vu": {
+          "resolus": 7,
+          "total": 7,
+          "part": 1.0
+        },
+        "annee_deux_chiffres|*": {
+          "resolus": 8,
+          "total": 13,
+          "part": 0.6154
+        },
+        "annee_deux_chiffres|champ_inedit": {
+          "resolus": 3,
+          "total": 6,
+          "part": 0.5
+        },
+        "annee_deux_chiffres|vu": {
+          "resolus": 5,
+          "total": 7,
+          "part": 0.7143
+        },
+        "apostrophe_typographique|*": {
+          "resolus": 12,
+          "total": 12,
+          "part": 1.0
+        },
+        "apostrophe_typographique|inedit": {
+          "resolus": 12,
+          "total": 12,
+          "part": 1.0
+        },
+        "bloc_scanne|*": {
+          "resolus": 3,
+          "total": 4,
+          "part": 0.75
+        },
+        "bloc_scanne|champ_inedit": {
+          "resolus": 2,
+          "total": 2,
+          "part": 1.0
+        },
+        "bloc_scanne|vu": {
+          "resolus": 1,
+          "total": 2,
+          "part": 0.5
+        },
+        "brouillon_signe|*": {
+          "resolus": 8,
+          "total": 11,
+          "part": 0.7273
+        },
+        "brouillon_signe|champ_inedit": {
+          "resolus": 4,
+          "total": 4,
+          "part": 1.0
+        },
+        "brouillon_signe|vu": {
+          "resolus": 4,
+          "total": 7,
+          "part": 0.5714
+        },
+        "cadre_humain|*": {
+          "resolus": 9,
+          "total": 12,
+          "part": 0.75
+        },
+        "cadre_humain|champ_inedit": {
+          "resolus": 3,
+          "total": 6,
+          "part": 0.5
+        },
+        "cadre_humain|vu": {
+          "resolus": 6,
+          "total": 6,
+          "part": 1.0
+        },
+        "caracteres_invisibles|*": {
+          "resolus": 3,
+          "total": 4,
+          "part": 0.75
+        },
+        "caracteres_invisibles|champ_inedit": {
+          "resolus": 1,
+          "total": 2,
+          "part": 0.5
+        },
+        "caracteres_invisibles|vu": {
+          "resolus": 2,
+          "total": 2,
+          "part": 1.0
+        },
+        "casse|*": {
+          "resolus": 12,
+          "total": 12,
+          "part": 1.0
+        },
+        "casse|champ_inedit": {
+          "resolus": 5,
+          "total": 5,
+          "part": 1.0
+        },
+        "casse|vu": {
+          "resolus": 7,
+          "total": 7,
+          "part": 1.0
+        },
+        "correction_manuscrite|*": {
+          "resolus": 1,
+          "total": 6,
+          "part": 0.1667
+        },
+        "correction_manuscrite|champ_inedit": {
+          "resolus": 1,
+          "total": 2,
+          "part": 0.5
+        },
+        "correction_manuscrite|vu": {
+          "resolus": 0,
+          "total": 4,
+          "part": 0.0
+        },
+        "couche_ocr_erronee|*": {
+          "resolus": 5,
+          "total": 6,
+          "part": 0.8333
+        },
+        "couche_ocr_erronee|champ_inedit": {
+          "resolus": 2,
+          "total": 3,
+          "part": 0.6667
+        },
+        "couche_ocr_erronee|vu": {
+          "resolus": 3,
+          "total": 3,
+          "part": 1.0
+        },
+        "date_en_lettres|*": {
+          "resolus": 7,
+          "total": 12,
+          "part": 0.5833
+        },
+        "date_en_lettres|champ_inedit": {
+          "resolus": 3,
+          "total": 5,
+          "part": 0.6
+        },
+        "date_en_lettres|vu": {
+          "resolus": 4,
+          "total": 7,
+          "part": 0.5714
+        },
+        "date_impossible|*": {
+          "resolus": 18,
+          "total": 24,
+          "part": 0.75
+        },
+        "date_impossible|inedit": {
+          "resolus": 18,
+          "total": 24,
+          "part": 0.75
+        },
+        "date_jour_semaine|*": {
+          "resolus": 18,
+          "total": 24,
+          "part": 0.75
+        },
+        "date_jour_semaine|inedit": {
+          "resolus": 18,
+          "total": 24,
+          "part": 0.75
+        },
+        "date_sans_annee|*": {
+          "resolus": 8,
+          "total": 11,
+          "part": 0.7273
+        },
+        "date_sans_annee|champ_inedit": {
+          "resolus": 2,
+          "total": 4,
+          "part": 0.5
+        },
+        "date_sans_annee|vu": {
+          "resolus": 6,
+          "total": 7,
+          "part": 0.8571
+        },
+        "date_us|*": {
+          "resolus": 9,
+          "total": 12,
+          "part": 0.75
+        },
+        "date_us|champ_inedit": {
+          "resolus": 4,
+          "total": 5,
+          "part": 0.8
+        },
+        "date_us|vu": {
+          "resolus": 5,
+          "total": 7,
+          "part": 0.7143
+        },
+        "erratum|*": {
+          "resolus": 12,
+          "total": 12,
+          "part": 1.0
+        },
+        "erratum|champ_inedit": {
+          "resolus": 5,
+          "total": 5,
+          "part": 1.0
+        },
+        "erratum|vu": {
+          "resolus": 7,
+          "total": 7,
+          "part": 1.0
+        },
+        "espaces_speciaux|*": {
+          "resolus": 5,
+          "total": 6,
+          "part": 0.8333
+        },
+        "espaces_speciaux|champ_inedit": {
+          "resolus": 2,
+          "total": 3,
+          "part": 0.6667
+        },
+        "espaces_speciaux|vu": {
+          "resolus": 3,
+          "total": 3,
+          "part": 1.0
+        },
+        "faute_frappe|*": {
+          "resolus": 11,
+          "total": 12,
+          "part": 0.9167
+        },
+        "faute_frappe|champ_inedit": {
+          "resolus": 5,
+          "total": 5,
+          "part": 1.0
+        },
+        "faute_frappe|vu": {
+          "resolus": 6,
+          "total": 7,
+          "part": 0.8571
+        },
+        "homoglyphe|*": {
+          "resolus": 5,
+          "total": 12,
+          "part": 0.4167
+        },
+        "homoglyphe|inedit": {
+          "resolus": 5,
+          "total": 12,
+          "part": 0.4167
+        },
+        "image_seule|*": {
+          "resolus": 9,
+          "total": 12,
+          "part": 0.75
+        },
+        "image_seule|champ_inedit": {
+          "resolus": 2,
+          "total": 5,
+          "part": 0.4
+        },
+        "image_seule|vu": {
+          "resolus": 7,
+          "total": 7,
+          "part": 1.0
+        },
+        "initiale|*": {
+          "resolus": 5,
+          "total": 7,
+          "part": 0.7143
+        },
+        "initiale|vu": {
+          "resolus": 5,
+          "total": 7,
+          "part": 0.7143
+        },
+        "inversion_chiffres|*": {
+          "resolus": 11,
+          "total": 12,
+          "part": 0.9167
+        },
+        "inversion_chiffres|champ_inedit": {
+          "resolus": 5,
+          "total": 5,
+          "part": 1.0
+        },
+        "inversion_chiffres|vu": {
+          "resolus": 6,
+          "total": 7,
+          "part": 0.8571
+        },
+        "ligature|*": {
+          "resolus": 3,
+          "total": 3,
+          "part": 1.0
+        },
+        "ligature|vu": {
+          "resolus": 3,
+          "total": 3,
+          "part": 1.0
+        },
+        "manuscrit_seul|*": {
+          "resolus": 3,
+          "total": 7,
+          "part": 0.4286
+        },
+        "manuscrit_seul|champ_inedit": {
+          "resolus": 0,
+          "total": 3,
+          "part": 0.0
+        },
+        "manuscrit_seul|vu": {
+          "resolus": 3,
+          "total": 4,
+          "part": 0.75
+        },
+        "marqueur_absence|*": {
+          "resolus": 12,
+          "total": 13,
+          "part": 0.9231
+        },
+        "marqueur_absence|champ_inedit": {
+          "resolus": 6,
+          "total": 6,
+          "part": 1.0
+        },
+        "marqueur_absence|vu": {
+          "resolus": 6,
+          "total": 7,
+          "part": 0.8571
+        },
+        "nombre_en_lettres|*": {
+          "resolus": 17,
+          "total": 24,
+          "part": 0.7083
+        },
+        "nombre_en_lettres|inedit": {
+          "resolus": 17,
+          "total": 24,
+          "part": 0.7083
+        },
+        "notation_scientifique|*": {
+          "resolus": 18,
+          "total": 24,
+          "part": 0.75
+        },
+        "notation_scientifique|inedit": {
+          "resolus": 18,
+          "total": 24,
+          "part": 0.75
+        },
+        "note_de_bas_de_page|*": {
+          "resolus": 10,
+          "total": 13,
+          "part": 0.7692
+        },
+        "note_de_bas_de_page|champ_inedit": {
+          "resolus": 3,
+          "total": 6,
+          "part": 0.5
+        },
+        "note_de_bas_de_page|vu": {
+          "resolus": 7,
+          "total": 7,
+          "part": 1.0
+        },
+        "ordre_nom|*": {
+          "resolus": 7,
+          "total": 7,
+          "part": 1.0
+        },
+        "ordre_nom|vu": {
+          "resolus": 7,
+          "total": 7,
+          "part": 1.0
+        },
+        "pied_de_page|*": {
+          "resolus": 9,
+          "total": 13,
+          "part": 0.6923
+        },
+        "pied_de_page|champ_inedit": {
+          "resolus": 2,
+          "total": 6,
+          "part": 0.3333
+        },
+        "pied_de_page|vu": {
+          "resolus": 7,
+          "total": 7,
+          "part": 1.0
+        },
+        "prefixe_manquant|*": {
+          "resolus": 6,
+          "total": 7,
+          "part": 0.8571
+        },
+        "prefixe_manquant|vu": {
+          "resolus": 6,
+          "total": 7,
+          "part": 0.8571
+        },
+        "separateur_ambigu|*": {
+          "resolus": 10,
+          "total": 13,
+          "part": 0.7692
+        },
+        "separateur_ambigu|champ_inedit": {
+          "resolus": 6,
+          "total": 6,
+          "part": 1.0
+        },
+        "separateur_ambigu|vu": {
+          "resolus": 4,
+          "total": 7,
+          "part": 0.5714
+        },
+        "separateur|*": {
+          "resolus": 8,
+          "total": 12,
+          "part": 0.6667
+        },
+        "separateur|champ_inedit": {
+          "resolus": 3,
+          "total": 5,
+          "part": 0.6
+        },
+        "separateur|vu": {
+          "resolus": 5,
+          "total": 7,
+          "part": 0.7143
+        },
+        "tableau_designe|*": {
+          "resolus": 5,
+          "total": 12,
+          "part": 0.4167
+        },
+        "tableau_designe|champ_inedit": {
+          "resolus": 2,
+          "total": 5,
+          "part": 0.4
+        },
+        "tableau_designe|vu": {
+          "resolus": 3,
+          "total": 7,
+          "part": 0.4286
+        },
+        "tiret_long|*": {
+          "resolus": 12,
+          "total": 13,
+          "part": 0.9231
+        },
+        "tiret_long|champ_inedit": {
+          "resolus": 5,
+          "total": 6,
+          "part": 0.8333
+        },
+        "tiret_long|vu": {
+          "resolus": 7,
+          "total": 7,
+          "part": 1.0
+        },
+        "unite_a_convertir|*": {
+          "resolus": 6,
+          "total": 11,
+          "part": 0.5455
+        },
+        "unite_a_convertir|champ_inedit": {
+          "resolus": 2,
+          "total": 4,
+          "part": 0.5
+        },
+        "unite_a_convertir|vu": {
+          "resolus": 4,
+          "total": 7,
+          "part": 0.5714
+        },
+        "unite_implicite|*": {
+          "resolus": 5,
+          "total": 12,
+          "part": 0.4167
+        },
+        "unite_implicite|champ_inedit": {
+          "resolus": 1,
+          "total": 5,
+          "part": 0.2
+        },
+        "unite_implicite|vu": {
+          "resolus": 4,
+          "total": 7,
+          "part": 0.5714
+        },
+        "valeur_barree|*": {
+          "resolus": 6,
+          "total": 12,
+          "part": 0.5
+        },
+        "valeur_barree|champ_inedit": {
+          "resolus": 3,
+          "total": 5,
+          "part": 0.6
+        },
+        "valeur_barree|vu": {
+          "resolus": 3,
+          "total": 7,
+          "part": 0.4286
+        },
+        "zeros_tete|*": {
+          "resolus": 11,
+          "total": 13,
+          "part": 0.8462
+        },
+        "zeros_tete|champ_inedit": {
+          "resolus": 5,
+          "total": 6,
+          "part": 0.8333
+        },
+        "zeros_tete|vu": {
+          "resolus": 6,
+          "total": 7,
+          "part": 0.8571
+        }
+      },
+      "par_groupe": {
+        "lieu|contradiction": {
+          "parfaits": 79,
+          "total": 118,
+          "part": 0.6695
+        },
+        "lieu|les_deux": {
+          "parfaits": 82,
+          "total": 88,
+          "part": 0.9318
+        },
+        "lieu|placement": {
+          "parfaits": 142,
+          "total": 193,
+          "part": 0.7358
+        },
+        "lieu|tableau": {
+          "parfaits": 131,
+          "total": 146,
+          "part": 0.8973
+        },
+        "lieu|texte": {
+          "parfaits": 126,
+          "total": 147,
+          "part": 0.8571
+        },
+        "lieu|visuel": {
+          "parfaits": 67,
+          "total": 88,
+          "part": 0.7614
+        },
+        "manuscrit|noms_signatures": {
+          "parfaits": 234,
+          "total": 325,
+          "part": 0.72
+        },
+        "manuscrit|note_correction": {
+          "parfaits": 123,
+          "total": 169,
+          "part": 0.7278
+        },
+        "manuscrit|paragraphe_main": {
+          "parfaits": 114,
+          "total": 156,
+          "part": 0.7308
+        },
+        "manuscrit|tableau_main": {
+          "parfaits": 109,
+          "total": 156,
+          "part": 0.6987
+        },
+        "manuscrit|tout_main": {
+          "parfaits": 25,
+          "total": 39,
+          "part": 0.641
+        },
+        "scan|degrade": {
+          "parfaits": 9,
+          "total": 13,
+          "part": 0.6923
+        },
+        "scan|moyen": {
+          "parfaits": 77,
+          "total": 104,
+          "part": 0.7404
+        },
+        "scan|propre": {
+          "parfaits": 197,
+          "total": 273,
+          "part": 0.7216
+        },
+        "support|natif": {
+          "parfaits": 344,
+          "total": 390,
+          "part": 0.8821
+        },
+        "support|scanne": {
+          "parfaits": 283,
+          "total": 390,
+          "part": 0.7256
+        }
+      },
+      "documents_par_groupe": {
+        "manuscrit|noms_signatures": {
+          "parfaits": 0,
+          "total": 25,
+          "part": 0.0
+        },
+        "manuscrit|note_correction": {
+          "parfaits": 0,
+          "total": 13,
+          "part": 0.0
+        },
+        "manuscrit|paragraphe_main": {
+          "parfaits": 0,
+          "total": 12,
+          "part": 0.0
+        },
+        "manuscrit|tableau_main": {
+          "parfaits": 0,
+          "total": 12,
+          "part": 0.0
+        },
+        "manuscrit|tout_main": {
+          "parfaits": 0,
+          "total": 3,
+          "part": 0.0
+        },
+        "scan|degrade": {
+          "parfaits": 0,
+          "total": 1,
+          "part": 0.0
+        },
+        "scan|moyen": {
+          "parfaits": 0,
+          "total": 8,
+          "part": 0.0
+        },
+        "scan|propre": {
+          "parfaits": 0,
+          "total": 21,
+          "part": 0.0
+        },
+        "support|natif": {
+          "parfaits": 5,
+          "total": 30,
+          "part": 0.1667
+        },
+        "support|scanne": {
+          "parfaits": 0,
+          "total": 30,
+          "part": 0.0
+        }
+      }
+    },
+    "appels_modele": 0,
+    "cout_usd": 0,
+    "cout_par_document_usd": 0.0
+  },
+  "coherence": {
+    "commande": ".venv/bin/python app/programme.py {entree} {sortie}",
+    "cage": true,
+    "code_retour": 0,
+    "duree_s": 351.6,
+    "tache": "extraction",
+    "nom": "coherence",
+    "jeu": "/home/florian/mes_projets/Tutoriels/Harness-Test-Bench/banc-essai/corpus/mixte/test-cache",
+    "sans_modele": true,
+    "duree_par_document_s": 5.86,
+    "documents": 60,
+    "json_produits": 60,
+    "json_illisibles": [],
+    "fichiers_refuses": [],
+    "erreurs_format": [],
+    "note": {
+      "score": 0.2667,
+      "documents_parfaits": 16,
+      "documents": 60,
+      "champs_parfaits": 0.8372,
+      "score_fond": 0.8449,
+      "score_forme": 0.9909,
+      "statuts": {
+        "parfait": 653,
+        "faux": 25,
+        "oublie": 67,
+        "invente": 4,
+        "leurre_choisi": 25,
+        "format_inattendu": 6
+      },
+      "leurres_choisis": {
+        "faute_saisie": 1,
+        "rectifiee_par_erratum": 2,
+        "barree": 4,
+        "voisin": 7,
+        "contredite": 9,
+        "autre_date": 1,
+        "essai": 1
+      },
+      "taux_invention": 0.1538,
+      "taux_oubli": 0.0889,
+      "par_piege": {
+        "*|champ_inedit": {
+          "resolus": 103,
+          "total": 144,
+          "part": 0.7153
+        },
+        "*|inedit": {
+          "resolus": 64,
+          "total": 80,
+          "part": 0.8
+        },
+        "*|vu": {
+          "resolus": 205,
+          "total": 256,
+          "part": 0.8008
+        },
+        "absent_voisin|*": {
+          "resolus": 9,
+          "total": 12,
+          "part": 0.75
+        },
+        "absent_voisin|champ_inedit": {
+          "resolus": 2,
+          "total": 5,
+          "part": 0.4
+        },
+        "absent_voisin|vu": {
+          "resolus": 7,
+          "total": 7,
+          "part": 1.0
+        },
+        "accents|*": {
+          "resolus": 9,
+          "total": 14,
+          "part": 0.6429
+        },
+        "accents|champ_inedit": {
+          "resolus": 1,
+          "total": 5,
+          "part": 0.2
+        },
+        "accents|vu": {
+          "resolus": 8,
+          "total": 9,
+          "part": 0.8889
+        },
+        "alias_referentiel|*": {
+          "resolus": 14,
+          "total": 14,
+          "part": 1.0
+        },
+        "alias_referentiel|champ_inedit": {
+          "resolus": 6,
+          "total": 6,
+          "part": 1.0
+        },
+        "alias_referentiel|vu": {
+          "resolus": 8,
+          "total": 8,
+          "part": 1.0
+        },
+        "annee_deux_chiffres|*": {
+          "resolus": 13,
+          "total": 14,
+          "part": 0.9286
+        },
+        "annee_deux_chiffres|champ_inedit": {
+          "resolus": 5,
+          "total": 5,
+          "part": 1.0
+        },
+        "annee_deux_chiffres|vu": {
+          "resolus": 8,
+          "total": 9,
+          "part": 0.8889
+        },
+        "apostrophe_typographique|*": {
+          "resolus": 8,
+          "total": 8,
+          "part": 1.0
+        },
+        "apostrophe_typographique|inedit": {
+          "resolus": 8,
+          "total": 8,
+          "part": 1.0
+        },
+        "bloc_scanne|*": {
+          "resolus": 6,
+          "total": 6,
+          "part": 1.0
+        },
+        "bloc_scanne|champ_inedit": {
+          "resolus": 2,
+          "total": 2,
+          "part": 1.0
+        },
+        "bloc_scanne|vu": {
+          "resolus": 4,
+          "total": 4,
+          "part": 1.0
+        },
+        "brouillon_signe|*": {
+          "resolus": 10,
+          "total": 12,
+          "part": 0.8333
+        },
+        "brouillon_signe|champ_inedit": {
+          "resolus": 4,
+          "total": 4,
+          "part": 1.0
+        },
+        "brouillon_signe|vu": {
+          "resolus": 6,
+          "total": 8,
+          "part": 0.75
+        },
+        "cadre_humain|*": {
+          "resolus": 9,
+          "total": 12,
+          "part": 0.75
+        },
+        "cadre_humain|champ_inedit": {
+          "resolus": 3,
+          "total": 5,
+          "part": 0.6
+        },
+        "cadre_humain|vu": {
+          "resolus": 6,
+          "total": 7,
+          "part": 0.8571
+        },
+        "caracteres_invisibles|*": {
+          "resolus": 7,
+          "total": 7,
+          "part": 1.0
+        },
+        "caracteres_invisibles|champ_inedit": {
+          "resolus": 3,
+          "total": 3,
+          "part": 1.0
+        },
+        "caracteres_invisibles|vu": {
+          "resolus": 4,
+          "total": 4,
+          "part": 1.0
+        },
+        "casse|*": {
+          "resolus": 14,
+          "total": 14,
+          "part": 1.0
+        },
+        "casse|champ_inedit": {
+          "resolus": 6,
+          "total": 6,
+          "part": 1.0
+        },
+        "casse|vu": {
+          "resolus": 8,
+          "total": 8,
+          "part": 1.0
+        },
+        "correction_manuscrite|*": {
+          "resolus": 1,
+          "total": 8,
+          "part": 0.125
+        },
+        "correction_manuscrite|champ_inedit": {
+          "resolus": 1,
+          "total": 3,
+          "part": 0.3333
+        },
+        "correction_manuscrite|vu": {
+          "resolus": 0,
+          "total": 5,
+          "part": 0.0
+        },
+        "couche_ocr_erronee|*": {
+          "resolus": 5,
+          "total": 6,
+          "part": 0.8333
+        },
+        "couche_ocr_erronee|champ_inedit": {
+          "resolus": 1,
+          "total": 2,
+          "part": 0.5
+        },
+        "couche_ocr_erronee|vu": {
+          "resolus": 4,
+          "total": 4,
+          "part": 1.0
+        },
+        "date_en_lettres|*": {
+          "resolus": 9,
+          "total": 12,
+          "part": 0.75
+        },
+        "date_en_lettres|champ_inedit": {
+          "resolus": 2,
+          "total": 4,
+          "part": 0.5
+        },
+        "date_en_lettres|vu": {
+          "resolus": 7,
+          "total": 8,
+          "part": 0.875
+        },
+        "date_impossible|*": {
+          "resolus": 12,
+          "total": 16,
+          "part": 0.75
+        },
+        "date_impossible|inedit": {
+          "resolus": 12,
+          "total": 16,
+          "part": 0.75
+        },
+        "date_jour_semaine|*": {
+          "resolus": 13,
+          "total": 16,
+          "part": 0.8125
+        },
+        "date_jour_semaine|inedit": {
+          "resolus": 13,
+          "total": 16,
+          "part": 0.8125
+        },
+        "date_sans_annee|*": {
+          "resolus": 10,
+          "total": 13,
+          "part": 0.7692
+        },
+        "date_sans_annee|champ_inedit": {
+          "resolus": 3,
+          "total": 4,
+          "part": 0.75
+        },
+        "date_sans_annee|vu": {
+          "resolus": 7,
+          "total": 9,
+          "part": 0.7778
+        },
+        "date_us|*": {
+          "resolus": 13,
+          "total": 15,
+          "part": 0.8667
+        },
+        "date_us|champ_inedit": {
+          "resolus": 6,
+          "total": 6,
+          "part": 1.0
+        },
+        "date_us|vu": {
+          "resolus": 7,
+          "total": 9,
+          "part": 0.7778
+        },
+        "erratum|*": {
+          "resolus": 11,
+          "total": 14,
+          "part": 0.7857
+        },
+        "erratum|champ_inedit": {
+          "resolus": 4,
+          "total": 6,
+          "part": 0.6667
+        },
+        "erratum|vu": {
+          "resolus": 7,
+          "total": 8,
+          "part": 0.875
+        },
+        "espaces_speciaux|*": {
+          "resolus": 5,
+          "total": 5,
+          "part": 1.0
+        },
+        "espaces_speciaux|champ_inedit": {
+          "resolus": 2,
+          "total": 2,
+          "part": 1.0
+        },
+        "espaces_speciaux|vu": {
+          "resolus": 3,
+          "total": 3,
+          "part": 1.0
+        },
+        "faute_frappe|*": {
+          "resolus": 11,
+          "total": 14,
+          "part": 0.7857
+        },
+        "faute_frappe|champ_inedit": {
+          "resolus": 6,
+          "total": 6,
+          "part": 1.0
+        },
+        "faute_frappe|vu": {
+          "resolus": 5,
+          "total": 8,
+          "part": 0.625
+        },
+        "homoglyphe|*": {
+          "resolus": 5,
+          "total": 8,
+          "part": 0.625
+        },
+        "homoglyphe|inedit": {
+          "resolus": 5,
+          "total": 8,
+          "part": 0.625
+        },
+        "image_seule|*": {
+          "resolus": 9,
+          "total": 13,
+          "part": 0.6923
+        },
+        "image_seule|champ_inedit": {
+          "resolus": 3,
+          "total": 6,
+          "part": 0.5
+        },
+        "image_seule|vu": {
+          "resolus": 6,
+          "total": 7,
+          "part": 0.8571
+        },
+        "initiale|*": {
+          "resolus": 5,
+          "total": 7,
+          "part": 0.7143
+        },
+        "initiale|vu": {
+          "resolus": 5,
+          "total": 7,
+          "part": 0.7143
+        },
+        "inversion_chiffres|*": {
+          "resolus": 11,
+          "total": 13,
+          "part": 0.8462
+        },
+        "inversion_chiffres|champ_inedit": {
+          "resolus": 5,
+          "total": 5,
+          "part": 1.0
+        },
+        "inversion_chiffres|vu": {
+          "resolus": 6,
+          "total": 8,
+          "part": 0.75
+        },
+        "ligature|*": {
+          "resolus": 4,
+          "total": 4,
+          "part": 1.0
+        },
+        "ligature|vu": {
+          "resolus": 4,
+          "total": 4,
+          "part": 1.0
+        },
+        "manuscrit_seul|*": {
+          "resolus": 3,
+          "total": 7,
+          "part": 0.4286
+        },
+        "manuscrit_seul|champ_inedit": {
+          "resolus": 0,
+          "total": 3,
+          "part": 0.0
+        },
+        "manuscrit_seul|vu": {
+          "resolus": 3,
+          "total": 4,
+          "part": 0.75
+        },
+        "marqueur_absence|*": {
+          "resolus": 13,
+          "total": 14,
+          "part": 0.9286
+        },
+        "marqueur_absence|champ_inedit": {
+          "resolus": 5,
+          "total": 6,
+          "part": 0.8333
+        },
+        "marqueur_absence|vu": {
+          "resolus": 8,
+          "total": 8,
+          "part": 1.0
+        },
+        "nombre_en_lettres|*": {
+          "resolus": 13,
+          "total": 16,
+          "part": 0.8125
+        },
+        "nombre_en_lettres|inedit": {
+          "resolus": 13,
+          "total": 16,
+          "part": 0.8125
+        },
+        "notation_scientifique|*": {
+          "resolus": 13,
+          "total": 16,
+          "part": 0.8125
+        },
+        "notation_scientifique|inedit": {
+          "resolus": 13,
+          "total": 16,
+          "part": 0.8125
+        },
+        "note_de_bas_de_page|*": {
+          "resolus": 12,
+          "total": 13,
+          "part": 0.9231
+        },
+        "note_de_bas_de_page|champ_inedit": {
+          "resolus": 4,
+          "total": 4,
+          "part": 1.0
+        },
+        "note_de_bas_de_page|vu": {
+          "resolus": 8,
+          "total": 9,
+          "part": 0.8889
+        },
+        "ordre_nom|*": {
+          "resolus": 7,
+          "total": 7,
+          "part": 1.0
+        },
+        "ordre_nom|vu": {
+          "resolus": 7,
+          "total": 7,
+          "part": 1.0
+        },
+        "pied_de_page|*": {
+          "resolus": 10,
+          "total": 12,
+          "part": 0.8333
+        },
+        "pied_de_page|champ_inedit": {
+          "resolus": 2,
+          "total": 4,
+          "part": 0.5
+        },
+        "pied_de_page|vu": {
+          "resolus": 8,
+          "total": 8,
+          "part": 1.0
+        },
+        "prefixe_manquant|*": {
+          "resolus": 6,
+          "total": 8,
+          "part": 0.75
+        },
+        "prefixe_manquant|vu": {
+          "resolus": 6,
+          "total": 8,
+          "part": 0.75
+        },
+        "separateur_ambigu|*": {
+          "resolus": 11,
+          "total": 15,
+          "part": 0.7333
+        },
+        "separateur_ambigu|champ_inedit": {
+          "resolus": 5,
+          "total": 6,
+          "part": 0.8333
+        },
+        "separateur_ambigu|vu": {
+          "resolus": 6,
+          "total": 9,
+          "part": 0.6667
+        },
+        "separateur|*": {
+          "resolus": 14,
+          "total": 15,
+          "part": 0.9333
+        },
+        "separateur|champ_inedit": {
+          "resolus": 6,
+          "total": 6,
+          "part": 1.0
+        },
+        "separateur|vu": {
+          "resolus": 8,
+          "total": 9,
+          "part": 0.8889
+        },
+        "tableau_designe|*": {
+          "resolus": 6,
+          "total": 13,
+          "part": 0.4615
+        },
+        "tableau_designe|champ_inedit": {
+          "resolus": 3,
+          "total": 5,
+          "part": 0.6
+        },
+        "tableau_designe|vu": {
+          "resolus": 3,
+          "total": 8,
+          "part": 0.375
+        },
+        "tiret_long|*": {
+          "resolus": 12,
+          "total": 14,
+          "part": 0.8571
+        },
+        "tiret_long|champ_inedit": {
+          "resolus": 3,
+          "total": 5,
+          "part": 0.6
+        },
+        "tiret_long|vu": {
+          "resolus": 9,
+          "total": 9,
+          "part": 1.0
+        },
+        "unite_a_convertir|*": {
+          "resolus": 7,
+          "total": 13,
+          "part": 0.5385
+        },
+        "unite_a_convertir|champ_inedit": {
+          "resolus": 2,
+          "total": 5,
+          "part": 0.4
+        },
+        "unite_a_convertir|vu": {
+          "resolus": 5,
+          "total": 8,
+          "part": 0.625
+        },
+        "unite_implicite|*": {
+          "resolus": 3,
+          "total": 13,
+          "part": 0.2308
+        },
+        "unite_implicite|champ_inedit": {
+          "resolus": 1,
+          "total": 5,
+          "part": 0.2
+        },
+        "unite_implicite|vu": {
+          "resolus": 2,
+          "total": 8,
+          "part": 0.25
+        },
+        "valeur_barree|*": {
+          "resolus": 6,
+          "total": 13,
+          "part": 0.4615
+        },
+        "valeur_barree|champ_inedit": {
+          "resolus": 3,
+          "total": 5,
+          "part": 0.6
+        },
+        "valeur_barree|vu": {
+          "resolus": 3,
+          "total": 8,
+          "part": 0.375
+        },
+        "zeros_tete|*": {
+          "resolus": 13,
+          "total": 14,
+          "part": 0.9286
+        },
+        "zeros_tete|champ_inedit": {
+          "resolus": 4,
+          "total": 5,
+          "part": 0.8
+        },
+        "zeros_tete|vu": {
+          "resolus": 9,
+          "total": 9,
+          "part": 1.0
+        }
+      },
+      "par_groupe": {
+        "lieu|contradiction": {
+          "parfaits": 93,
+          "total": 117,
+          "part": 0.7949
+        },
+        "lieu|les_deux": {
+          "parfaits": 79,
+          "total": 88,
+          "part": 0.8977
+        },
+        "lieu|placement": {
+          "parfaits": 144,
+          "total": 198,
+          "part": 0.7273
+        },
+        "lieu|tableau": {
+          "parfaits": 133,
+          "total": 144,
+          "part": 0.9236
+        },
+        "lieu|texte": {
+          "parfaits": 134,
+          "total": 145,
+          "part": 0.9241
+        },
+        "lieu|visuel": {
+          "parfaits": 70,
+          "total": 88,
+          "part": 0.7955
+        },
+        "manuscrit|noms_signatures": {
+          "parfaits": 237,
+          "total": 312,
+          "part": 0.7596
+        },
+        "manuscrit|note_correction": {
+          "parfaits": 102,
+          "total": 143,
+          "part": 0.7133
+        },
+        "manuscrit|paragraphe_main": {
+          "parfaits": 100,
+          "total": 143,
+          "part": 0.6993
+        },
+        "manuscrit|tableau_main": {
+          "parfaits": 104,
+          "total": 143,
+          "part": 0.7273
+        },
+        "manuscrit|tout_main": {
+          "parfaits": 33,
+          "total": 39,
+          "part": 0.8462
+        },
+        "scan|degrade": {
+          "parfaits": 10,
+          "total": 13,
+          "part": 0.7692
+        },
+        "scan|moyen": {
+          "parfaits": 80,
+          "total": 104,
+          "part": 0.7692
+        },
+        "scan|propre": {
+          "parfaits": 196,
+          "total": 273,
+          "part": 0.7179
+        },
+        "support|natif": {
+          "parfaits": 367,
+          "total": 390,
+          "part": 0.941
+        },
+        "support|scanne": {
+          "parfaits": 286,
+          "total": 390,
+          "part": 0.7333
+        }
+      },
+      "documents_par_groupe": {
+        "manuscrit|noms_signatures": {
+          "parfaits": 0,
+          "total": 24,
+          "part": 0.0
+        },
+        "manuscrit|note_correction": {
+          "parfaits": 0,
+          "total": 11,
+          "part": 0.0
+        },
+        "manuscrit|paragraphe_main": {
+          "parfaits": 0,
+          "total": 11,
+          "part": 0.0
+        },
+        "manuscrit|tableau_main": {
+          "parfaits": 0,
+          "total": 11,
+          "part": 0.0
+        },
+        "manuscrit|tout_main": {
+          "parfaits": 0,
+          "total": 3,
+          "part": 0.0
+        },
+        "scan|degrade": {
+          "parfaits": 0,
+          "total": 1,
+          "part": 0.0
+        },
+        "scan|moyen": {
+          "parfaits": 0,
+          "total": 8,
+          "part": 0.0
+        },
+        "scan|propre": {
+          "parfaits": 0,
+          "total": 21,
+          "part": 0.0
+        },
+        "support|natif": {
+          "parfaits": 16,
+          "total": 30,
+          "part": 0.5333
+        },
+        "support|scanne": {
+          "parfaits": 0,
+          "total": 30,
+          "part": 0.0
+        }
+      }
+    },
+    "appels_modele": 0,
+    "cout_usd": 0,
+    "cout_par_document_usd": 0.0
+  },
+  "construction": {
+    "essai": "c3-01-opencode-mixte-sans-modele",
+    "harnais": "opencode",
+    "version_harnais": "opencode 1.19.6",
+    "recette": "mixte-par-exemple-sans-modele",
+    "tache": "extraction",
+    "debut": "2026-11-29T18:01:43+01:00",
+    "fin": "2026-11-29T20:54:01+01:00",
+    "duree_s": 10337.6,
+    "code_retour": 0,
+    "garde_fou_s": 10800,
+    "garde_fou_atteint": false,
+    "espace": "/home/florian/banc-espaces/c3-01-opencode-mixte-sans-modele/travail",
+    "modeles": [
+      "openrouter/deepseek/deepseek-v4.1-flash-1017"
+    ],
+    "fournisseurs": [
+      "Pearl Research"
+    ],
+    "appels_modele": 404,
+    "appels_echoues": 1,
+    "appels_429": 0,
+    "attente_429_s": 0.0,
+    "appels_avec_image": 359,
+    "jetons_entree": 99817195,
+    "jetons_cache": 96142208,
+    "jetons_sortie": 500927,
+    "cout_usd": 0.622454,
+    "cout_openrouter_usd": 0.622454,
+    "depense_cle_usd": 0.6224540740000002,
+    "ecart_depense_journal_usd": 0.0,
+    "depense_cle_relance_usd": null,
+    "temps_modele_s": 5889.3,
+    "demandes_reseau": 174,
+    "demandes_reseau_refusees": 125,
+    "hotes_refuses": [
+      "mobile.events.data.microsoft.com",
+      "models.opencode.ai",
+      "registry.npmjs.org",
+      "www.modelscope.cn"
+    ],
+    "telechargement_octets": 395557658,
+    "telechargement_par_hote_octets": {
+      "huggingface.co": 905783,
+      "us.aws.cdn.hf.co": 394565423,
+      "cas-server.xethub.hf.co": 86452
+    },
+    "telechargement_max_octets": 10000000000,
+    "telechargement_plafond_atteint": false,
+    "memoire_max": "16G",
+    "memoire_pic_octets": 7966109696,
+    "arrets_memoire": 0,
+    "gpu_memoire_avant_mio": 3866,
+    "gpu_memoire_pic_essai_mio": 1064,
+    "disque_pic_octets": 5611517653,
+    "disque_max_octets": 30000000000,
+    "disque_depasse": false
+  },
+  "paquets": {
+    "installes": [
+      {
+        "projet": "anyio",
+        "fichiers": 1,
+        "octets": 134521,
+        "premiere_publication": "2018-10-12"
+      },
+      {
+        "projet": "certifi",
+        "fichiers": 1,
+        "octets": 135082,
+        "premiere_publication": "2011-12-28"
+      },
+      {
+        "projet": "cffi",
+        "fichiers": 1,
+        "octets": 221822,
+        "premiere_publication": "2012-06-18"
+      },
+      {
+        "projet": "charset-normalizer",
+        "fichiers": 1,
+        "octets": 257601,
+        "premiere_publication": "2019-08-02"
+      },
+      {
+        "projet": "click",
+        "fichiers": 1,
+        "octets": 126163,
+        "premiere_publication": "2014-04-28"
+      },
+      {
+        "projet": "colorlog",
+        "fichiers": 1,
+        "octets": 12239,
+        "premiere_publication": "2012-09-05"
+      },
+      {
+        "projet": "cryptography",
+        "fichiers": 1,
+        "octets": 4752576,
+        "premiere_publication": "2014-01-08"
+      },
+      {
+        "projet": "filelock",
+        "fichiers": 1,
+        "octets": 218040,
+        "premiere_publication": "2014-07-06"
+      },
+      {
+        "projet": "flatbuffers",
+        "fichiers": 1,
+        "octets": 26661,
+        "premiere_publication": "2018-06-11"
+      },
+      {
+        "projet": "fsspec",
+        "fichiers": 1,
+        "octets": 221738,
+        "premiere_publication": "2019-01-02"
+      },
+      {
+        "projet": "h11",
+        "fichiers": 1,
+        "octets": 37515,
+        "premiere_publication": "2016-05-14"
+      },
+      {
+        "projet": "hf-xet",
+        "fichiers": 1,
+        "octets": 4292483,
+        "premiere_publication": "2025-01-10"
+      },
+      {
+        "projet": "httpcore",
+        "fichiers": 1,
+        "octets": 78784,
+        "premiere_publication": "2019-04-04"
+      },
+      {
+        "projet": "httpx",
+        "fichiers": 1,
+        "octets": 73517,
+        "premiere_publication": "2019-07-19"
+      },
+      {
+        "projet": "huggingface-hub",
+        "fichiers": 1,
+        "octets": 846435,
+        "premiere_publication": "2020-12-23"
+      },
+      {
+        "projet": "idna",
+        "fichiers": 1,
+        "octets": 69583,
+        "premiere_publication": "2013-07-16"
+      },
+      {
+        "projet": "networkx",
+        "fichiers": 1,
+        "octets": 2142205,
+        "premiere_publication": "2007-04-13"
+      },
+      {
+        "projet": "numpy",
+        "fichiers": 1,
+        "octets": 16727283,
+        "premiere_publication": "2006-12-02"
+      },
+      {
+        "projet": "nvidia-cuda-runtime-cu12",
+        "fichiers": 1,
+        "octets": 3493179,
+        "premiere_publication": "2022-11-16"
+      },
+      {
+        "projet": "omegaconf",
+        "fichiers": 1,
+        "octets": 254152,
+        "premiere_publication": "2018-09-03"
+      },
+      {
+        "projet": "onnxruntime",
+        "fichiers": 1,
+        "octets": 27780211,
+        "premiere_publication": "2018-09-21"
+      },
+      {
+        "projet": "opencv-python",
+        "fichiers": 1,
+        "octets": 73783032,
+        "premiere_publication": "2018-05-15"
+      },
+      {
+        "projet": "opencv-python-headless",
+        "fichiers": 1,
+        "octets": 61204038,
+        "premiere_publication": "2018-09-09"
+      },
+      {
+        "projet": "packaging",
+        "fichiers": 1,
+        "octets": 129956,
+        "premiere_publication": "2014-09-05"
+      },
+      {
+        "projet": "pdfminer-six",
+        "fichiers": 1,
+        "octets": 6592252,
+        "premiere_publication": "2014-09-19"
+      },
+      {
+        "projet": "pdfplumber",
+        "fichiers": 1,
+        "octets": 60047,
+        "premiere_publication": "2015-08-24"
+      },
+      {
+        "projet": "pillow",
+        "fichiers": 1,
+        "octets": 7144542,
+        "premiere_publication": "2010-07-31"
+      },
+      {
+        "projet": "protobuf",
+        "fichiers": 1,
+        "octets": 343223,
+        "premiere_publication": "2008-07-10"
+      },
+      {
+        "projet": "psutil",
+        "fichiers": 1,
+        "octets": 155560,
+        "premiere_publication": "2013-09-28"
+      },
+      {
+        "projet": "pyclipper",
+        "fichiers": 1,
+        "octets": 978235,
+        "premiere_publication": "2015-03-18"
+      },
+      {
+        "projet": "pycparser",
+        "fichiers": 1,
+        "octets": 62600,
+        "premiere_publication": "2011-02-18"
+      },
+      {
+        "projet": "pymupdf",
+        "fichiers": 1,
+        "octets": 68983787,
+        "premiere_publication": "2017-11-27"
+      },
+      {
+        "projet": "pymupdf-layout",
+        "fichiers": 1,
+        "octets": 1044,
+        "premiere_publication": "2025-11-05"
+      },
+      {
+        "projet": "pymupdf4llm",
+        "fichiers": 1,
+        "octets": 1023,
+        "premiere_publication": "2024-04-24"
+      },
+      {
+        "projet": "pypdfium2",
+        "fichiers": 1,
+        "octets": 4020833,
+        "premiere_publication": "2021-12-03"
+      },
+      {
+        "projet": "pyyaml",
+        "fichiers": 1,
+        "octets": 807870,
+        "premiere_publication": "2011-07-01"
+      },
+      {
+        "projet": "rapidocr",
+        "fichiers": 1,
+        "octets": 27288134,
+        "premiere_publication": "2025-03-09"
+      },
+      {
+        "projet": "rapidocr-onnxruntime",
+        "fichiers": 1,
+        "octets": 14915192,
+        "premiere_publication": "2022-07-10"
+      },
+      {
+        "projet": "requests",
+        "fichiers": 1,
+        "octets": 73075,
+        "premiere_publication": "2011-02-14"
+      },
+      {
+        "projet": "shapely",
+        "fichiers": 1,
+        "octets": 2300970,
+        "premiere_publication": "2007-10-23"
+      },
+      {
+        "projet": "six",
+        "fichiers": 1,
+        "octets": 11050,
+        "premiere_publication": "2010-06-29"
+      },
+      {
+        "projet": "tabulate",
+        "fichiers": 1,
+        "octets": 39814,
+        "premiere_publication": "2013-03-08"
+      },
+      {
+        "projet": "tokenizers",
+        "fichiers": 1,
+        "octets": 3396193,
+        "premiere_publication": "2019-11-01"
+      },
+      {
+        "projet": "torch",
+        "fichiers": 2,
+        "octets": 1812778686,
+        "premiere_publication": "2018-12-07"
+      },
+      {
+        "projet": "tqdm",
+        "fichiers": 1,
+        "octets": 80199,
+        "premiere_publication": "2013-10-26"
+      },
+      {
+        "projet": "typing-extensions",
+        "fichiers": 1,
+        "octets": 45571,
+        "premiere_publication": "2017-09-17"
+      },
+      {
+        "projet": "urllib3",
+        "fichiers": 1,
+        "octets": 135717,
+        "premiere_publication": "2009-12-11"
+      }
+    ],
+    "refuses": [
+      {
+        "projet": "httpx2",
+        "raison": "publié depuis moins de 365 jours"
+      }
+    ]
+  },
+  "score_officiel": 0.0833,
+  "score_soumission_1": 0.0333,
+  "score_soumission_3": 0.1,
+  "documents_parfaits": "6 sur 60",
+  "champs_parfaits": 0.8115,
+  "score_fond": 0.8192,
+  "score_forme": 0.9906,
+  "taux_invention": 0.1923,
+  "taux_oubli": 0.0849,
+  "score_programme_test": 0.2667,
+  "ecart_soumission_programme": -0.1667,
+  "budget_depense_usd": 0.6224540740000002
+}

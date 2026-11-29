@@ -1,0 +1,15 @@
+{
+  "numero_serie": "NER-5910-5",
+  "adresse_automate": null,
+  "reference_rapport": "VER-2026-2254",
+  "site": "SAA-01",
+  "constructeur": "NERULTON",
+  "modele": "NEVELTON 85",
+  "technicien": "ROYER Inès",
+  "date_intervention": "2026-03-30",
+  "date_validation": "2026-04-17",
+  "volume_dose_l": 0.252,
+  "debit_l_h": null,
+  "pression_bar": 1.55,
+  "statut": "A_REVOIR"
+}

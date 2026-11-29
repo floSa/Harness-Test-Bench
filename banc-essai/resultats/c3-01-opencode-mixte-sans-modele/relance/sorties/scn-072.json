@@ -1,0 +1,15 @@
+{
+  "numero_serie": "TAL-2987-6",
+  "adresse_automate": "192.168.006.057",
+  "reference_rapport": "DEP-2026-0584",
+  "site": "SEA-01",
+  "constructeur": "TALARLOR",
+  "modele": "SARINVEX 85",
+  "technicien": "Serial Number",
+  "date_intervention": "2026-09-13",
+  "date_validation": "2026-09-29",
+  "volume_dose_l": 4.91,
+  "debit_l_h": 4920.0,
+  "pression_bar": 3.2,
+  "statut": "CONFORME"
+}

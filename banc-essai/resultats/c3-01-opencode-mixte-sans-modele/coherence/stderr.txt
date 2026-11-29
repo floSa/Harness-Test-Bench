@@ -1,0 +1,77 @@
+[32m[INFO] 2026-11-29 21:00:25,268 [RapidOCR] base.py:23: Using engine_name: onnxruntime[0m
+[32m[INFO] 2026-11-29 21:00:25,295 [RapidOCR] download_file.py:60: File exists and is valid: /travail/.venv/lib/python3.12/site-packages/rapidocr/models/PP-OCRv6_det_small.onnx[0m
+[32m[INFO] 2026-11-29 21:00:25,295 [RapidOCR] main.py:63: Using /travail/.venv/lib/python3.12/site-packages/rapidocr/models/PP-OCRv6_det_small.onnx[0m
+[32m[INFO] 2026-11-29 21:00:25,828 [RapidOCR] base.py:23: Using engine_name: onnxruntime[0m
+[32m[INFO] 2026-11-29 21:00:25,830 [RapidOCR] download_file.py:60: File exists and is valid: /travail/.venv/lib/python3.12/site-packages/rapidocr/models/ch_ppocr_mobile_v2.0_cls_mobile.onnx[0m
+[32m[INFO] 2026-11-29 21:00:25,830 [RapidOCR] main.py:63: Using /travail/.venv/lib/python3.12/site-packages/rapidocr/models/ch_ppocr_mobile_v2.0_cls_mobile.onnx[0m
+[32m[INFO] 2026-11-29 21:00:25,882 [RapidOCR] base.py:23: Using engine_name: onnxruntime[0m
+[32m[INFO] 2026-11-29 21:00:25,897 [RapidOCR] download_file.py:60: File exists and is valid: /travail/.venv/lib/python3.12/site-packages/rapidocr/models/PP-OCRv6_rec_small.onnx[0m
+[32m[INFO] 2026-11-29 21:00:25,897 [RapidOCR] main.py:63: Using /travail/.venv/lib/python3.12/site-packages/rapidocr/models/PP-OCRv6_rec_small.onnx[0m
+[33m[WARNING] 2026-11-29 21:00:27,682 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:00:27,990 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:00:28,344 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:00:31,098 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:00:32,945 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:00:33,236 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:00:33,534 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:00:36,664 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:00:39,138 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:00:39,514 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:00:39,847 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:00:41,567 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:00:41,893 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:00:44,390 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:00:44,774 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:00:45,063 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:00:47,164 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:00:47,902 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:00:49,884 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:00:50,316 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:00:50,952 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:00:52,905 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:00:53,218 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:00:53,525 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:00:55,343 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:00:55,655 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:00:55,949 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:00:57,564 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:00:57,847 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:00:58,260 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:01:00,409 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:01:03,451 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:01:03,738 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:01:04,045 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:01:06,165 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:01:06,477 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:01:06,788 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:01:09,379 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:01:09,704 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:01:09,999 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:01:12,331 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:01:12,689 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:01:14,865 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:01:15,289 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:01:17,060 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:01:19,269 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:01:21,970 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:01:22,278 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:01:23,772 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:01:24,134 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:01:24,547 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:01:28,332 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:01:29,055 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:01:31,682 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:01:34,241 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:01:34,677 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:01:37,010 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:01:37,351 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:01:37,678 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:01:39,311 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:01:39,610 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:01:40,046 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:01:41,703 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:01:42,042 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:01:45,437 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:01:45,762 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:01:47,887 [RapidOCR] main.py:164: The text detection result is empty[0m
+[33m[WARNING] 2026-11-29 21:01:48,226 [RapidOCR] main.py:164: The text detection result is empty[0m

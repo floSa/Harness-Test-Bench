@@ -1,0 +1,15 @@
+{
+  "numero_serie": "BEL-5115-1",
+  "adresse_automate": "192.168.053.081",
+  "reference_rapport": "DEP-2026-5110",
+  "site": "SOD-01",
+  "constructeur": "BELVAN",
+  "modele": "CALIRIX 40",
+  "technicien": "N'DIAYE Bastien",
+  "date_intervention": "2026-07-21",
+  "date_validation": "2026-08-07",
+  "volume_dose_l": 0.738,
+  "debit_l_h": 3540.0,
+  "pression_bar": 1.0,
+  "statut": "CONFORME"
+}

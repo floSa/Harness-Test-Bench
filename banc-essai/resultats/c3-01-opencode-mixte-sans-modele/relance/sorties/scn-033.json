@@ -1,0 +1,15 @@
+{
+  "numero_serie": "KAL-2807-6",
+  "adresse_automate": "192.168.015.049",
+  "reference_rapport": "REP-2026-8266",
+  "site": "SRA-01",
+  "constructeur": "KALAEDOR",
+  "modele": "MIRVEX 40",
+  "technicien": "MARCHAL Camille",
+  "date_intervention": "2026-09-13",
+  "date_validation": "2026-09-29",
+  "volume_dose_l": null,
+  "debit_l_h": 2400.0,
+  "pression_bar": null,
+  "statut": "CONFORME"
+}

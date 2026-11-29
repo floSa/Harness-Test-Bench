@@ -1,0 +1,15 @@
+{
+  "numero_serie": "EL-2317-6",
+  "adresse_automate": null,
+  "reference_rapport": "REG-2026-3057",
+  "site": "SGM-01",
+  "constructeur": "FENGEN",
+  "modele": "CORELQUIN 40",
+  "technicien": "D'ALMEIDA Manon",
+  "date_intervention": "2026-02-05",
+  "date_validation": "2026-04-27",
+  "volume_dose_l": 1.264,
+  "debit_l_h": 1020.0,
+  "pression_bar": 3.67,
+  "statut": "CONFORME"
+}

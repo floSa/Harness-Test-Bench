@@ -1,0 +1,15 @@
+{
+  "numero_serie": "ZEN-0378-0",
+  "adresse_automate": "010.040.053.089",
+  "reference_rapport": "DEP-2026-8100",
+  "site": "SMD-01",
+  "constructeur": "ZENINLOR",
+  "modele": "JUVNIS 300",
+  "technicien": "Checked By",
+  "date_intervention": "2026-05-18",
+  "date_validation": "2026-06-01",
+  "volume_dose_l": null,
+  "debit_l_h": 3600.0,
+  "pression_bar": null,
+  "statut": "NON_CONFORME"
+}

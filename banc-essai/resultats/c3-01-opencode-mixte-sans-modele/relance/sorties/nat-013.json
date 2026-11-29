@@ -1,0 +1,15 @@
+{
+  "numero_serie": "KAL-1899-4",
+  "adresse_automate": null,
+  "reference_rapport": "REP-2026-9268",
+  "site": "SAV-02",
+  "constructeur": "KALAEDOR",
+  "modele": "MIRVEX 450",
+  "technicien": "D'SOUZA Owen",
+  "date_intervention": "2026-03-06",
+  "date_validation": null,
+  "volume_dose_l": 0.49,
+  "debit_l_h": 5340.0,
+  "pression_bar": 1.2,
+  "statut": "NON_CONFORME"
+}

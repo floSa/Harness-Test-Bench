@@ -1,0 +1,15 @@
+{
+  "numero_serie": "NER-1778-0",
+  "adresse_automate": "192.168.053.099",
+  "reference_rapport": "VER-2026-1881",
+  "site": "SVD-01",
+  "constructeur": "NERULTON",
+  "modele": "NEVELTON 160",
+  "technicien": "FENWICK James",
+  "date_intervention": "2026-06-26",
+  "date_validation": "2026-07-04",
+  "volume_dose_l": null,
+  "debit_l_h": null,
+  "pression_bar": 5.0,
+  "statut": "CONFORME"
+}

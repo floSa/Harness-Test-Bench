@@ -1,0 +1,15 @@
+{
+  "numero_serie": "KAL-9892-1",
+  "adresse_automate": null,
+  "reference_rapport": "DEP-2026-7422",
+  "site": "BEL-01",
+  "constructeur": "KALAEDOR",
+  "modele": "LORILOR 900",
+  "technicien": "DELMAS Inès",
+  "date_intervention": "2026-07-02",
+  "date_validation": "2026-07-09",
+  "volume_dose_l": 0.328,
+  "debit_l_h": 960.0,
+  "pression_bar": null,
+  "statut": "CONFORME"
+}

@@ -1,0 +1,15 @@
+{
+  "numero_serie": "FEN-5301-7",
+  "adresse_automate": "192.168.036.023",
+  "reference_rapport": "ETA-2026-7749",
+  "site": "SSB-01",
+  "constructeur": "FENGEN",
+  "modele": "CORELQUIN 250",
+  "technicien": null,
+  "date_intervention": "2026-10-11",
+  "date_validation": "2026-10-24",
+  "volume_dose_l": 0.32,
+  "debit_l_h": 2700.0,
+  "pression_bar": 5.0,
+  "statut": "NON_CONFORME"
+}

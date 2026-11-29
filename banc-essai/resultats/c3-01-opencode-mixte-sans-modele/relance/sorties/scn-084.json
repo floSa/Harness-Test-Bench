@@ -1,0 +1,15 @@
+{
+  "numero_serie": "VER-7181-1",
+  "adresse_automate": "010.009.028.011",
+  "reference_rapport": "QUA-2026-0747",
+  "site": "SSB-01",
+  "constructeur": "VERPAX",
+  "modele": "QUENIOZOR 900",
+  "technicien": "BRÉGEON Julien",
+  "date_intervention": null,
+  "date_validation": null,
+  "volume_dose_l": null,
+  "debit_l_h": 1860.0,
+  "pression_bar": null,
+  "statut": "CONFORME"
+}

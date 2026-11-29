@@ -1,0 +1,15 @@
+{
+  "numero_serie": "DRA-3345-6",
+  "adresse_automate": "192.168.035.084",
+  "reference_rapport": "DEP-2026-0498",
+  "site": "SYA-01",
+  "constructeur": "DRAPAX",
+  "modele": null,
+  "technicien": "Accompanied By",
+  "date_intervention": "2026-08-01",
+  "date_validation": null,
+  "volume_dose_l": null,
+  "debit_l_h": 3120.0,
+  "pression_bar": null,
+  "statut": "NON_CONFORME"
+}

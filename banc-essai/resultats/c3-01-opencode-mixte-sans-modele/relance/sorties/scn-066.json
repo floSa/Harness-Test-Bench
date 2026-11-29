@@ -1,0 +1,15 @@
+{
+  "numero_serie": "KAL-0558-7",
+  "adresse_automate": "172.016.059.080",
+  "reference_rapport": "VER-2026-8615",
+  "site": "SEA-01",
+  "constructeur": "KALAEDOR",
+  "modele": null,
+  "technicien": "LE GOFF Loïc",
+  "date_intervention": null,
+  "date_validation": "2026-08-11",
+  "volume_dose_l": null,
+  "debit_l_h": null,
+  "pression_bar": 1.6,
+  "statut": "CONFORME"
+}

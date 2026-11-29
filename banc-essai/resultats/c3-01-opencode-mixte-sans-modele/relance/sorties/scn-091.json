@@ -1,0 +1,15 @@
+{
+  "numero_serie": "GAL-1229-4",
+  "adresse_automate": "010.001.018.035",
+  "reference_rapport": "DEP-2026-1638",
+  "site": "SEM-01",
+  "constructeur": "GALAMOS",
+  "modele": "ULVORBEL 120",
+  "technicien": "THEZE Hugo",
+  "date_intervention": "2026-05-03",
+  "date_validation": "2026-04-13",
+  "volume_dose_l": 0.254,
+  "debit_l_h": 960.0,
+  "pression_bar": null,
+  "statut": null
+}

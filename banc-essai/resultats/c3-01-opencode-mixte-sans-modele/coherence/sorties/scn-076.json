@@ -1,0 +1,15 @@
+{
+  "numero_serie": "TEL-8052-3",
+  "adresse_automate": "192.168.032.065",
+  "reference_rapport": "ETA-2026-8154",
+  "site": "SAV-01",
+  "constructeur": "TELIOVEX",
+  "modele": "QUENIOTON 160",
+  "technicien": "LEFEVRE Hélène",
+  "date_intervention": "2026-04-11",
+  "date_validation": "2026-04-11",
+  "volume_dose_l": null,
+  "debit_l_h": 4200.0,
+  "pression_bar": 6.2,
+  "statut": "CONFORME"
+}

@@ -1,0 +1,15 @@
+{
+  "numero_serie": "ULV-4008-9",
+  "adresse_automate": "192.168.029.043",
+  "reference_rapport": "VER-2026-4765",
+  "site": "SRB-01",
+  "constructeur": "ULVELSOL",
+  "modele": "KESANGEN 250",
+  "technicien": "LECUYER Jérôme",
+  "date_intervention": "2026-09-12",
+  "date_validation": "2026-10-03",
+  "volume_dose_l": 0.32,
+  "debit_l_h": null,
+  "pression_bar": 4.5,
+  "statut": "A_REVOIR"
+}

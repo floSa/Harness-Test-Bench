@@ -1,0 +1,15 @@
+{
+  "numero_serie": "DRA-0409-3",
+  "adresse_automate": null,
+  "reference_rapport": "REP-2026-0700",
+  "site": "SAV-02",
+  "constructeur": "DRAPAX",
+  "modele": "BELULVAN 120",
+  "technicien": "FENWICK Fletcher",
+  "date_intervention": "2026-09-17",
+  "date_validation": "2026-09-21",
+  "volume_dose_l": 1.253,
+  "debit_l_h": 1740.0,
+  "pression_bar": 1.4,
+  "statut": "CONFORME"
+}

@@ -1,0 +1,15 @@
+{
+  "numero_serie": "ZEN-9202-3",
+  "adresse_automate": "010.025.043.016",
+  "reference_rapport": "REG-2026-6483",
+  "site": "SRA-01",
+  "constructeur": "ZENINLOR",
+  "modele": null,
+  "technicien": "RIVIÈRE Julien",
+  "date_intervention": "2026-09-06",
+  "date_validation": "2026-09-06",
+  "volume_dose_l": 3.0,
+  "debit_l_h": 1620.0,
+  "pression_bar": null,
+  "statut": "CONFORME"
+}

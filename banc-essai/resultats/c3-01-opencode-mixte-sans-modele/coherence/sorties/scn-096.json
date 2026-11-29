@@ -1,0 +1,15 @@
+{
+  "numero_serie": "TEL-1202-6",
+  "adresse_automate": "192.168.051.071",
+  "reference_rapport": "ETA-2026-9312",
+  "site": null,
+  "constructeur": "TELIOVEX",
+  "modele": "VERMOS 250",
+  "technicien": "THORNLEY Liam",
+  "date_intervention": "2026-09-13",
+  "date_validation": "2026-09-17",
+  "volume_dose_l": 0.98,
+  "debit_l_h": 2460.0,
+  "pression_bar": null,
+  "statut": "NON_CONFORME"
+}

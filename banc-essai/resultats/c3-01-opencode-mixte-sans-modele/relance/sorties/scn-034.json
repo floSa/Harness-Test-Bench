@@ -1,0 +1,15 @@
+{
+  "numero_serie": "NER-8629-8",
+  "adresse_automate": "172.016.028.055",
+  "reference_rapport": "ETA-2026-1148",
+  "site": "SOB-01",
+  "constructeur": "NERULTON",
+  "modele": "TELTIK 40",
+  "technicien": "LECUYER Yann",
+  "date_intervention": "2026-09-02",
+  "date_validation": null,
+  "volume_dose_l": null,
+  "debit_l_h": 6660.0,
+  "pression_bar": 2.902694,
+  "statut": "NON_CONFORME"
+}

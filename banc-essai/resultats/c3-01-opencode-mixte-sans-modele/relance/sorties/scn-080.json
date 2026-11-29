@@ -1,0 +1,15 @@
+{
+  "numero_serie": "ULV-1411-8",
+  "adresse_automate": "192.168.050.082",
+  "reference_rapport": "ETA-2026-4759",
+  "site": "BER-01",
+  "constructeur": "FENGEN",
+  "modele": "MIRGEN 120",
+  "technicien": "FAURE Noémie",
+  "date_intervention": "2026-01-31",
+  "date_validation": null,
+  "volume_dose_l": 0.985,
+  "debit_l_h": null,
+  "pression_bar": 3.2,
+  "statut": "NON_CONFORME"
+}

@@ -1,0 +1,15 @@
+{
+  "numero_serie": "DRA-8596-9",
+  "adresse_automate": null,
+  "reference_rapport": "REP-2026-4078",
+  "site": "GRA-01",
+  "constructeur": "KALAEDOR",
+  "modele": "MIRVEX 450",
+  "technicien": "DOYLE Fiona",
+  "date_intervention": "2026-05-25",
+  "date_validation": "2026-06-05",
+  "volume_dose_l": 1.48,
+  "debit_l_h": 4920.0,
+  "pression_bar": 2.9,
+  "statut": "CONFORME"
+}

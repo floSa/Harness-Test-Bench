@@ -1,0 +1,15 @@
+{
+  "numero_serie": "TAL-4722-5",
+  "adresse_automate": "192.168.006.014",
+  "reference_rapport": "ETA-2026-0292",
+  "site": "BRI-01",
+  "constructeur": "TALARLOR",
+  "modele": "SARINVEX 250",
+  "technicien": "Checked By",
+  "date_intervention": "2026-03-11",
+  "date_validation": "2026-04-13",
+  "volume_dose_l": 0.738,
+  "debit_l_h": 1200.0,
+  "pression_bar": null,
+  "statut": "NON_CONFORME"
+}
