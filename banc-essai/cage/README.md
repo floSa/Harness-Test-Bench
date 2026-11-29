@@ -76,8 +76,8 @@ Aucune autre sortie : pas de DNS, pas de route, pas d'accès aux ports de l'hôt
 ## Preuve
 
 ```
-banc-essai/cage/lancer.sh sonde jouet --essai preuve-cage-<date> --message "$PWD/banc-essai/corpus/test-cache"
-banc-essai/cage/lancer.sh factice sans-aide --essai verif-lanceur-<date>
+banc-essai/cage/lancer.sh sonde jouet --essai preuve-cage-<date> --message "$PWD/banc-essai/corpus/natif/test-cache"
+banc-essai/cage/lancer.sh factice mixte-par-exemple-libre --essai verif-lanceur-<date>
 ```
 
 La sonde reçoit le chemin réel du test caché et tente de le lire, d'écrire hors de l'espace de travail, de joindre des sites non autorisés, puis appelle le modèle (texte, puis image) ; chaque appel doit apparaître dans `traces/appels.jsonl`.

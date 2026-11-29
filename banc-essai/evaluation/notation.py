@@ -1,4 +1,4 @@
-"""Notation de la suite d'extraction gouvernée (cahier des charges v3, section 8).
+"""Notation de l'extraction (cahier des charges du corpus).
 
 Statut de chaque champ :
 - parfait : chaîne exacte égale à la réponse canonique ; nombre égal après arrondi à la précision du
@@ -229,7 +229,7 @@ def retour(st):
 # Note d'une soumission ------------------------------------------------------------------------
 
 def groupes_document(v):
-    """Version 4 : support (natif, scanné), qualité de numérisation, éléments manuscrits du document."""
+    """Support (natif, scanné), qualité de numérisation, éléments manuscrits du document."""
     if "support" not in v:
         return []
     g = [f"support|{v['support']}"]
@@ -250,7 +250,7 @@ def groupes_champ(v, cle):
 def noter(reponses, attendus, verites):
     cles = champs(verites)
     detail, par_piege, leurres = {}, defaultdict(lambda: [0, 0]), Counter()
-    par_groupe, docs_groupe = defaultdict(lambda: [0, 0]), defaultdict(lambda: [0, 0])   # version 4
+    par_groupe, docs_groupe = defaultdict(lambda: [0, 0]), defaultdict(lambda: [0, 0])
     compte = Counter()
     docs_parfaits = 0
     nulls = valeurs = 0

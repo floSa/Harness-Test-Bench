@@ -1,9 +1,9 @@
 #!/bin/bash
-# Démarrage dans la cage : relais vers le modèle, PyPI et l'API (ceux qui existent), clé de
+# Démarrage dans la cage : relais vers le modèle, le mandataire, l'index de paquets et l'API (ceux qui existent), clé de
 # l'essai, puis la commande.
 set -u
 ports=()
-for r in modele:4100 pypi:3128 api:8765; do
+for r in modele:4100 pypi:3128 index:3141 api:8765; do
   s=/run/banc/s/${r%%:*} p=${r#*:}
   if [ -S "$s" ]; then
     python3 /run/banc/relais.py interieur "$p" "$s" &

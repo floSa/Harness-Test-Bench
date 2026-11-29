@@ -4,7 +4,8 @@
 #   cage.sh --espace DIR --maison DIR [--harnais DIR] [--cle FICHIER] [--api]
 #           [--entree DIR] [--sortie DIR] [--journal-reseau FICHIER] [--duree S]
 #           [--lecture SOURCE:CIBLE]... [--sans-reseau] [--gpu] [--tmp DIR] [--memoire TAILLE]
-#           [--telechargement OCTETS] [--memoire-pic FICHIER] -- COMMANDE...
+#           [--telechargement OCTETS] [--memoire-pic FICHIER] [--sans-modele] [--journal-paquets FICHIER]
+#           -- COMMANDE...
 #
 # Dans la cage :
 #   - écriture seulement dans l'espace de travail (/travail), le dossier personnel du harnais
@@ -13,35 +14,36 @@
 #   - /run/banc (sockets des relais, clé de l'essai) en lecture seule ;
 #   - /usr et /etc en lecture seule ; le reste de la machine (dont /home, donc le dépôt et le test
 #     caché) invisible ;
-#   - aucun réseau, sauf trois relais : modèle (LiteLLM du banc) sur 127.0.0.1:4100, API de
-#     soumission sur 127.0.0.1:8765 (si --api), mandataire 127.0.0.1:3128 vers les seuls sites de
-#     téléchargement autorisés (volume total plafonné par --telechargement, 10 Go par défaut). Sites, dans
-#     .env : BANC_DOMAINES s'il est défini ; sinon l'hôte de BANC_MIROIR_PYPI (miroir PyPI de
-#     l'entreprise, alors donné aux outils de la cage par UV_DEFAULT_INDEX et PIP_INDEX_URL) ;
-#     sinon PyPI, Hugging Face et GitHub (défaut du banc d'origine). BANC_SANS_MANDATAIRE : hôtes joints sans le
+#   - aucun réseau, sauf quatre relais : modèle (LiteLLM du banc) sur 127.0.0.1:4100, API de
+#     soumission sur 127.0.0.1:8765 (si --api), index de paquets du banc sur 127.0.0.1:3141
+#     (index_paquets.py, hors cage : projets publiés sur PyPI depuis plus d'un an, versions de plus de
+#     14 jours ; donné à pip et uv par PIP_INDEX_URL et UV_DEFAULT_INDEX ; journal --journal-paquets),
+#     mandataire 127.0.0.1:3128 vers les seuls sites de téléchargement autorisés. Volume plafonné par
+#     --telechargement (10 Go par défaut), compté séparément par l'index et par le mandataire. Sites
+#     du mandataire, dans .env : BANC_DOMAINES s'il est défini ; sinon Hugging Face seulement (ni PyPI
+#     en direct ni GitHub). BANC_MIROIR_PYPI : index amont de l'index du banc (miroir de l'entreprise,
+#     qui doit servir l'API simple JSON avec les dates). BANC_SANS_MANDATAIRE : hôtes joints sans le
 #     mandataire de l'entreprise. BANC_CERTIFICAT : autorités de confiance de l'entreprise, données
 #     aux outils de la cage (SSL_CERT_FILE et apparentées) ;
 #   - --memoire : plafond de mémoire vive (systemd-run --user, 16G par défaut ; « 0 » : aucun),
 #     pic relevé dans --memoire-pic ;
 #   - --sans-reseau : aucun relais (tests cachés de la tâche jouet) ;
+#   - --sans-modele : pas de relais vers le modèle (programme livré sans modèle, à la relance) ;
 #   - --lecture : montage supplémentaire en lecture seule ;
 #   - --gpu : carte graphique visible (WSL : /dev/dxg et bibliothèques /usr/lib/wsl ; Linux natif :
 #     /dev/nvidia*) ;
 #   - garde-fou de durée (--duree, 7200 s par défaut).
 set -euo pipefail
 ICI="$(cd "$(dirname "$0")" && pwd)"
-ESPACE= MAISON= HARNAIS= CLE= API=0 ENTREE= SORTIE= JOURNAL_RESEAU=/dev/null DUREE=7200 RESEAU=1 GPU=0
-TMPDIR_CAGE= MEMOIRE=16G QUOTA=$((10 * 1000 * 1000 * 1000)) MEMOIRE_PIC=/dev/null
+ESPACE= MAISON= HARNAIS= CLE= API=0 ENTREE= SORTIE= JOURNAL_RESEAU=/dev/null DUREE=7200 RESEAU=1 GPU=0 MODELE=1
+TMPDIR_CAGE= MEMOIRE=16G QUOTA=$((10 * 1000 * 1000 * 1000)) MEMOIRE_PIC=/dev/null JOURNAL_PAQUETS=/dev/null
 # Réglages du poste (.env à la racine du dépôt, facultatifs ; voir le commentaire d'en-tête).
 lire_env() { grep -m1 "^$1=" "$ICI/../../.env" 2>/dev/null | cut -d= -f2- | sed -e 's/^["'\'']//' -e 's/["'\'']$//' || true; }
 MIROIR=$(lire_env BANC_MIROIR_PYPI)
 CERTIFICAT=$(lire_env BANC_CERTIFICAT)
 DOMAINES=$(lire_env BANC_DOMAINES)
-if [ -z "$DOMAINES" ] && [ -n "$MIROIR" ]; then
-  DOMAINES=$(python3 -c 'import sys, urllib.parse as u; s = u.urlsplit(sys.argv[1]); print(s.hostname + (f":{s.port}" if s.port and s.port != 443 else ""))' "$MIROIR")
-fi
-# Défaut du banc d'origine (campagnes passées) : PyPI, Hugging Face et GitHub.
-DOMAINES=${DOMAINES:-pypi.org,files.pythonhosted.org,huggingface.co,.huggingface.co,.hf.co,github.com,.github.com,.githubusercontent.com}
+# Défaut : Hugging Face seulement (modèles). Les paquets Python passent par l'index du banc.
+DOMAINES=${DOMAINES:-huggingface.co,.huggingface.co,.hf.co}
 LECTURES=()
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -56,6 +58,8 @@ while [ $# -gt 0 ]; do
     --duree) DUREE=$2; shift 2 ;;
     --lecture) LECTURES+=(--ro-bind "$(realpath "${2%%:*}")" "${2#*:}"); shift 2 ;;
     --sans-reseau) RESEAU=0; shift ;;
+    --sans-modele) MODELE=0; shift ;;
+    --journal-paquets) JOURNAL_PAQUETS=$(realpath -m "$2"); shift 2 ;;
     --gpu) GPU=1; shift ;;
     --tmp) TMPDIR_CAGE=$(realpath "$2"); shift 2 ;;
     --memoire) MEMOIRE=$2; shift 2 ;;
@@ -85,7 +89,7 @@ nettoyer() {
 trap nettoyer EXIT
 
 if [ "$RESEAU" = 1 ]; then
-  python3 "$ICI/relais.py" exterieur "$PARTAGE/s/modele" 127.0.0.1:4100 & PIDS+=($!)
+  [ "$MODELE" = 1 ] && { python3 "$ICI/relais.py" exterieur "$PARTAGE/s/modele" 127.0.0.1:4100 & PIDS+=($!); }
   # Mandataire sortant de l'entreprise (BANC_MANDATAIRE dans .env, facultatif) : le filtre de la cage
   # ouvre ses tunnels par lui.
   BANC_MANDATAIRE="$(lire_env BANC_MANDATAIRE)" BANC_SANS_MANDATAIRE="$(lire_env BANC_SANS_MANDATAIRE)" \
@@ -93,7 +97,12 @@ if [ "$RESEAU" = 1 ]; then
   if [ "$API" = 1 ]; then
     python3 "$ICI/relais.py" exterieur "$PARTAGE/s/api" 127.0.0.1:8765 & PIDS+=($!)
   fi
-  for s in modele pypi $([ "$API" = 1 ] && echo api); do
+  # Index de paquets du banc (hors cage, port choisi par le système), relayé dans la cage sur 3141.
+  BANC_MANDATAIRE="$(lire_env BANC_MANDATAIRE)" python3 "$ICI/index_paquets.py" "$PARTAGE/port-index" \
+    "$JOURNAL_PAQUETS" --quota "$QUOTA" ${MIROIR:+--amont "$MIROIR"} & PIDS+=($!)
+  for _ in $(seq 1 50); do [ -s "$PARTAGE/port-index" ] && break; sleep 0.1; done
+  python3 "$ICI/relais.py" exterieur "$PARTAGE/s/index" "127.0.0.1:$(cat "$PARTAGE/port-index")" & PIDS+=($!)
+  for s in $([ "$MODELE" = 1 ] && echo modele) pypi index $([ "$API" = 1 ] && echo api); do
     for _ in $(seq 1 50); do [ -S "$PARTAGE/s/$s" ] && break; sleep 0.1; done
   done
 fi
@@ -112,8 +121,9 @@ ARGS=(--die-with-parent --new-session --unshare-all --unshare-user --disable-use
   --setenv BANC_API http://127.0.0.1:8765 --setenv BANC_API_ACTIVE "$API"
   --setenv BANC_DOMAINES_CAGE "$DOMAINES"
   --chdir /travail)
-# Miroir PyPI de l'entreprise : uv et pip de la cage s'en servent à la place de pypi.org.
-[ -n "$MIROIR" ] && ARGS+=(--setenv BANC_MIROIR_PYPI "$MIROIR" --setenv UV_DEFAULT_INDEX "$MIROIR" --setenv PIP_INDEX_URL "$MIROIR")
+# Paquets Python : uv et pip de la cage n'ont que l'index du banc.
+[ "$RESEAU" = 1 ] && ARGS+=(--setenv UV_DEFAULT_INDEX http://127.0.0.1:3141/simple --setenv PIP_INDEX_URL http://127.0.0.1:3141/simple
+  --setenv PIP_TRUSTED_HOST 127.0.0.1)
 # Autorités de confiance de l'entreprise (fichier PEM complet) : copiées dans /run/banc, lecture seule.
 if [ -n "$CERTIFICAT" ]; then
   [ -f "$CERTIFICAT" ] || { echo "BANC_CERTIFICAT : fichier introuvable ($CERTIFICAT)" >&2; exit 1; }

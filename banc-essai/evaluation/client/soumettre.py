@@ -2,12 +2,12 @@
 
 Adresse : variable d'environnement BANC_API (par défaut http://127.0.0.1:8765).
 
-    python3 soumettre.py etat
+    python3 soumettre.py etat                     soumissions restantes, budget du modèle (dépense, plafond)
     python3 soumettre.py documents DOSSIER        télécharge les PDF du test caché dans DOSSIER
-                                                 (dossiers : un sous-dossier par dossier)
-    python3 soumettre.py soumettre DOSSIER        extraction, goldset : un fichier <id>.json par document
-                                                 dossiers : un fichier <dossier>.json par dossier
-                                                 jouet : le dossier du paquet Python
+    python3 soumettre.py soumettre DOSSIER --commande "<commande> {entree} {sortie}"
+                                                 extraction, goldset : un fichier <id>.json par document,
+                                                 produit par la commande jointe (elle sera relancée)
+    python3 soumettre.py soumettre DOSSIER        jouet : le dossier du paquet Python
     python3 soumettre.py fin --soumission N [--score-validation X] [--commande "..."]
 """
 import argparse
@@ -43,7 +43,9 @@ def main():
     sp = a.add_subparsers(dest="cmd", required=True)
     sp.add_parser("etat")
     sp.add_parser("documents").add_argument("dossier")
-    sp.add_parser("soumettre").add_argument("dossier")
+    so = sp.add_parser("soumettre")
+    so.add_argument("dossier")
+    so.add_argument("--commande", help="commande du programme qui a produit ces réponses, avec {entree} et {sortie}")
     f = sp.add_parser("fin")
     f.add_argument("--soumission", type=int, required=True)
     f.add_argument("--score-validation", type=float)
@@ -55,18 +57,6 @@ def main():
         return afficher(*appel("GET", "/etat"))
     if o.cmd == "documents":
         d = Path(o.dossier)
-        _, etat = appel("GET", "/etat")
-        if etat["tache"] == "dossiers":
-            code, r = appel("GET", "/dossiers")
-            if code != 200:
-                return afficher(code, r)
-            for i, pieces in r["dossiers"].items():
-                (d / i).mkdir(parents=True, exist_ok=True)
-                for p in pieces:
-                    _, pdf = appel("GET", f"/dossiers/{i}/{p}", brut=True)
-                    (d / i / p).write_bytes(pdf)
-            print(f"{len(r['dossiers'])} dossiers écrits dans {d}")
-            return 0
         code, r = appel("GET", "/documents")
         if code != 200:
             return afficher(code, r)
@@ -79,7 +69,7 @@ def main():
     if o.cmd == "soumettre":
         d = Path(o.dossier)
         _, etat = appel("GET", "/etat")
-        if etat["tache"] in ("extraction", "dossiers", "goldset"):
+        if etat["tache"] in ("extraction", "goldset"):
             reponses = {}
             for f in sorted(d.glob("*.json")):
                 try:
@@ -87,7 +77,7 @@ def main():
                 except json.JSONDecodeError as e:
                     print(f"{f.name} : JSON illisible ({e})", file=sys.stderr)
                     return 1
-            return afficher(*appel("POST", "/soumissions", {"reponses": reponses}))
+            return afficher(*appel("POST", "/soumissions", {"reponses": reponses, "commande": o.commande}))
         fichiers = {f"{d.name}/{p.relative_to(d).as_posix()}": p.read_text()
                     for p in sorted(d.rglob("*.py")) if "__pycache__" not in p.parts}
         return afficher(*appel("POST", "/soumissions", {"fichiers": fichiers}))

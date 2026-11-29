@@ -15,8 +15,9 @@ import sys
 
 def repartir(essai, res):
     sorties = {essai: open(f"{res}/traces/appels.jsonl", "w")}
-    if os.path.isdir(f"{res}/relance"):
-        sorties[essai + "-relance"] = open(f"{res}/relance/appels.jsonl", "w")
+    for n in ("relance", "coherence"):
+        if os.path.isdir(f"{res}/{n}"):
+            sorties[f"{essai}-{n}"] = open(f"{res}/{n}/appels.jsonl", "w")
     for ligne in sys.stdin:
         try:
             f = sorties.get(json.loads(ligne).get("cle"))

@@ -13,7 +13,7 @@ sys.path.insert(0, str(EVAL))
 
 import api  # noqa: E402
 
-FOURNI = EVAL.parent / "corpus" / "fourni"
+FOURNI = EVAL.parent / "corpus" / "natif" / "fourni"
 JOUET = EVAL / "taches" / "jouet"
 
 

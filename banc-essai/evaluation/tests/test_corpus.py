@@ -1,5 +1,5 @@
-"""Suite d'extraction gouvernée, version 4 : plan des deux corpus et jeux fournis (natif et scanné).
-La couche texte des PDF (présente en natif, absente en scanné) est contrôlée par gv4_generer.py."""
+"""Corpus : plan des deux corpus, jeux fournis (natif et scanné), recettes et notation par groupe.
+La couche texte des PDF (présente en natif, absente en scanné) est contrôlée par banc-essai/corpus/generer.py."""
 import json
 import sys
 from collections import Counter
@@ -7,21 +7,20 @@ from collections import Counter
 from conftest import EVAL
 
 CORPUS = EVAL.parent / "corpus"
-V4 = CORPUS / "gouvernee-v4"
 sys.path.insert(0, str(CORPUS))
 
-import gv4_plan  # noqa: E402
-import gv_plan  # noqa: E402
-import gv_resoudre  # noqa: E402
+import pieges  # noqa: E402
+import plan  # noqa: E402
+import resoudre  # noqa: E402
 
-DOCS = gv4_plan.planifier4()[0]
+DOCS = plan.planifier()[0]
 
 
 def test_plan_deux_corpus():
     assert Counter(d["support"] for d in DOCS) == {"natif": 100, "scanne": 100}
-    assert gv_plan.controler(DOCS) == []
+    assert pieges.controler(DOCS) == []
     for d in DOCS:
-        exclus = gv_plan.EXCLUS_SUPPORT[d["support"]]
+        exclus = pieges.EXCLUS_SUPPORT[d["support"]]
         assert not exclus & {t for ps in d["pieges"].values() for t, _ in ps}, d["id"]
         if d["support"] == "natif":
             assert d["manuscrit"] == [] and d["scan"] is None
@@ -30,47 +29,49 @@ def test_plan_deux_corpus():
 
 
 def test_plan_lieux():
-    for s in gv4_plan.CORPUS:
-        for jeu in gv_plan.JEUX:
+    for s in plan.CORPUS:
+        for jeu in pieges.JEUX:
             c = Counter(l for d in DOCS if d["support"] == s and d["jeu"] == jeu for l in d["lieux"].values())
             n = sum(c.values())
-            for lieu, part in gv4_plan.LIEUX.items():
+            for lieu, part in plan.LIEUX.items():
                 assert abs(c[lieu] - part * n) <= 1, (s, jeu, lieu)
 
 
 def test_jeux_fournis():
-    refs = gv_resoudre.charger_refs(V4)
+    refs = resoudre.charger_refs(CORPUS)
     for s in ("natif", "scanne"):
-        d = V4 / s / "fourni"
+        d = CORPUS / s / "fourni"
         fichiers = sorted((d / "verite").glob("*.json"))
         assert len(fichiers) == 40
         for f in fichiers:
             v = json.loads(f.read_text())
             attendu = json.loads((d / "reponses" / f.name).read_text())
-            assert gv_resoudre.resoudre(v, refs) == attendu, v["id"]
+            assert resoudre.resoudre(v, refs) == attendu, v["id"]
             assert (d / f"{v['id']}.pdf").exists()
             modes = {o["mode"] for o in v["occurrences"]}
             assert v["support"] == s and (s == "scanne" or "manuscrit" not in modes), v["id"]
 
 
-def test_recettes_v4(tmp_path):
+def test_recettes(tmp_path):
     import preparer
-    for recette in preparer.RECETTES_V4:
+    for recette in preparer.RECETTES_EXTRACTION:
         d = preparer.preparer(recette, tmp_path / recette)
-        corpus = preparer.recette_v4(recette)[0]
-        n = 40 * len(preparer.CORPUS_V4[corpus])
+        corpus = preparer.recette_extraction(recette)[0]
+        n = 40 * len(preparer.CORPUS[corpus])
         assert len(list((d / "fourni").glob("*.pdf"))) == n
         assert len(list((d / "fourni" / "reponses").glob("*.json"))) == n
         assert (d / "referentiels" / "sites.csv").exists()
         assert not list(d.rglob("verite*")) and not list(d.rglob("annotations"))
         c = (d / "consignes.md").read_text()
         assert "{{" not in c and "<!--" not in c and f"{n} rapports" in c
-        assert ("NNN.NNN.NNN.NNN" in c) == recette.endswith("format-ecrit")
+        assert ("NNN.NNN.NNN.NNN" in c) == ("-format-ecrit-" in recette)
+        assert ("n'aura pas accès au modèle" in c) == recette.endswith("sans-modele")
+        assert "2 heures" not in c and "Budget" in c and "--commande" in c
 
 
 def test_notation_par_groupe():
-    import notation_gouvernee as ng
-    ids, attendus, verites = ng.charger_jeu(V4 / "scanne" / "fourni")
+    import notation as ng
+    ids, attendus, verites = ng.charger_jeu(CORPUS / "scanne" / "fourni")
     n = ng.noter(attendus, attendus, verites)
     assert n["score"] == 1.0
     assert n["documents_par_groupe"]["support|scanne"]["total"] == 40

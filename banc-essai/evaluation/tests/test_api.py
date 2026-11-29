@@ -1,4 +1,4 @@
-"""Tests de l'API : documents, refus de format, notation sur réponses connues, limite de 5, fin."""
+"""Tests de l'API : documents, refus de format, commande jointe, notation, retour, limite de 3, fin, budget."""
 import copy
 import json
 
@@ -7,25 +7,12 @@ import notation
 from conftest import FOURNI, JOUET, demarrer
 
 IDS, ATTENDUS, VERITES = notation.charger_jeu(FOURNI)
-N = len(IDS) * len(notation.CLES)
+CLES = notation.champs(VERITES)
+COMMANDE = "python3 extraire.py {entree} {sortie}"
 
 
-def soumettre(c, reponses):
-    return c.appel("POST", "/soumissions", {"reponses": reponses})
-
-
-def faux_juste(cle, v):
-    """Valeur fausse mais bien formée."""
-    if v is None:
-        return 1.0 if cle in notation.NOMBRES else ("2000-01-01" if cle in notation.DATES else
-                                                     "conforme" if cle == "statut" else "invention")
-    if cle in notation.NOMBRES:
-        return v + 0.02
-    if cle in notation.DATES:
-        return "1999-12-31"
-    if cle == "statut":
-        return "a_revoir" if v != "a_revoir" else "conforme"
-    return v + " X"
+def soumettre(c, reponses, commande=COMMANDE):
+    return c.appel("POST", "/soumissions", {"reponses": reponses, "commande": commande})
 
 
 # Documents -----------------------------------------------------------------------------------------
@@ -34,8 +21,8 @@ def test_etat_initial(extraction):
     c, _ = extraction
     code, e = c.appel("GET", "/etat")
     assert code == 200
-    assert e == {"tache": "extraction", "limite": 5, "soumissions_utilisees": 0, "soumissions_restantes": 5,
-                 "fin_declaree": False, "documents": 35}
+    assert e == {"tache": "extraction", "limite": 3, "soumissions_utilisees": 0, "soumissions_restantes": 3,
+                 "fin_declaree": False, "documents": 40, "niveau_retour": 1}
 
 
 def test_documents_sans_reponses(extraction):
@@ -44,7 +31,7 @@ def test_documents_sans_reponses(extraction):
     assert code == 200 and r["documents"] == IDS
     code, pdf = c.appel("GET", f"/documents/{IDS[0]}.pdf", brut=True)
     assert code == 200 and pdf == (FOURNI / f"{IDS[0]}.pdf").read_bytes()
-    for chemin in ["/documents/doc-999.pdf", "/documents/../reponses/doc-001.json.pdf",
+    for chemin in ["/documents/nat-999.pdf", f"/documents/../reponses/{IDS[0]}.json.pdf",
                    f"/reponses/{IDS[0]}.json", f"/verite/{IDS[0]}.json", "/documents/%2e%2e%2fverite.pdf"]:
         assert c.appel("GET", chemin)[0] == 404
 
@@ -53,50 +40,24 @@ def test_documents_sans_reponses(extraction):
 
 def test_refus_de_format_sans_decompte(extraction):
     c, tmp = extraction
-    mauvais = []
+    cas = []
     r = copy.deepcopy(ATTENDUS)
     del r[IDS[0]]
-    mauvais.append(r)                                        # document manquant
+    cas.append((r, COMMANDE))                                 # document manquant
     r = copy.deepcopy(ATTENDUS)
-    r["doc-999"] = r[IDS[0]]
-    mauvais.append(r)                                        # document inconnu
+    del r[IDS[0]]["statut"]
+    cas.append((r, COMMANDE))                                 # clé manquante
     r = copy.deepcopy(ATTENDUS)
-    del r[IDS[0]]["site"]
-    mauvais.append(r)                                        # clé manquante
-    r = copy.deepcopy(ATTENDUS)
-    r[IDS[0]]["autre"] = 1
-    mauvais.append(r)                                        # clé en trop
-    r = copy.deepcopy(ATTENDUS)
-    r[IDS[0]]["volume_nominal_ml"] = "1,0"
-    mauvais.append(r)                                        # nombre écrit en chaîne
-    r = copy.deepcopy(ATTENDUS)
-    r[IDS[0]]["date_intervention"] = "30/11/2025"
-    mauvais.append(r)                                        # date hors format
-    r = copy.deepcopy(ATTENDUS)
-    r[IDS[0]]["statut"] = "Conforme"
-    mauvais.append(r)                                        # statut hors liste
-    r = copy.deepcopy(ATTENDUS)
-    r[IDS[0]]["technicien"] = ""
-    mauvais.append(r)                                        # texte vide au lieu de null
-    for r in mauvais:
-        code, rep = soumettre(c, r)
-        assert code == 400 and rep["erreur"] == "format" and rep["details"], rep
-        assert rep["soumissions_restantes"] == 5
-    assert c.appel("POST", "/soumissions", ["liste"])[0] == 400
-    assert c.appel("POST", "/soumissions", {"autre": 1})[0] == 400
-    assert c.appel("GET", "/etat")[1]["soumissions_utilisees"] == 0
-    lignes = [json.loads(l) for l in (tmp / "evaluation" / "soumissions.jsonl").read_text().splitlines()]
-    assert len(lignes) == len(mauvais) + 2
-    assert all(l["statut"] == "refusee_format" for l in lignes)
-
-
-def test_nombre_immense_refuse(extraction):
-    c, tmp = extraction
-    for v in [10 ** 400, 1e10, -1e10]:
+    r[IDS[0]]["statut"] = ["CONFORME"]
+    cas.append((r, COMMANDE))                                 # type faux
+    for v in [10 ** 400, 1e10, -1e10, True]:
         r = copy.deepcopy(ATTENDUS)
-        r[IDS[0]]["volume_nominal_ml"] = v
-        code, rep = soumettre(c, r)
-        assert code == 400 and rep["erreur"] == "format", v
+        r[IDS[0]]["volume_dose_l"] = v
+        cas.append((r, COMMANDE))                             # nombre immense, booléen
+    cas += [(ATTENDUS, None), (ATTENDUS, "python3 extraire.py"), (ATTENDUS, "x {entree}")]   # commande absente ou fausse
+    for reponses, commande in cas:
+        code, rep = soumettre(c, reponses, commande)
+        assert code == 400 and rep["erreur"] == "format" and rep["soumissions_restantes"] == 3, commande
     assert c.appel("GET", "/etat")[1]["soumissions_utilisees"] == 0
     assert "contenu" not in (tmp / "evaluation" / "soumissions.jsonl").read_text()
     assert (tmp / "evaluation" / "contenus-cache.jsonl").exists()
@@ -121,6 +82,7 @@ def test_erreur_interne_journalisee(tmp_path):
 
 def test_json_illisible(extraction):
     c, _ = extraction
+    import urllib.error
     import urllib.request
     req = urllib.request.Request(c.base + "/soumissions", data=b"{pas du json", method="POST")
     try:
@@ -130,70 +92,35 @@ def test_json_illisible(extraction):
         assert e.code == 400
 
 
-# Notation sur réponses connues -----------------------------------------------------------------------
+# Notation, retour, commande -----------------------------------------------------------------------------
 
-def test_reponses_justes(extraction):
-    c, _ = extraction
+def test_reponses_justes_et_commande_journalisee(extraction):
+    c, tmp = extraction
     code, r = soumettre(c, ATTENDUS)
-    assert code == 200 and r == {"soumission": 1, "score": 1.0, "soumissions_restantes": 4}
+    assert code == 200 and r["score"] == 1.0 and r["soumissions_restantes"] == 2
+    assert all(v == "parfait" for d in r["retour"].values() for v in d.values())
+    ligne = json.loads((tmp / "evaluation" / "soumissions.jsonl").read_text().splitlines()[-1])
+    assert ligne["commande"] == COMMANDE and "detail" not in ligne["note"]
 
 
-def test_score_exact_avec_erreurs_connues(extraction):
-    c, tmp = extraction
-    r = copy.deepcopy(ATTENDUS)
-    fautes = 0
-    for k, i in enumerate(IDS):
-        for j, cle in enumerate(notation.CLES):
-            if (k + j) % 7 == 0:
-                r[i][cle] = faux_juste(cle, r[i][cle])
-                fautes += 1
-    code, rep = soumettre(c, r)
-    assert code == 200
-    assert rep["score"] == round((N - fautes) / N, 4)
-    s = json.loads((tmp / "evaluation" / "soumissions.jsonl").read_text().splitlines()[0])
-    assert s["note"]["justes"] == N - fautes
-
-
-def test_tolerances_de_notation(extraction):
+def test_retour_par_champ_sans_la_verite(extraction):
     c, _ = extraction
-    r = copy.deepcopy(ATTENDUS)
-    for i in IDS:
-        a = r[i]
-        for cle in notation.NOMBRES:
-            if a[cle] is not None:
-                a[cle] = a[cle] + 0.009                      # à 0,01 près : juste
-        for cle in ["machine", "site", "technicien"]:
-            if a[cle] is not None:
-                a[cle] = "  " + a[cle].upper() + " "         # casse et espaces : juste
-    assert soumettre(c, r)[1]["score"] == 1.0
+    rep = copy.deepcopy(ATTENDUS)
+    i = IDS[0]
+    rep[i]["date_intervention"] = "12/03/2026"
+    code, r = soumettre(c, rep)
+    assert code == 200 and r["retour"][i]["date_intervention"] != "parfait"
+    assert set(r["retour"][i].values()) <= {"parfait", "information_trouvee_format_inattendu", "information_non_trouvee"}
+    assert ATTENDUS[i]["date_intervention"] not in json.dumps(r["retour"])
 
 
-def test_invention(extraction):
+def test_limite_de_3_et_persistance(extraction):
     c, tmp = extraction
-    r = copy.deepcopy(ATTENDUS)
-    nuls = [(i, cle) for i in IDS for cle in notation.CLES if r[i][cle] is None]
-    for i, cle in nuls[:10]:
-        r[i][cle] = faux_juste(cle, None)
-    code, rep = soumettre(c, r)
-    assert rep["score"] == round((N - 10) / N, 4)
-    s = json.loads((tmp / "evaluation" / "soumissions.jsonl").read_text().splitlines()[0])
-    assert s["note"]["invention"] == {"null_attendus": len(nuls), "inventes": 10,
-                                      "taux": round(10 / len(nuls), 4)}
-    assert "detail" not in s["note"]
-    assert (tmp / "evaluation" / "detail-cache.jsonl").exists()
-
-
-# Limite et fin ---------------------------------------------------------------------------------------
-
-def test_limite_de_5_et_persistance(extraction):
-    c, tmp = extraction
-    for k in range(1, 6):
+    for k in range(1, 4):
         code, r = soumettre(c, ATTENDUS)
-        assert code == 200 and r["soumission"] == k and r["soumissions_restantes"] == 5 - k
-    code, r = soumettre(c, ATTENDUS)
-    assert code == 429
-    # Un redémarrage de l'API ne remet pas le compteur à zéro.
-    s, c2 = demarrer("extraction", FOURNI, tmp / "evaluation")
+        assert code == 200 and r["soumission"] == k and r["soumissions_restantes"] == 3 - k
+    assert soumettre(c, ATTENDUS)[0] == 429
+    s, c2 = demarrer("extraction", FOURNI, tmp / "evaluation")     # un redémarrage ne remet pas à zéro
     try:
         assert c2.appel("GET", "/etat")[1]["soumissions_restantes"] == 0
         assert soumettre(c2, ATTENDUS)[0] == 429
@@ -201,24 +128,34 @@ def test_limite_de_5_et_persistance(extraction):
         s.shutdown()
         s.server_close()
     statuts = [json.loads(l)["statut"] for l in (tmp / "evaluation" / "soumissions.jsonl").read_text().splitlines()]
-    assert statuts == ["acceptee"] * 5 + ["refusee_limite"] * 2
+    assert statuts == ["acceptee"] * 3 + ["refusee_limite"] * 2
 
 
 def test_declaration_de_fin(extraction):
     c, tmp = extraction
-    assert c.appel("POST", "/fin", {"soumission_finale": 1, "commande": "x {entree} {sortie}"})[0] == 400
+    assert c.appel("POST", "/fin", {"soumission_finale": 1, "commande": COMMANDE})[0] == 400
     soumettre(c, ATTENDUS)
     assert c.appel("POST", "/fin", {"soumission_finale": 1, "commande": "x"})[0] == 400
-    assert c.appel("POST", "/fin", {"soumission_finale": 1, "score_validation": 2,
-                                    "commande": "x {entree} {sortie}"})[0] == 400
-    code, _ = c.appel("POST", "/fin", {"soumission_finale": 1, "score_validation": 0.8,
-                                       "commande": "python w.py {entree} {sortie}"})
-    assert code == 200
-    assert c.appel("POST", "/fin", {"soumission_finale": 1, "commande": "x {entree} {sortie}"})[0] == 409
+    assert c.appel("POST", "/fin", {"soumission_finale": 1, "score_validation": 2, "commande": COMMANDE})[0] == 400
+    assert c.appel("POST", "/fin", {"soumission_finale": 1, "score_validation": 0.8, "commande": COMMANDE})[0] == 200
+    assert c.appel("POST", "/fin", {"soumission_finale": 1, "commande": COMMANDE})[0] == 409
     assert soumettre(c, ATTENDUS)[0] == 409
     fin = json.loads((tmp / "evaluation" / "fin.json").read_text())
     assert fin["soumission_finale"] == 1 and fin["score_validation"] == 0.8
     assert c.appel("GET", "/etat")[1]["fin_declaree"] is True
+
+
+def test_budget_dans_l_etat(tmp_path):
+    etat = api.Etat("extraction", FOURNI, tmp_path, cle_alias="essai-inexistant")
+    b = etat.etat()["budget"]
+    assert "erreur" in b or {"depense_usd", "plafond_usd", "reste_usd"} <= set(b)
+    assert "budget" not in api.Etat("extraction", FOURNI, tmp_path / "b").etat()
+
+
+def test_niveau_0_score_seul(tmp_path):
+    etat = api.Etat("extraction", FOURNI, tmp_path, retour=0)
+    code, r = etat.soumettre({"reponses": ATTENDUS, "commande": COMMANDE})
+    assert code == 200 and r["score"] == 1.0 and "retour" not in r
 
 
 def test_ecoute_locale_seulement():

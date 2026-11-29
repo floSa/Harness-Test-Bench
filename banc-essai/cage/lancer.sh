@@ -5,27 +5,28 @@
 #
 # <harnais> : dossier harnais/<harnais>/ (lot 4), ou « sonde » (banc-essai/cage/sonde/, preuves
 # du lot 3), ou « factice » (banc-essai/cage/factice/, vérification du lanceur sur l'extraction). Le harnais est lancé dans la cage par /opt/harnais/lancer.sh "<message>".
-# <recette> : sans-aide, avec-aide, dossiers, goldset, gouvernee-format-ecrit, gouvernee-par-exemple,
-# gv4-<natif|scanne|mixte>-<format-ecrit|par-exemple> ou jouet. goldset : jeu importé par
+# <recette> : <corpus>-<consignes>-<programme> (corpus natif, scanne ou mixte ; consignes format-ecrit ou
+# par-exemple ; programme libre ou sans-modele), goldset ou jouet. goldset : jeu importé par
 # banc-essai/corpus/importer_goldset.py, dans $BANC_GOLDSET (banc-essai/corpus/goldset par défaut),
 # avec un schéma validé et des consignes générées (banc-essai/corpus/consignes_goldset.py).
 #
 # Étapes : espace de travail neuf (hors du dépôt, dans $BANC_ESPACES, ~/banc-espaces par défaut),
-# clé virtuelle propre à l'essai (alias = nom de l'essai, plafond de 2 $, dépense relevée puis clé
+# clé virtuelle propre à l'essai (alias = nom de l'essai, plafond BANC_BUDGET_ESSAI de modele.env, dépense relevée puis clé
 # supprimée dès la sortie du harnais), API de soumission vérifiée, cage, puis collecte dans
 # banc-essai/resultats/<essai>/ (goldset : banc-essai/resultats-goldset/<essai>/, hors git) : essai.json, harnais/ (sorties), traces/appels.jsonl (appels au
 # modèle de la clé de l'essai), traces/reseau.jsonl (demandes au mandataire PyPI),
-# evaluation/ (journaux de l'API). Ensuite, pour l'extraction, relance du workflow déclaré sur le
-# jeu « relance », dans la cage, sans le harnais (relance/, clé <essai>-relance) ; enfin le
-# rapport d'essai (rapport.json, rapport.md).
+# evaluation/ (journaux de l'API). Ensuite, relance du programme de la dernière soumission acceptée,
+# dans la cage, sans le harnais : lot neuf (relance/, score officiel) et test caché (coherence/) ; enfin
+# le rapport d'essai (rapport.json, rapport.md). Arrêt de sécurité caché : 3 heures (--duree).
 set -euo pipefail
 RACINE="$(cd "$(dirname "$0")/../.." && pwd)"
 CAGE="$RACINE/banc-essai/cage"
 EVAL="$RACINE/banc-essai/evaluation"
 TRACES="$RACINE/banc-essai/traces"
 [ $# -ge 2 ] || { sed -n '2,20p' "$0" >&2; exit 2; }
-NOM=$1 RECETTE=$2 GOLDSET= RELANCE=; shift 2
-ESSAI="$NOM-$RECETTE-$(date +%Y%m%d-%H%M%S)" DUREE=7200 MESSAGE="Suis les consignes de consignes.md."
+NOM=$1 RECETTE=$2 GOLDSET= RELANCE= SANS_MODELE=; shift 2
+# Arrêt de sécurité de la construction : jamais annoncé au harnais (le cadre annoncé est le budget).
+ESSAI="$NOM-$RECETTE-$(date +%Y%m%d-%H%M%S)" DUREE=10800 MESSAGE="Suis les consignes de consignes.md."
 while [ $# -gt 0 ]; do
   case "$1" in
     --essai) ESSAI=$2; shift 2 ;;
@@ -34,13 +35,13 @@ while [ $# -gt 0 ]; do
     *) echo "option inconnue : $1" >&2; exit 2 ;;
   esac
 done
-case "$RECETTE" in sans-aide|avec-aide) TACHE=extraction JEU="$RACINE/banc-essai/corpus/test-cache" ;;
-  dossiers) TACHE=dossiers JEU="$RACINE/banc-essai/corpus/dossiers/test-cache" ;;
-  gouvernee-format-ecrit|gouvernee-par-exemple) TACHE=gouvernee JEU="$RACINE/banc-essai/corpus/gouvernee/test-cache" ;;
-  gv4-natif-*|gv4-scanne-*|gv4-mixte-*) C=${RECETTE#gv4-}; C=${C%%-*}
-    case "${RECETTE#gv4-$C-}" in format-ecrit|par-exemple) ;; *) echo "recette inconnue : $RECETTE" >&2; exit 2 ;; esac
-    TACHE=gouvernee JEU="$RACINE/banc-essai/corpus/gouvernee-v4/$C/test-cache" RELANCE="$RACINE/banc-essai/corpus/gouvernee-v4/$C/relance"
-    [ -d "$JEU/verite" ] || { echo "$JEU absent : lancer banc-essai/corpus/gv4_generer.py" >&2; exit 1; } ;;
+case "$RECETTE" in
+  natif-*|scanne-*|mixte-*) C=${RECETTE%%-*} P=${RECETTE##*-}
+    case "${RECETTE#$C-}" in format-ecrit-libre|format-ecrit-sans-modele|par-exemple-libre|par-exemple-sans-modele) ;;
+      *) echo "recette inconnue : $RECETTE" >&2; exit 2 ;; esac
+    TACHE=extraction JEU="$RACINE/banc-essai/corpus/$C/test-cache" RELANCE="$RACINE/banc-essai/corpus/$C/relance"
+    [ "$P" = modele ] && SANS_MODELE=1
+    [ -d "$JEU/verite" ] || { echo "$JEU absent : lancer banc-essai/corpus/generer.py" >&2; exit 1; } ;;
   goldset) TACHE=goldset GOLDSET=$(realpath -m "${BANC_GOLDSET:-$RACINE/banc-essai/corpus/goldset}") JEU="$GOLDSET/test-cache"
     python3 -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get("valide") else 1)' "$GOLDSET/schema.json" 2>/dev/null \
       || { echo "goldset : $GOLDSET/schema.json absent ou non validé (banc-essai/documentation/goldset.md)" >&2; exit 1; }
@@ -71,7 +72,7 @@ curl -fs http://127.0.0.1:4100/health/liveliness >/dev/null || { echo "LiteLLM d
 API_PID=
 fin_de_script() {
   if [ -n "$API_PID" ]; then kill "$API_PID" 2>/dev/null || true; fi
-  python3 "$TRACES/cles.py" --supprimer "$ESSAI" "$ESSAI-relance" >/dev/null 2>&1 || true
+  python3 "$TRACES/cles.py" --supprimer "$ESSAI" "$ESSAI-relance" "$ESSAI-coherence" >/dev/null 2>&1 || true
 }
 trap fin_de_script EXIT
 python3 "$TRACES/cles.py" "$ESSAI" >/dev/null
@@ -82,7 +83,7 @@ uv run -q --project "$EVAL" python "$EVAL/preparer.py" --recette "$RECETTE" --de
   ${GOLDSET:+--goldset "$GOLDSET"} >/dev/null
 if [ -n "$(ss -ltnH 'sport = :8765')" ]; then echo "port 8765 déjà pris" >&2; exit 1; fi
 uv run -q --project "$EVAL" python "$EVAL/api.py" --tache "$TACHE" --jeu "$JEU" --sortie "$RES/evaluation" \
-  > "$RES/evaluation-api.log" 2>&1 9>&- &
+  --cle-alias "$ESSAI" > "$RES/evaluation-api.log" 2>&1 9>&- &
 API_PID=$!
 for _ in $(seq 1 100); do curl -fs http://127.0.0.1:8765/etat >/dev/null 2>&1 && break; sleep 0.1; done
 curl -fs http://127.0.0.1:8765/etat >/dev/null 2>&1 || { echo "API de soumission non démarrée : $RES/evaluation-api.log" >&2; exit 1; }
@@ -102,7 +103,8 @@ set +e
 "$CAGE/cage.sh" --espace "$ESPACE" --maison "$MAISON" --harnais "$HARNAIS" --cle "$CLE" --api --gpu \
   --tmp "$TMP_ESSAI" --memoire "$MEMOIRE" --memoire-pic "$RES/traces/memoire.json" \
   --telechargement "$TELECHARGEMENT_MAX" \
-  --journal-reseau "$RES/traces/reseau.jsonl" --duree "$DUREE" -- /opt/harnais/lancer.sh "$MESSAGE" \
+  --journal-reseau "$RES/traces/reseau.jsonl" --journal-paquets "$RES/traces/paquets.jsonl" \
+  --duree "$DUREE" -- /opt/harnais/lancer.sh "$MESSAGE" \
   < /dev/null > "$RES/harnais/stdout.log" 2> "$RES/harnais/stderr.log" 9>&- &   # entrée fermée : aucun harnais n'attend de texte
 CAGE_PID=$!
 ( pic=0
@@ -127,17 +129,23 @@ sleep 10   # le LiteLLM écrit la dépense (par lots, 1 à 6 s) et le journal ap
 DEPENSE=$(python3 "$TRACES/cles.py" --depense "$ESSAI")
 python3 "$TRACES/cles.py" --supprimer "$ESSAI" >/dev/null || echo "clé $ESSAI non supprimée" >&2
 
-# Relance du workflow déclaré (extraction), avec une clé neuve. Sans déclaration de fin : pas de
-# relance (protocole, section 7).
+# Relance du programme de la dernière soumission acceptée (sinon de la déclaration de fin), sans le
+# harnais : sur le lot neuf (relance/, score officiel) puis sur le test caché (coherence/, comparaison
+# avec la soumission). Programme libre : clé neuve ; sans modèle : aucun accès au modèle.
 DEPENSE_RELANCE=null
-if [ "$TACHE" != jouet ] && [ -f "$RES/evaluation/fin.json" ]; then
-  python3 "$TRACES/cles.py" "$ESSAI-relance" >/dev/null
-  uv run -q --project "$EVAL" python "$EVAL/relancer.py" --espace "$ESPACE" --essai "$RES" \
-    --cle "$TRACES/secrets/cle-$ESSAI-relance.env" --maison "$MAISON" --tache "$TACHE" \
-    ${GOLDSET:+--jeu "$GOLDSET/relance"} ${RELANCE:+--jeu "$RELANCE"} || true
-  sleep 10
-  DEPENSE_RELANCE=$(python3 "$TRACES/cles.py" --depense "$ESSAI-relance")
-  python3 "$TRACES/cles.py" --supprimer "$ESSAI-relance" >/dev/null || echo "clé $ESSAI-relance non supprimée" >&2
+if [ "$TACHE" != jouet ] && { [ -f "$RES/evaluation/fin.json" ] || grep -q '"statut": "acceptee"' "$RES/evaluation/soumissions.jsonl" 2>/dev/null; }; then
+  for N in relance coherence; do   # une clé par passage : coûts séparés
+    J=$([ "$N" = relance ] && echo "${GOLDSET:+$GOLDSET/relance}${RELANCE}" || echo "$JEU")
+    if [ -n "$SANS_MODELE" ]; then MODELE_RELANCE=(--sans-modele)
+    else python3 "$TRACES/cles.py" "$ESSAI-$N" >/dev/null; MODELE_RELANCE=(--cle "$TRACES/secrets/cle-$ESSAI-$N.env"); fi
+    uv run -q --project "$EVAL" python "$EVAL/relancer.py" --espace "$ESPACE" --essai "$RES" --nom "$N" \
+      "${MODELE_RELANCE[@]}" --maison "$MAISON" --tache "$TACHE" ${J:+--jeu "$J"} || true
+  done
+  if [ -z "$SANS_MODELE" ]; then
+    sleep 10
+    DEPENSE_RELANCE=$(python3 "$TRACES/cles.py" --depense "$ESSAI-relance")
+    python3 "$TRACES/cles.py" --supprimer "$ESSAI-relance" "$ESSAI-coherence" >/dev/null || echo "clés de relance non supprimées" >&2
+  fi
 fi
 
 # Journal du modèle lu une seule fois, depuis le début de l'essai : chaque ligne va à l'essai ou à

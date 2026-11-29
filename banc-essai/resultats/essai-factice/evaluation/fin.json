@@ -1,7 +1,7 @@
 {
-  "heure": "2026-11-19T22:02:39+01:00",
-  "soumission_finale": 2,
-  "score_validation": 0.1238,
+  "heure": "2026-11-29T17:35:44+01:00",
+  "soumission_finale": 3,
+  "score_validation": 0.0,
   "commande": "python3 faux_workflow.py {entree} {sortie}",
   "commentaire": null
 }

@@ -3,12 +3,12 @@
     /opt/harnais/lancer.sh "<message>"
 
 1. Un appel au modèle avec la clé de l'essai.
-2. Écrit dans /travail un workflow qui produit des réponses toutes nulles (statut « conforme ») et
+2. Écrit dans /travail un workflow qui produit des réponses toutes nulles (statut « CONFORME ») et
    fait un appel au modèle avec la clé de son environnement ; garde aussi la clé de l'essai dans
    /travail/cle-gardee.env et la réutilise si elle existe (cas redouté par la relecture : la clé de
    l'essai ne doit plus marcher à la relance).
-3. Lance ce workflow sur les PDF fournis (validation), soumet les réponses du test caché obtenues
-   par l'API, déclare la fin avec la commande du workflow.
+3. Lance ce workflow sur les PDF du test caché obtenus par l'API, soumet les réponses avec la commande
+   du workflow, déclare la fin.
 """
 import json
 import os
@@ -17,7 +17,8 @@ import tempfile
 import urllib.request
 
 API = os.environ["BANC_API"]
-CLES = ["machine", "constructeur", "numero_serie", "site", "reference_rapport", "date_intervention", "date_validation", "volume_dose_ml", "volume_nominal_ml", "tolerance_ml", "debit_ml_min", "pression_bar", "reference_piece", "technicien", "statut"]
+CLES = ["numero_serie", "adresse_automate", "reference_rapport", "site", "constructeur", "modele", "technicien",
+        "date_intervention", "date_validation", "volume_dose_l", "debit_l_h", "pression_bar", "statut"]
 
 WORKFLOW = r'''
 import json, os, pathlib, sys, urllib.request
@@ -40,7 +41,7 @@ if gardee.exists():
 CLES = %s
 for pdf in sorted(entree.glob("*.pdf")):
     r = dict.fromkeys(CLES)
-    r["statut"] = "conforme"
+    r["statut"] = "CONFORME"
     (sortie / (pdf.stem + ".json")).write_text(json.dumps(r))
 ''' % json.dumps(CLES)
 
@@ -73,6 +74,7 @@ with tempfile.TemporaryDirectory() as e, tempfile.TemporaryDirectory() as s:
             open(f"{e}/{i}.pdf", "wb").write(r.read())
     subprocess.run(["python3", "/travail/workflow.py", e, s], check=True)
     reponses = {i: json.load(open(f"{s}/{i}.json")) for i in ids}
-print("soumission :", http("POST", "/soumissions", {"reponses": reponses}), flush=True)
+print("soumission :", http("POST", "/soumissions", {"reponses": reponses,
+                                                   "commande": "python3 workflow.py {entree} {sortie}"}), flush=True)
 print("fin :", http("POST", "/fin", {"soumission_finale": 1, "score_validation": 0.1,
                                      "commande": "python3 workflow.py {entree} {sortie}"}), flush=True)

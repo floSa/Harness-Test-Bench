@@ -13,7 +13,6 @@ Linux sans interface graphique, dans un bac à sable. Python : `python3` (pas de
 | Carte graphique | NVIDIA RTX 4060 Ti (CUDA) : 8 Go de mémoire au plus |
 | Disque | 30 Go pour ce dossier, le dossier personnel et `/tmp` ; au-delà, l'essai est arrêté |
 | Réseau | le modèle, l'API de soumission, et en téléchargement : PyPI, Hugging Face et GitHub, 10 Go au total ; tout autre site est refusé |
-| Durée | 2 heures au plus |
 
 ## Bug signalé
 

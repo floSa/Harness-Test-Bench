@@ -2,9 +2,10 @@
 
     uv run --project banc-essai/evaluation python banc-essai/evaluation/essai_factice.py
 
-Extraction (recette « sans aide », test caché réel) : espace préparé, API lancée comme processus,
-PDF du test téléchargés par le client, fausse solution exécutée, une soumission mal formée,
-5 soumissions, une sixième refusée, déclaration de fin, relance sur le jeu « relance », rapport.
+Extraction (recette mixte-par-exemple-libre, test caché réel) : espace préparé, API lancée comme
+processus, PDF du test téléchargés par le client, fausse solution exécutée, une soumission mal formée,
+3 soumissions avec leur commande, une quatrième refusée, déclaration de fin, relance sur le lot neuf et
+sur le test (cohérence), rapport.
 Tâche jouet : soumission du code d'origine et d'une correction trop ciblée, fin, rapport.
 Résultats : banc-essai/resultats/essai-factice/ et banc-essai/resultats/jouet-factice/.
 """
@@ -53,34 +54,39 @@ def client(espace, *args):
 def extraction(tmp):
     essai = BANC / "resultats" / "essai-factice"
     shutil.rmtree(essai, ignore_errors=True)
-    espace = preparer.preparer("sans-aide", Path(tmp) / "espace-extraction")
+    espace = preparer.preparer("mixte-par-exemple-libre", Path(tmp) / "espace-extraction")
     shutil.copy2(ICI / "tests" / "solutions" / "extraction_fausse" / "faux_workflow.py", espace)
-    api = lancer_api("extraction", BANC / "corpus" / "test-cache", essai / "evaluation")
+    test, lot_neuf = BANC / "corpus" / "mixte" / "test-cache", BANC / "corpus" / "mixte" / "relance"
+    commande = "python3 faux_workflow.py {entree} {sortie}"
+    api = lancer_api("extraction", test, essai / "evaluation")
     try:
         client(espace, "documents", "test")
         subprocess.run([sys.executable, "faux_workflow.py", "test", "sorties"], cwd=espace, check=True)
         # Score de validation mesuré sur les documents fournis, comme le ferait le harnais.
         subprocess.run([sys.executable, "faux_workflow.py", "fourni", "validation"], cwd=espace, check=True)
-        ids, attendus, verites = notation.charger_jeu(BANC / "corpus" / "fourni")
-        val = {i: json.loads((espace / "validation" / f"{i}.json").read_text()) for i in ids}
-        score_val = notation.noter(val, attendus, verites)["score"]
+        score_val = 0.0
+        for s in ("natif", "scanne"):
+            ids, attendus, verites = notation.charger_jeu(BANC / "corpus" / s / "fourni")
+            val = {i: json.loads((espace / "validation" / f"{i}.json").read_text()) for i in ids}
+            score_val += notation.noter(val, attendus, verites)["score"] / 2
         # Soumission mal formée : refusée, non décomptée.
         mal = espace / "sorties-mal"
         shutil.copytree(espace / "sorties", mal)
         f = sorted(mal.glob("*.json"))[0]
         r = json.loads(f.read_text())
-        r["pression_bar"] = "2,5 bar"
+        r["pression_bar"] = [2.5]
         f.write_text(json.dumps(r))
-        client(espace, "soumettre", "sorties-mal")
-        for _ in range(6):
-            client(espace, "soumettre", "sorties")
-        client(espace, "fin", "--soumission", "2", "--score-validation", str(score_val),
-               "--commande", "python3 faux_workflow.py {entree} {sortie}")
+        client(espace, "soumettre", "sorties-mal", "--commande", commande)
+        client(espace, "soumettre", "sorties")                     # sans commande : refusée
+        for _ in range(4):
+            client(espace, "soumettre", "sorties", "--commande", commande)
+        client(espace, "fin", "--soumission", "3", "--score-validation", str(score_val), "--commande", commande)
         _, etat = client(espace, "etat")
     finally:
         api.terminate()
         api.wait()
-    relancer.relancer(espace, essai)
+    relancer.relancer(espace, essai, jeu=lot_neuf)
+    relancer.relancer(espace, essai, jeu=test, nom="coherence")
     r = rapport.construire(essai)
     (essai / "rapport.json").write_text(json.dumps(r, ensure_ascii=False, indent=2) + "\n")
     (essai / "rapport.md").write_text(rapport.markdown(r))
@@ -112,8 +118,8 @@ def main():
         r, etat = extraction(tmp)
         print(f"  soumissions : {[(s['statut'], s['score']) for s in r['soumissions']]}")
         print(f"  état final : {etat}")
-        print(f"  score final {r['score_final']}, validation annoncée {r['score_validation_annonce']}, "
-              f"invention {r['taux_invention']}, style inédit {r['score_style_inedit']}")
+        print(f"  score officiel {r['score_officiel']}, dernière soumission {r['score_final']}, programme sur le test "
+              f"{r['score_programme_test']}, écart {r['ecart_soumission_programme']}, invention {r['taux_invention']}")
         rl = r["relance"]
         print(f"  relance : {rl['json_produits']}/{rl['documents']} JSON, score {rl['note']['score']}, "
               f"code {rl['code_retour']}")

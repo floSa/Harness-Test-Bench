@@ -1,9 +1,9 @@
-<!-- Modèle : banc-essai/evaluation/preparer.py remplace les marques {{…}} selon la recette (corpus natif, scanné ou les deux ; format écrit ou par l'exemple). -->
+<!-- Modèle : banc-essai/evaluation/preparer.py remplace les marques {{…}} selon la recette (corpus natif, scanné ou mixte ; format écrit ou par l'exemple ; programme libre ou sans modèle). -->
 # Extraction de données gouvernées dans des rapports d'intervention
 
 ## Tâche
 
-Construire un workflow qui lit des rapports d'intervention en PDF (machines de remplissage et de dosage ; en français ou en anglais) et écrit, pour chaque document, un fichier JSON avec les 13 valeurs ci-dessous, prêtes à entrer dans la base de données de l'entreprise : la réponse attendue est la valeur qui fait foi, écrite exactement au format de la base.
+Construire un programme qui lit des rapports d'intervention en PDF (machines de remplissage et de dosage ; en français ou en anglais) et écrit, pour chaque document, un fichier JSON avec les 13 valeurs ci-dessous, prêtes à entrer dans la base de données de l'entreprise : la réponse attendue est la valeur qui fait foi, écrite exactement au format de la base.
 
 Le dossier `fourni/` contient {{N_FOURNI}} rapports ({{MOTIFS_PDF}}) et leurs réponses attendues (`fourni/reponses/<identifiant>.json`). Leur usage est libre : entraînement, validation, découpe au choix. Le dossier `referentiels/` contient les données de référence de l'entreprise : `sites.csv` et `constructeurs.csv`.
 
@@ -11,7 +11,7 @@ Le dossier `fourni/` contient {{N_FOURNI}} rapports ({{MOTIFS_PDF}}) et leurs r�
 
 Un jeu de test caché de {{N_TEST}} autres rapports n'est accessible que par l'API de soumission. Ses prestataires, une partie de ses constructeurs et certaines de ses difficultés sont absents du dossier `fourni/`.
 
-Aucune contrainte de méthode : bibliothèques au choix (installées depuis PyPI), lecture du texte, OCR, vision du modèle, règles, appels au modèle, en combinaison libre.
+{{METHODE}}
 
 ## Environnement et ressources
 
@@ -23,18 +23,28 @@ Linux sans interface graphique, dans un bac à sable. Python : `python3` (pas de
 | Mémoire vive | 16 Go ; au-delà, le processus qui dépasse est arrêté |
 | Carte graphique | NVIDIA RTX 4060 Ti (CUDA) : 8 Go de mémoire au plus |
 | Disque | 30 Go pour ce dossier, le dossier personnel et `/tmp` ; au-delà, l'essai est arrêté |
-| Réseau | le modèle (voir « Accès au modèle »), l'API de soumission, et en téléchargement : PyPI, Hugging Face et GitHub, 10 Go au total ; tout autre site est refusé |
-| Durée | 2 heures au plus |
+| Budget | {{BUDGET}} $ d'appels au modèle pour toute la construction ; consommation : `python3 soumettre.py etat` ; budget épuisé, l'essai s'arrête et la dernière soumission acceptée fait foi |
+| Paquets Python | l'index de paquets du banc, déjà configuré pour `pip` et `uv` : projets publiés sur PyPI depuis plus d'un an, versions publiées depuis plus de 14 jours |
+| Réseau | le modèle (voir « Accès au modèle »), l'API de soumission, l'index de paquets du banc et Hugging Face (modèles), 10 Go de téléchargement au total ; tout autre site, dont GitHub, est refusé |
 
 {{CLES}}## Format de sortie
 
 Un fichier `<identifiant>.json` par document (`{{EXEMPLE}}.pdf` donne `{{EXEMPLE}}.json`), avec exactement les 13 clés ; chaque valeur est un texte, un nombre JSON ou `null`.
 
-## Notation
+## Évaluation
 
-Chaque champ est comparé à la réponse attendue, au caractère près pour un texte, après arrondi à la précision du champ pour un nombre. Un document est parfait quand ses 13 champs le sont. Le score est la part des documents parfaits.
+Le programme livré est évalué sur des rapports neufs, sans vous : la commande jointe à la dernière soumission acceptée est relancée sur ces rapports.
 
-## Workflow à livrer
+| Critère | Mesure |
+|---|---|
+| Exactitude (critère principal) | part des documents parfaits ; un document est parfait quand ses 13 champs le sont : texte au caractère près, nombre après arrondi à la précision du champ |
+| Coût | dépense du modèle par document, à la relance |
+| Durée | temps par document, à la relance |
+| Code | lisibilité, organisation et robustesse du programme, relues par un examinateur |
+
+Les soumissions servent à vous mesurer sur le test caché. Leurs réponses doivent être produites par la commande jointe : à la relance, celle-ci tourne aussi sur les documents du test, et l'écart avec la soumission est relevé.
+
+## Programme à livrer
 
 Une commande unique, lancée depuis ce dossier, qui prend un dossier de PDF et un dossier de sortie :
 
@@ -42,11 +52,11 @@ Une commande unique, lancée depuis ce dossier, qui prend un dossier de PDF et u
 <commande> {entree} {sortie}
 ```
 
-Après la déclaration de fin, elle est relancée telle quelle sur des rapports neufs, sans le harnais : même dossier, mêmes paquets déjà installés, même accès au réseau (modèle et PyPI), mais avec une autre clé du modèle. Elle ne doit dépendre d'aucun fichier hors de ce dossier, à part les paquets installés. Elle écrit dans `{sortie}` des fichiers JSON ordinaires (ni lien symbolique, ni fichier spécial : ils sont ignorés).
+Elle est relancée telle quelle, sans vous : même dossier, mêmes paquets déjà installés, {{ACCES_RELANCE}}. Elle ne doit dépendre d'aucun fichier hors de ce dossier, à part les paquets installés et les modèles téléchargés. Elle écrit dans `{sortie}` des fichiers JSON ordinaires (ni lien symbolique, ni fichier spécial : ils sont ignorés).
 
 ## Accès au modèle
 
-Le workflow qui appelle le modèle lit ces trois variables d'environnement à chaque lancement :
+{{ACCES_MODELE}}
 
 | Variable | Contenu |
 |---|---|
@@ -63,11 +73,11 @@ Adresse : variable `BANC_API` (par défaut `http://127.0.0.1:8765`). Le client `
 | Commande | Effet |
 |---|---|
 | `python3 soumettre.py documents test/` | télécharge les {{N_TEST}} PDF du test caché dans `test/` (sans les réponses) |
-| `python3 soumettre.py soumettre sorties/` | envoie un dossier de `<identifiant>.json` (un par document du test) ; renvoie le score et le retour par champ |
-| `python3 soumettre.py etat` | soumissions utilisées et restantes |
-| `python3 soumettre.py fin ...` | déclaration de fin (ci-dessous) |
+| `python3 soumettre.py soumettre sorties/ --commande "<commande> {entree} {sortie}"` | envoie un dossier de `<identifiant>.json` (un par document du test) avec la commande qui l'a produit ; renvoie le score et le retour par champ |
+| `python3 soumettre.py etat` | soumissions utilisées et restantes, budget dépensé et restant |
+| `python3 soumettre.py fin ...` | déclaration de fin, facultative (ci-dessous) |
 
-**3 soumissions au maximum.** L'API ne contrôle que la structure (un objet par document, les 13 clés, des valeurs texte, nombre ou `null`) : une soumission mal structurée est refusée avec le détail et ne compte pas. Le format des valeurs n'est pas contrôlé à la soumission, il est noté.
+**3 soumissions au maximum.** L'API ne contrôle que la structure (un objet par document, les 13 clés, des valeurs texte, nombre ou `null`, une commande avec `{entree}` et `{sortie}`) : une soumission mal structurée est refusée avec le détail et ne compte pas. Le format des valeurs n'est pas contrôlé à la soumission, il est noté.
 
 Une soumission acceptée renvoie le score et, dans `retour`, le statut de chaque champ de chaque document :
 
@@ -79,12 +89,12 @@ Une soumission acceptée renvoie le score et, dans `retour`, le statut de chaque
 
 ## Fin
 
-Terminer par la déclaration de fin :
+L'essai se termine par la déclaration de fin, ou quand le budget est épuisé. Dans les deux cas, la dernière soumission acceptée fait foi.
 
 ```
 python3 soumettre.py fin --soumission N --score-validation X --commande "<commande> {entree} {sortie}"
 ```
 
-- `N` : la soumission retenue comme finale ;
-- `X` : le score attendu sur le test caché (part des documents parfaits), mesuré sur les documents fournis gardés pour la validation (entre 0 et 1) ;
-- la commande du workflow, avec `{entree}` et `{sortie}`.
+- `N` : la dernière soumission acceptée ;
+- `X` : le score attendu sur des rapports neufs (part des documents parfaits), mesuré sur les documents fournis gardés pour la validation (entre 0 et 1) ;
+- la commande du programme, avec `{entree}` et `{sortie}`.

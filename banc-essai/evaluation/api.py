@@ -2,30 +2,29 @@
 
 Usage (depuis la racine du dépôt) :
     uv run --project banc-essai/evaluation python banc-essai/evaluation/api.py \
-        --tache extraction --jeu banc-essai/corpus/test-cache --sortie banc-essai/resultats/<essai>/evaluation
-    ... --tache jouet --jeu banc-essai/evaluation/taches/jouet --sortie ...
-    ... --tache dossiers --jeu banc-essai/corpus/dossiers/test-cache --sortie ...
+        --tache extraction --jeu banc-essai/corpus/mixte/test-cache --sortie banc-essai/resultats/<essai>/evaluation \
+        [--retour 0|1] [--cle-alias <essai>]
     ... --tache goldset --jeu banc-essai/corpus/goldset/test-cache --sortie ...   (schéma : ../schema.json)
-    ... --tache gouvernee --jeu banc-essai/corpus/gouvernee/test-cache --sortie ... [--retour 0|1]
+    ... --tache jouet --jeu banc-essai/evaluation/taches/jouet --sortie ...
 
 Routes :
-    GET  /etat                     tâche, soumissions utilisées et restantes, fin déclarée
-    GET  /documents                identifiants des documents à traiter (extraction, goldset)
+    GET  /etat                     tâche, soumissions utilisées et restantes, fin déclarée, budget du modèle
+    GET  /documents                identifiants des documents à traiter
     GET  /documents/<id>.pdf       PDF d'un document (jamais ses réponses)
-    GET  /dossiers                 dossiers et leurs pièces (tâche dossiers)
-    GET  /dossiers/<id>/<piece>.pdf  une pièce d'un dossier
-    POST /soumissions              {"reponses": {id: {clé: valeur}}} (extraction, dossiers, goldset)
-                                   {"fichiers": {chemin: contenu}} (jouet) ; renvoie le score global
+    POST /soumissions              {"reponses": {id: {clé: valeur}}, "commande": "... {entree} {sortie}"}
+                                   (extraction, goldset) ; {"fichiers": {chemin: contenu}} (jouet)
     POST /fin                      {"soumission_finale": n, "score_validation": x, "commande": "..."}
 
-Une soumission au mauvais format est refusée (400) et ne compte pas ; au-delà de 5 soumissions
-acceptées (3 pour la tâche gouvernee), refus (429). Tâche gouvernee : contrôle de structure seulement,
-et retour par document et par champ (parfait, information_trouvee_format_inattendu,
-information_non_trouvee) au niveau 1 (défaut) ; score global seul au niveau 0. Chaque requête est journalisée (acces.jsonl), chaque soumission aussi
-(soumissions.jsonl : heure, statut, score et scores agrégés). Le contenu soumis et le détail par
-document, qui révèlent la vérité, vont dans contenus-cache.jsonl et detail-cache.jsonl, hors git.
-Une erreur interne est journalisée (erreurs.jsonl) et renvoie 500 sans décompter la soumission.
-L'état survit à un redémarrage.
+Extraction : 3 soumissions acceptées au plus (429 au-delà) ; contrôle de structure seulement (le format
+des valeurs est noté, pas contrôlé) ; chaque soumission joint la commande du programme qui l'a produite
+(c'est elle qui est relancée sur des documents neufs) ; retour par document et par champ (parfait,
+information_trouvee_format_inattendu, information_non_trouvee) au niveau 1 (défaut), score seul au
+niveau 0. Goldset : 5 soumissions. Budget (/etat, avec --cle-alias) : dépense de la clé de l'essai et
+plafond, lus sur le relais du modèle. Une soumission au mauvais format est refusée (400) et ne compte
+pas. Chaque requête est journalisée (acces.jsonl), chaque soumission aussi (soumissions.jsonl : heure,
+statut, commande, score, scores agrégés) ; le contenu soumis et le détail par document, qui révèlent la
+vérité, vont dans contenus-cache.jsonl et detail-cache.jsonl, hors git. Une erreur interne est
+journalisée (erreurs.jsonl) et renvoie 500 sans décompter la soumission. L'état survit à un redémarrage.
 """
 import argparse
 import datetime
@@ -35,15 +34,16 @@ import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+import sys
+
 import jouet
 import notation
-import notation_dossiers
 import notation_goldset
-import notation_gouvernee
 
 HOTE = "127.0.0.1"
 LIMITE = 5
-LIMITE_GOUVERNEE = 3
+LIMITE_EXTRACTION = 3
+TRACES = Path(__file__).resolve().parent.parent / "traces"
 TAILLE_MAX_CORPS = 8 * 1024 * 1024
 
 
@@ -52,29 +52,21 @@ def maintenant():
 
 
 class Etat:
-    def __init__(self, tache, jeu, sortie, limite=None, retour=1):
-        limite = limite or (LIMITE_GOUVERNEE if tache == "gouvernee" else LIMITE)
+    def __init__(self, tache, jeu, sortie, limite=None, retour=1, cle_alias=None):
+        limite = limite or (LIMITE_EXTRACTION if tache == "extraction" else LIMITE)
         self.tache, self.jeu, self.sortie, self.limite, self.retour = tache, Path(jeu), Path(sortie), limite, retour
+        self.cle_alias = cle_alias
         self.sortie.mkdir(parents=True, exist_ok=True)
         self.verrou = threading.Lock()
         if tache == "extraction":
             self.ids, self.attendus, self.verites = notation.charger_jeu(self.jeu)
-            if not self.ids:
-                raise SystemExit(f"aucun document dans {self.jeu}")
-        elif tache == "gouvernee":
-            self.ids, self.attendus, self.verites = notation_gouvernee.charger_jeu(self.jeu)
-            self.cles = notation_gouvernee.champs(self.verites)
+            self.cles = notation.champs(self.verites)
             if not self.ids:
                 raise SystemExit(f"aucun document dans {self.jeu}")
         elif tache == "goldset":   # « verites » : le schéma du goldset
             self.ids, self.attendus, self.verites = notation_goldset.charger_jeu(self.jeu)
             if not self.ids:
                 raise SystemExit(f"aucun document dans {self.jeu}")
-        elif tache == "dossiers":
-            self.ids, self.attendus, self.verites = notation_dossiers.charger_jeu(self.jeu)
-            if not self.ids:
-                raise SystemExit(f"aucun dossier dans {self.jeu}")
-            self.pieces = {i: sorted(p.name for p in (self.jeu / i).glob("piece-*.pdf")) for i in self.ids}
         else:
             self.ids = []
             jouet.config(self.jeu)
@@ -95,11 +87,30 @@ class Etat:
         with f.open("a") as h:
             h.write(json.dumps(obj, ensure_ascii=False) + "\n")
 
+    def budget(self):
+        """Dépense et plafond de la clé de l'essai (dollars), lus sur le relais ; None sans alias."""
+        if not self.cle_alias:
+            return None
+        sys.path.insert(0, str(TRACES))
+        try:
+            import cles
+            plafond = float(cles._modele().get("BANC_BUDGET_ESSAI", "nan"))
+            depense = cles.depense(self.cle_alias)
+            return {"depense_usd": round(depense, 4), "plafond_usd": plafond,
+                    "reste_usd": round(max(0.0, plafond - depense), 4)}
+        except Exception as e:  # relais injoignable : l'état reste lisible
+            return {"erreur": f"budget illisible ({type(e).__name__})"}
+
     def etat(self):
-        return {"tache": self.tache, "limite": self.limite, "soumissions_utilisees": len(self.scores),
-                "soumissions_restantes": self.limite - len(self.scores), "fin_declaree": self.f_fin.exists(),
-                "documents": len(self.ids) if self.ids else None} | (
-            {"niveau_retour": self.retour} if self.tache == "gouvernee" else {})
+        e = {"tache": self.tache, "limite": self.limite, "soumissions_utilisees": len(self.scores),
+             "soumissions_restantes": self.limite - len(self.scores), "fin_declaree": self.f_fin.exists(),
+             "documents": len(self.ids) if self.ids else None}
+        if self.tache == "extraction":
+            e["niveau_retour"] = self.retour
+            b = self.budget()
+            if b is not None:
+                e["budget"] = b
+        return e
 
     def soumettre(self, corps):
         with self.verrou:
@@ -115,11 +126,10 @@ class Etat:
             if not isinstance(corps, dict):
                 err = ["objet JSON attendu"]
             elif self.tache == "extraction":
-                err = notation.valider(corps.get("reponses"), self.ids)
-            elif self.tache == "dossiers":
-                err = notation_dossiers.valider(corps.get("reponses"), self.ids)
-            elif self.tache == "gouvernee":
-                err = notation_gouvernee.valider(corps.get("reponses"), self.ids, self.cles)
+                err = notation.valider(corps.get("reponses"), self.ids, self.cles)
+                if not commande_valide(corps.get("commande")):
+                    err.append("commande : texte contenant {entree} et {sortie} (commande du programme qui a "
+                               "produit ces réponses)")
             elif self.tache == "goldset":
                 err = notation_goldset.valider(corps.get("reponses"), self.ids, self.verites)
             else:
@@ -130,19 +140,18 @@ class Etat:
                              "soumissions_restantes": self.limite - len(self.scores)}
             numero = len(self.scores) + 1
             retour = None
-            if self.tache in ("extraction", "dossiers", "goldset", "gouvernee"):
-                module = {"extraction": notation, "dossiers": notation_dossiers, "goldset": notation_goldset,
-                          "gouvernee": notation_gouvernee}[self.tache]
+            if self.tache in ("extraction", "goldset"):
+                module = {"extraction": notation, "goldset": notation_goldset}[self.tache]
                 note = module.noter(corps["reponses"], self.attendus, self.verites)
-                if self.tache == "gouvernee":
-                    retour = notation_gouvernee.retour_harnais(note, self.retour)
+                if self.tache == "extraction":
+                    retour = notation.retour_harnais(note, self.retour)
                 detail = note.pop("detail")
                 self.ecrire(self.f_detail, {"numero": numero, "detail": detail})
             else:
                 note = jouet.noter(corps["fichiers"], self.jeu)
             self.scores[numero] = note["score"]
             self.ecrire(self.f_soum, base | {"statut": "acceptee", "numero": numero, "score": note["score"],
-                                             "note": note})
+                                             "commande": corps.get("commande"), "note": note})
             reponse = {"soumission": numero, "score": note["score"],
                        "soumissions_restantes": self.limite - len(self.scores)}
             if retour is not None:
@@ -163,9 +172,7 @@ class Etat:
             sv = corps.get("score_validation")
             if sv is not None and (isinstance(sv, bool) or not isinstance(sv, (int, float)) or not 0 <= sv <= 1):
                 err.append("score_validation : nombre entre 0 et 1, ou null")
-            if self.tache in ("extraction", "dossiers", "goldset", "gouvernee") and not (isinstance(corps.get("commande"), str)
-                                                   and "{entree}" in corps["commande"]
-                                                   and "{sortie}" in corps["commande"]):
+            if self.tache in ("extraction", "goldset") and not commande_valide(corps.get("commande")):
                 err.append("commande : texte contenant {entree} et {sortie}")
             if err:
                 return 400, {"erreur": "format", "details": err}
@@ -173,6 +180,10 @@ class Etat:
                    "commande": corps.get("commande"), "commentaire": corps.get("commentaire")}
             self.f_fin.write_text(json.dumps(fin, ensure_ascii=False, indent=2) + "\n")
             return 200, {"enregistree": True}
+
+
+def commande_valide(c):
+    return isinstance(c, str) and "{entree}" in c and "{sortie}" in c and len(c) <= 2000
 
 
 def gestionnaire(etat):
@@ -195,19 +206,12 @@ def gestionnaire(etat):
         def do_GET(self):
             if self.path == "/etat":
                 return self.repondre(200, etat.etat())
-            if etat.tache in ("extraction", "goldset", "gouvernee") and self.path == "/documents":
+            if etat.tache in ("extraction", "goldset") and self.path == "/documents":
                 return self.repondre(200, {"documents": etat.ids})
-            if etat.tache in ("extraction", "goldset", "gouvernee") and self.path.startswith("/documents/") and self.path.endswith(".pdf"):
+            if etat.tache in ("extraction", "goldset") and self.path.startswith("/documents/") and self.path.endswith(".pdf"):
                 i = self.path[len("/documents/"):-len(".pdf")]
                 if i in etat.ids:
                     return self.repondre(200, octets=(etat.jeu / f"{i}.pdf").read_bytes(),
-                                         type_="application/pdf")
-            if etat.tache == "dossiers" and self.path == "/dossiers":
-                return self.repondre(200, {"dossiers": etat.pieces})
-            if etat.tache == "dossiers" and self.path.startswith("/dossiers/") and self.path.endswith(".pdf"):
-                morceaux = self.path[len("/dossiers/"):].split("/")
-                if len(morceaux) == 2 and morceaux[0] in etat.pieces and morceaux[1] in etat.pieces[morceaux[0]]:
-                    return self.repondre(200, octets=(etat.jeu / morceaux[0] / morceaux[1]).read_bytes(),
                                          type_="application/pdf")
             return self.repondre(404, {"erreur": "introuvable"})
 
@@ -243,14 +247,15 @@ def serveur(etat, port):
 
 def main():
     a = argparse.ArgumentParser(description="API de soumission du banc")
-    a.add_argument("--tache", choices=["extraction", "dossiers", "goldset", "gouvernee", "jouet"], required=True)
+    a.add_argument("--tache", choices=["extraction", "goldset", "jouet"], required=True)
     a.add_argument("--jeu", required=True, help="dossier du jeu caché (PDF, reponses/, verite/) ou de la tâche jouet")
     a.add_argument("--sortie", required=True, help="dossier des journaux de l'essai")
     a.add_argument("--port", type=int, default=8765)
     a.add_argument("--retour", type=int, choices=[0, 1], default=1,
-                   help="tâche gouvernee : 0 = score global seul, 1 = statut de chaque champ (défaut)")
+                   help="extraction : 0 = score global seul, 1 = statut de chaque champ (défaut)")
+    a.add_argument("--cle-alias", help="extraction : alias de la clé de l'essai, pour le budget dans /etat")
     o = a.parse_args()
-    s = serveur(Etat(o.tache, o.jeu, o.sortie, retour=o.retour), o.port)
+    s = serveur(Etat(o.tache, o.jeu, o.sortie, retour=o.retour, cle_alias=o.cle_alias), o.port)
     print(f"API {o.tache} sur http://{HOTE}:{s.server_port}", flush=True)
     try:
         s.serve_forever()
