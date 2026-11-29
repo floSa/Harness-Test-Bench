@@ -1,0 +1,15 @@
+{
+  "numero_serie": "LOR-5814-9",
+  "adresse_automate": null,
+  "reference_rapport": "ETA-2026-8141",
+  "site": "VDA-01",
+  "constructeur": "LOREQUIN",
+  "modele": "NERDRA 40",
+  "technicien": "MENARD Hélène",
+  "date_intervention": "2026-05-05",
+  "date_validation": "2026-05-11",
+  "volume_dose_l": 2.006,
+  "debit_l_h": 6660,
+  "pression_bar": 2.6,
+  "statut": "NON_CONFORME"
+}

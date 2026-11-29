@@ -1,0 +1,15 @@
+{
+  "numero_serie": "ZEN-4363-8",
+  "adresse_automate": "010.029.055.033",
+  "reference_rapport": "ETA-2026-1997",
+  "site": "GBR-01",
+  "constructeur": "ZENINLOR",
+  "modele": "JUVNIS 85",
+  "technicien": "O'CONNOR Chloe",
+  "date_intervention": "2026-08-13",
+  "date_validation": "2026-08-24",
+  "volume_dose_l": 0.505,
+  "debit_l_h": 5400,
+  "pression_bar": 1.5,
+  "statut": "A_REVOIR"
+}

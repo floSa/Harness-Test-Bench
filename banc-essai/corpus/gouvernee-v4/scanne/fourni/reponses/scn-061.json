@@ -1,0 +1,15 @@
+{
+  "numero_serie": "TOR-6642-3",
+  "adresse_automate": "172.016.047.099",
+  "reference_rapport": "ETA-2026-3522",
+  "site": "SRB-01",
+  "constructeur": "TOREPAX",
+  "modele": "GALIOLOR 900",
+  "technicien": "N'DIAYE Inès",
+  "date_intervention": "2026-08-19",
+  "date_validation": "2026-08-21",
+  "volume_dose_l": 1.254,
+  "debit_l_h": 720,
+  "pression_bar": 2.34,
+  "statut": "A_REVOIR"
+}

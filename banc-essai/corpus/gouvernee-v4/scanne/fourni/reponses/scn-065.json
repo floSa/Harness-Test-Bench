@@ -1,0 +1,15 @@
+{
+  "numero_serie": "ZEN-7371-8",
+  "adresse_automate": "010.014.059.013",
+  "reference_rapport": "VER-2026-9865",
+  "site": "SAU-01",
+  "constructeur": "ZENINLOR",
+  "modele": "SARAELOR 300",
+  "technicien": "MAC LEAN Ethan",
+  "date_intervention": "2026-10-09",
+  "date_validation": "2026-10-22",
+  "volume_dose_l": 0.764,
+  "debit_l_h": 4680,
+  "pression_bar": null,
+  "statut": "CONFORME"
+}

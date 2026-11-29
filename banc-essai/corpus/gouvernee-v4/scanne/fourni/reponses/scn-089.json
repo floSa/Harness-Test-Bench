@@ -1,0 +1,15 @@
+{
+  "numero_serie": "ZEN-2750-8",
+  "adresse_automate": "192.168.053.028",
+  "reference_rapport": "REG-2026-1895",
+  "site": "ROS-01",
+  "constructeur": "ZENINLOR",
+  "modele": "SARAELOR 85",
+  "technicien": "JOLY Anaïs",
+  "date_intervention": "2026-02-28",
+  "date_validation": "2026-03-19",
+  "volume_dose_l": 1.263,
+  "debit_l_h": 720,
+  "pression_bar": 2.4,
+  "statut": "CONFORME"
+}

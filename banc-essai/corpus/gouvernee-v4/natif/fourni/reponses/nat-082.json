@@ -1,0 +1,15 @@
+{
+  "numero_serie": "BRA-6601-9",
+  "adresse_automate": "010.005.010.074",
+  "reference_rapport": "DEP-2026-1869",
+  "site": "SAM-01",
+  "constructeur": "BRAARQUIN",
+  "modele": "DRAREL 85",
+  "technicien": "O'CONNOR Erin",
+  "date_intervention": "2026-04-06",
+  "date_validation": "2026-04-21",
+  "volume_dose_l": 2.026,
+  "debit_l_h": 3240,
+  "pression_bar": 2.1,
+  "statut": "NON_CONFORME"
+}

@@ -1,0 +1,15 @@
+{
+  "numero_serie": "BRA-3670-7",
+  "adresse_automate": "010.018.058.048",
+  "reference_rapport": "REP-2026-3495",
+  "site": "SAU-01",
+  "constructeur": "BRAARQUIN",
+  "modele": "DRAREL 250",
+  "technicien": "HOLLIS Ethan",
+  "date_intervention": "2026-05-29",
+  "date_validation": null,
+  "volume_dose_l": 1.01,
+  "debit_l_h": 2280,
+  "pression_bar": 1.7,
+  "statut": "CONFORME"
+}

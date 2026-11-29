@@ -1,0 +1,15 @@
+{
+  "numero_serie": "LOR-7877-4",
+  "adresse_automate": "192.168.039.092",
+  "reference_rapport": "REP-2026-5034",
+  "site": "SAU-01",
+  "constructeur": "LOREQUIN",
+  "modele": "NERDRA 900",
+  "technicien": "FAURE Jérôme",
+  "date_intervention": "2026-09-19",
+  "date_validation": "2026-10-05",
+  "volume_dose_l": 0.496,
+  "debit_l_h": 2580,
+  "pression_bar": 3.2,
+  "statut": "CONFORME"
+}

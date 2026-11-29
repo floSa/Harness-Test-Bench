@@ -1,0 +1,15 @@
+{
+  "numero_serie": "NEV-3321-7",
+  "adresse_automate": "010.007.058.048",
+  "reference_rapport": "QUA-2026-0023",
+  "site": "SMD-01",
+  "constructeur": "NEVOTIK",
+  "modele": "NERANRA 450",
+  "technicien": "HEBERT Gaël",
+  "date_intervention": "2026-06-12",
+  "date_validation": "2026-06-19",
+  "volume_dose_l": 1.486,
+  "debit_l_h": 7260,
+  "pression_bar": 2.66,
+  "statut": "CONFORME"
+}

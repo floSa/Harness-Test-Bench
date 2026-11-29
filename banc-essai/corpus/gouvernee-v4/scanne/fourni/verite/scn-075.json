@@ -1,0 +1,2828 @@
+{
+  "id": "scn-075",
+  "jeu": "fourni",
+  "langue": "en",
+  "gabarit": "compact",
+  "prestataire": "Nevordra Technical Services",
+  "prestataire_vu": true,
+  "constructeur": "LOREQUIN",
+  "constructeur_vu": true,
+  "pages": 3,
+  "ordre_dates": "us",
+  "format_date": "long",
+  "champs": {
+    "numero_serie": {
+      "valeur": "LOR-6262-0",
+      "equivalents": [],
+      "ecritures": [
+        {
+          "texte": "LOR-6262-0",
+          "couche": null,
+          "mode": "image",
+          "zone": "plaque",
+          "contexte": [
+            "plaque"
+          ],
+          "pages": [
+            0
+          ]
+        }
+      ],
+      "pieges": [
+        {
+          "id": "image_seule",
+          "famille": "lecture",
+          "etiquette": "vu"
+        }
+      ],
+      "indices": [
+        "valeur sur la plaque de l'équipement seulement"
+      ],
+      "leurres": [
+        {
+          "valeur": "INV-49758",
+          "texte": "INV-49758",
+          "mode": "texte",
+          "zone": "identification",
+          "nature": "voisin",
+          "sem": "inventaire",
+          "pages": [
+            0
+          ]
+        },
+        {
+          "valeur": "BEL-0968-8",
+          "texte": "BEL-0968-8",
+          "mode": "texte",
+          "zone": "identification",
+          "nature": "voisin",
+          "sem": "serie_moteur",
+          "pages": [
+            0
+          ]
+        }
+      ]
+    },
+    "adresse_automate": {
+      "valeur": "172.016.044.011",
+      "equivalents": [],
+      "ecritures": [
+        {
+          "texte": "172.016.044.011",
+          "couche": "172.016.044.011",
+          "mode": "texte",
+          "zone": "reseau",
+          "contexte": [],
+          "pages": [
+            0
+          ]
+        }
+      ],
+      "pieges": [],
+      "indices": [],
+      "leurres": [
+        {
+          "valeur": "172.016.044.254",
+          "texte": "172.016.044.254",
+          "mode": "texte",
+          "zone": "reseau",
+          "nature": "voisin",
+          "sem": "passerelle",
+          "pages": [
+            0
+          ]
+        },
+        {
+          "valeur": "172.016.044.199",
+          "texte": "172.016.044.199",
+          "mode": "texte",
+          "zone": "reseau",
+          "nature": "voisin",
+          "sem": "supervision",
+          "pages": [
+            0
+          ]
+        },
+        {
+          "valeur": "172.016.044.254",
+          "texte": "172.016.044.254",
+          "mode": "image",
+          "zone": "schema",
+          "nature": "voisin",
+          "sem": "passerelle",
+          "pages": [
+            1
+          ]
+        }
+      ]
+    },
+    "reference_rapport": {
+      "valeur": "DEP-2026-0679",
+      "equivalents": [],
+      "ecritures": [
+        {
+          "texte": "DEP-2026-0679",
+          "couche": null,
+          "mode": "manuscrit",
+          "zone": "recit",
+          "contexte": [
+            "manuscrit"
+          ],
+          "pages": [
+            2
+          ]
+        }
+      ],
+      "pieges": [],
+      "indices": [
+        "tableau contredit par le texte, qui signale une erreur de recopie"
+      ],
+      "leurres": [
+        {
+          "valeur": "DEP-2026-0402",
+          "texte": "DEP-2026-0402",
+          "mode": "texte",
+          "zone": "identification",
+          "nature": "contredite",
+          "sem": "reference_rapport",
+          "pages": [
+            0
+          ]
+        },
+        {
+          "valeur": "DEP-2026-0402",
+          "texte": "DEP-2026-0402",
+          "mode": "manuscrit",
+          "zone": "recit",
+          "nature": "contredite",
+          "sem": "reference_rapport",
+          "pages": [
+            2
+          ]
+        },
+        {
+          "valeur": "PO-2026-6893",
+          "texte": "PO-2026-6893",
+          "mode": "texte",
+          "zone": "identification",
+          "nature": "voisin",
+          "sem": "commande",
+          "pages": [
+            0
+          ]
+        },
+        {
+          "valeur": "DEP-2026-0464",
+          "texte": "DEP-2026-0464",
+          "mode": "texte",
+          "zone": "identification",
+          "nature": "version_annulee",
+          "sem": "ancienne_reference",
+          "pages": [
+            0
+          ]
+        }
+      ]
+    },
+    "site": {
+      "valeur": "KDE-01",
+      "equivalents": [
+        "Kerignac sur Drenne",
+        "Kerignac-sur-Drenne"
+      ],
+      "ecritures": [
+        {
+          "texte": "Kerignac sur Drenne",
+          "couche": "Kerignac sur Drenne",
+          "mode": "texte",
+          "zone": "identification",
+          "contexte": [],
+          "pages": [
+            0
+          ]
+        }
+      ],
+      "pieges": [
+        {
+          "id": "alias_referentiel",
+          "famille": "forme",
+          "etiquette": "vu"
+        }
+      ],
+      "indices": [
+        "écriture alias_referentiel : « Kerignac sur Drenne »"
+      ],
+      "leurres": [
+        {
+          "valeur": "SAM-01",
+          "texte": "Saint-Amaury-sur-Morge",
+          "mode": "texte",
+          "zone": "identification",
+          "nature": "voisin",
+          "sem": "siege",
+          "pages": [
+            0
+          ]
+        }
+      ]
+    },
+    "constructeur": {
+      "valeur": "LOREQUIN",
+      "equivalents": [
+        "LOREQUIN",
+        "Lorequin",
+        "Lorequin GmbH"
+      ],
+      "ecritures": [
+        {
+          "texte": "LOREQUIN",
+          "couche": "LOREQUIN",
+          "mode": "texte",
+          "zone": "identification",
+          "contexte": [],
+          "pages": [
+            0,
+            1
+          ]
+        },
+        {
+          "texte": "Lorequin",
+          "couche": null,
+          "mode": "image",
+          "zone": "logo",
+          "contexte": [
+            "logo"
+          ],
+          "pages": [
+            0
+          ]
+        },
+        {
+          "texte": "LOREQUIN",
+          "couche": "LOREQUIN",
+          "mode": "texte",
+          "zone": "recit",
+          "contexte": [],
+          "pages": [
+            0,
+            1
+          ]
+        },
+        {
+          "texte": "LOREQUIN",
+          "couche": null,
+          "mode": "image",
+          "zone": "plaque",
+          "contexte": [
+            "plaque"
+          ],
+          "pages": [
+            0
+          ]
+        }
+      ],
+      "pieges": [],
+      "indices": [
+        "valeur dans le tableau et dans le texte, concordantes"
+      ],
+      "leurres": [
+        {
+          "valeur": "BELVAN",
+          "texte": "BELVAN",
+          "mode": "texte",
+          "zone": "identification",
+          "nature": "voisin",
+          "sem": "marque_moteur",
+          "pages": [
+            0
+          ]
+        }
+      ]
+    },
+    "modele": {
+      "valeur": "JUVZOR 160",
+      "equivalents": [],
+      "ecritures": [
+        {
+          "texte": "juvzor 160",
+          "couche": null,
+          "mode": "image",
+          "zone": "plaque",
+          "contexte": [
+            "plaque"
+          ],
+          "pages": [
+            0
+          ]
+        }
+      ],
+      "pieges": [
+        {
+          "id": "casse",
+          "famille": "forme",
+          "etiquette": "vu"
+        }
+      ],
+      "indices": [
+        "écriture casse : « juvzor 160 »",
+        "valeur sur la plaque de l'équipement seulement"
+      ],
+      "leurres": [
+        {
+          "valeur": "BELIREL 120",
+          "texte": "belirel 120",
+          "mode": "texte",
+          "zone": "identification",
+          "nature": "voisin",
+          "sem": "equipement_voisin",
+          "pages": [
+            0
+          ]
+        }
+      ]
+    },
+    "technicien": {
+      "valeur": "MARSH Callum",
+      "equivalents": [],
+      "ecritures": [
+        {
+          "texte": "MARSH Callum",
+          "couche": "MARSH Callum",
+          "mode": "texte",
+          "zone": "recit",
+          "contexte": [],
+          "pages": [
+            1,
+            2
+          ]
+        },
+        {
+          "texte": "MARSH Callum",
+          "couche": "MARSH Callum",
+          "mode": "texte",
+          "zone": "signatures",
+          "contexte": [],
+          "pages": [
+            1,
+            2
+          ]
+        }
+      ],
+      "pieges": [],
+      "indices": [],
+      "leurres": [
+        {
+          "valeur": "THORNLEY Liam",
+          "texte": "THORNLEY Liam",
+          "mode": "texte",
+          "zone": "identification",
+          "nature": "voisin",
+          "sem": "accompagnant",
+          "pages": [
+            0
+          ]
+        },
+        {
+          "valeur": "HARLOW Hannah",
+          "texte": "HARLOW Hannah",
+          "mode": "texte",
+          "zone": "identification",
+          "nature": "voisin",
+          "sem": "contact_client",
+          "pages": [
+            0,
+            1
+          ]
+        },
+        {
+          "valeur": "STROUD Emma",
+          "texte": "STROUD Emma",
+          "mode": "texte",
+          "zone": "signatures",
+          "nature": "voisin",
+          "sem": "verificateur",
+          "pages": [
+            2
+          ]
+        },
+        {
+          "valeur": "DOYLE Owen",
+          "texte": "DOYLE Owen",
+          "mode": "texte",
+          "zone": "signatures",
+          "nature": "voisin",
+          "sem": "approbateur",
+          "pages": [
+            2
+          ]
+        },
+        {
+          "valeur": "HARLOW Hannah",
+          "texte": "HARLOW Hannah",
+          "mode": "texte",
+          "zone": "recit",
+          "nature": "voisin",
+          "sem": "contact_client",
+          "pages": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "date_intervention": {
+      "valeur": "2026-06-10",
+      "equivalents": [],
+      "ecritures": [
+        {
+          "texte": "06/10/2026",
+          "couche": "06/10/2026",
+          "mode": "texte",
+          "zone": "recit",
+          "contexte": [],
+          "pages": [
+            1
+          ]
+        }
+      ],
+      "pieges": [
+        {
+          "id": "date_us",
+          "famille": "interpretation",
+          "etiquette": "vu"
+        }
+      ],
+      "indices": [
+        "écriture date_us : « 06/10/2026 »",
+        "date de la demande « 05/31/2026 » : jour au-delà de 12, ordre us"
+      ],
+      "leurres": [
+        {
+          "valeur": "2026-05-31",
+          "texte": "05/31/2026",
+          "mode": "texte",
+          "zone": "identification",
+          "nature": "autre_date",
+          "sem": "date_demande",
+          "pages": [
+            0,
+            1
+          ]
+        },
+        {
+          "valeur": "2027-06-10",
+          "texte": "10 June 2027",
+          "mode": "texte",
+          "zone": "conclusion",
+          "nature": "autre_date",
+          "sem": "prochaine_visite",
+          "pages": [
+            2
+          ]
+        },
+        {
+          "valeur": "2026-05-31",
+          "texte": "05/31/2026",
+          "mode": "texte",
+          "zone": "recit",
+          "nature": "autre_date",
+          "sem": "date_demande",
+          "pages": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "date_validation": {
+      "valeur": "2026-06-13",
+      "equivalents": [],
+      "ecritures": [
+        {
+          "texte": "13 June 2026",
+          "couche": "13 June 2026",
+          "mode": "texte",
+          "zone": "conclusion",
+          "contexte": [],
+          "pages": [
+            2
+          ]
+        }
+      ],
+      "pieges": [],
+      "indices": [
+        "date de la demande « 05/31/2026 » : jour au-delà de 12, ordre us"
+      ],
+      "leurres": [
+        {
+          "valeur": "2026-06-11",
+          "texte": "11 June 2026",
+          "mode": "texte",
+          "zone": "conclusion",
+          "nature": "autre_date",
+          "sem": "date_redaction",
+          "pages": [
+            2
+          ]
+        },
+        {
+          "valeur": "2026-06-12",
+          "texte": "12 June 2026",
+          "mode": "texte",
+          "zone": "conclusion",
+          "nature": "autre_date",
+          "sem": "date_verification",
+          "pages": [
+            2
+          ]
+        }
+      ]
+    },
+    "volume_dose_l": {
+      "valeur": 0.252,
+      "equivalents": [],
+      "ecritures": [
+        {
+          "texte": "0.252 L",
+          "couche": null,
+          "mode": "manuscrit",
+          "zone": "mesures",
+          "contexte": [
+            "manuscrit"
+          ],
+          "pages": [
+            0
+          ]
+        },
+        {
+          "texte": "0.252 L",
+          "couche": "0.252 L",
+          "mode": "texte",
+          "zone": "recit",
+          "contexte": [],
+          "pages": [
+            1
+          ]
+        }
+      ],
+      "pieges": [],
+      "indices": [
+        "valeur dans le tableau et dans le texte, concordantes"
+      ],
+      "leurres": [
+        {
+          "valeur": 0.25,
+          "texte": "0.25 L",
+          "mode": "texte",
+          "zone": "caracteristiques",
+          "nature": "consigne",
+          "sem": "consigne_volume",
+          "pages": [
+            0,
+            1
+          ]
+        },
+        {
+          "valeur": 0.263,
+          "texte": "0.263 L",
+          "mode": "manuscrit",
+          "zone": "mesures",
+          "nature": "voisin",
+          "sem": "dose_avant",
+          "pages": [
+            0
+          ]
+        },
+        {
+          "valeur": 0.245,
+          "texte": "0.245 L",
+          "mode": "manuscrit",
+          "zone": "mesures",
+          "nature": "essai",
+          "sem": "essai_apres",
+          "pages": [
+            0
+          ]
+        },
+        {
+          "valeur": 0.261,
+          "texte": "0.261 L",
+          "mode": "manuscrit",
+          "zone": "mesures",
+          "nature": "essai",
+          "sem": "essai_apres",
+          "pages": [
+            0
+          ]
+        },
+        {
+          "valeur": 0.25,
+          "texte": "0.25 L",
+          "mode": "manuscrit",
+          "zone": "mesures",
+          "nature": "essai",
+          "sem": "essai_apres",
+          "pages": [
+            0
+          ]
+        },
+        {
+          "valeur": 0.26,
+          "texte": "0.26 L",
+          "mode": "manuscrit",
+          "zone": "mesures",
+          "nature": "essai",
+          "sem": "essai_avant",
+          "pages": [
+            0
+          ]
+        },
+        {
+          "valeur": 0.254,
+          "texte": "0.254 L",
+          "mode": "manuscrit",
+          "zone": "mesures",
+          "nature": "essai",
+          "sem": "essai_avant",
+          "pages": [
+            0
+          ]
+        },
+        {
+          "valeur": 0.275,
+          "texte": "0.275 L",
+          "mode": "manuscrit",
+          "zone": "mesures",
+          "nature": "essai",
+          "sem": "essai_avant",
+          "pages": [
+            0
+          ]
+        },
+        {
+          "valeur": 0.25,
+          "texte": "0.25 L",
+          "mode": "texte",
+          "zone": "recit",
+          "nature": "consigne",
+          "sem": "consigne_volume",
+          "pages": [
+            0,
+            1
+          ]
+        },
+        {
+          "valeur": 0.263,
+          "texte": "0.263 L",
+          "mode": "texte",
+          "zone": "recit",
+          "nature": "voisin",
+          "sem": "dose_avant",
+          "pages": [
+            1
+          ]
+        }
+      ]
+    },
+    "debit_l_h": {
+      "valeur": 3660,
+      "equivalents": [],
+      "ecritures": [
+        {
+          "texte": "3660 L/h",
+          "couche": null,
+          "mode": "manuscrit",
+          "zone": "mesures",
+          "contexte": [
+            "manuscrit"
+          ],
+          "pages": [
+            0
+          ]
+        }
+      ],
+      "pieges": [
+        {
+          "id": "valeur_barree",
+          "famille": "foi",
+          "etiquette": "vu"
+        }
+      ],
+      "indices": [
+        "valeur barrée, valeur imprimée à côté"
+      ],
+      "leurres": [
+        {
+          "valeur": 3180,
+          "texte": "3180 L/h",
+          "mode": "texte",
+          "zone": "mesures",
+          "nature": "barree",
+          "sem": "debit_l_h",
+          "pages": [
+            0
+          ]
+        },
+        {
+          "valeur": 7500,
+          "texte": "7500 L/h",
+          "mode": "texte",
+          "zone": "caracteristiques",
+          "nature": "voisin",
+          "sem": "debit_max",
+          "pages": [
+            0
+          ]
+        },
+        {
+          "valeur": 3390,
+          "texte": "3390 L/h",
+          "mode": "manuscrit",
+          "zone": "mesures",
+          "nature": "voisin",
+          "sem": "debit_avant",
+          "pages": [
+            0
+          ]
+        },
+        {
+          "valeur": 3646,
+          "texte": "3646 L/h",
+          "mode": "manuscrit",
+          "zone": "mesures",
+          "nature": "essai",
+          "sem": "essai_apres",
+          "pages": [
+            0
+          ]
+        },
+        {
+          "valeur": 3625,
+          "texte": "3625 L/h",
+          "mode": "manuscrit",
+          "zone": "mesures",
+          "nature": "essai",
+          "sem": "essai_apres",
+          "pages": [
+            0
+          ]
+        },
+        {
+          "valeur": 3709,
+          "texte": "3709 L/h",
+          "mode": "manuscrit",
+          "zone": "mesures",
+          "nature": "essai",
+          "sem": "essai_apres",
+          "pages": [
+            0
+          ]
+        },
+        {
+          "valeur": 3398,
+          "texte": "3398 L/h",
+          "mode": "manuscrit",
+          "zone": "mesures",
+          "nature": "essai",
+          "sem": "essai_avant",
+          "pages": [
+            0
+          ]
+        },
+        {
+          "valeur": 3416,
+          "texte": "3416 L/h",
+          "mode": "manuscrit",
+          "zone": "mesures",
+          "nature": "essai",
+          "sem": "essai_avant",
+          "pages": [
+            0
+          ]
+        },
+        {
+          "valeur": 3356,
+          "texte": "3356 L/h",
+          "mode": "manuscrit",
+          "zone": "mesures",
+          "nature": "essai",
+          "sem": "essai_avant",
+          "pages": [
+            0
+          ]
+        },
+        {
+          "valeur": 7500,
+          "texte": "7500 L/h",
+          "mode": "image",
+          "zone": "schema",
+          "nature": "voisin",
+          "sem": "debit_max",
+          "pages": [
+            1
+          ]
+        }
+      ]
+    },
+    "pression_bar": {
+      "valeur": 4.39,
+      "equivalents": [],
+      "ecritures": [
+        {
+          "texte": "4.39 bar",
+          "couche": null,
+          "mode": "manuscrit",
+          "zone": "mesures",
+          "contexte": [
+            "manuscrit"
+          ],
+          "pages": [
+            0
+          ]
+        }
+      ],
+      "pieges": [],
+      "indices": [
+        "valeur provisoire citée dans le texte, annulée au profit du tableau"
+      ],
+      "leurres": [
+        {
+          "valeur": 4.8,
+          "texte": "4.8 bar",
+          "mode": "manuscrit",
+          "zone": "recit",
+          "nature": "contredite",
+          "sem": "pression_bar",
+          "pages": [
+            2
+          ]
+        },
+        {
+          "valeur": 8.2,
+          "texte": "8.2 bar",
+          "mode": "texte",
+          "zone": "caracteristiques",
+          "nature": "voisin",
+          "sem": "pression_max",
+          "pages": [
+            0
+          ]
+        },
+        {
+          "valeur": 6.9,
+          "texte": "6.9 bar",
+          "mode": "texte",
+          "zone": "caracteristiques",
+          "nature": "voisin",
+          "sem": "tarage",
+          "pages": [
+            0,
+            1
+          ]
+        },
+        {
+          "valeur": 3.6,
+          "texte": "3.6 bar",
+          "mode": "manuscrit",
+          "zone": "mesures",
+          "nature": "voisin",
+          "sem": "pression_avant",
+          "pages": [
+            0
+          ]
+        },
+        {
+          "valeur": 4.37,
+          "texte": "4.37 bar",
+          "mode": "manuscrit",
+          "zone": "mesures",
+          "nature": "essai",
+          "sem": "essai_apres",
+          "pages": [
+            0
+          ]
+        },
+        {
+          "valeur": 4.45,
+          "texte": "4.45 bar",
+          "mode": "manuscrit",
+          "zone": "mesures",
+          "nature": "essai",
+          "sem": "essai_apres",
+          "pages": [
+            0
+          ]
+        },
+        {
+          "valeur": 4.35,
+          "texte": "4.35 bar",
+          "mode": "manuscrit",
+          "zone": "mesures",
+          "nature": "essai",
+          "sem": "essai_apres",
+          "pages": [
+            0
+          ]
+        },
+        {
+          "valeur": 3.54,
+          "texte": "3.54 bar",
+          "mode": "manuscrit",
+          "zone": "mesures",
+          "nature": "essai",
+          "sem": "essai_avant",
+          "pages": [
+            0
+          ]
+        },
+        {
+          "valeur": 3.55,
+          "texte": "3.55 bar",
+          "mode": "manuscrit",
+          "zone": "mesures",
+          "nature": "essai",
+          "sem": "essai_avant",
+          "pages": [
+            0
+          ]
+        },
+        {
+          "valeur": 3.71,
+          "texte": "3.71 bar",
+          "mode": "manuscrit",
+          "zone": "mesures",
+          "nature": "essai",
+          "sem": "essai_avant",
+          "pages": [
+            0
+          ]
+        },
+        {
+          "valeur": 6.9,
+          "texte": "6.9 bar",
+          "mode": "image",
+          "zone": "schema",
+          "nature": "voisin",
+          "sem": "tarage",
+          "pages": [
+            1
+          ]
+        },
+        {
+          "valeur": 6.9,
+          "texte": "6.9 bar",
+          "mode": "texte",
+          "zone": "recit",
+          "nature": "voisin",
+          "sem": "tarage",
+          "pages": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "statut": {
+      "valeur": "CONFORME",
+      "equivalents": [
+        "Accepted",
+        "Accepté",
+        "Bon pour service",
+        "Compliant",
+        "Conforme",
+        "OK",
+        "Pass"
+      ],
+      "ecritures": [
+        {
+          "texte": "Accepted",
+          "couche": "Accepted",
+          "mode": "texte",
+          "zone": "recit",
+          "contexte": [],
+          "pages": [
+            2
+          ]
+        }
+      ],
+      "pieges": [],
+      "indices": [],
+      "leurres": [
+        {
+          "valeur": "A_REVOIR",
+          "texte": "To be reviewed",
+          "mode": "texte",
+          "zone": "conclusion",
+          "nature": "voisin",
+          "sem": "statut_arrivee",
+          "pages": [
+            2
+          ]
+        },
+        {
+          "valeur": "A_REVOIR",
+          "texte": "To be reviewed",
+          "mode": "manuscrit",
+          "zone": "recit",
+          "nature": "voisin",
+          "sem": "statut_arrivee",
+          "pages": [
+            2
+          ]
+        }
+      ]
+    }
+  },
+  "occurrences": [
+    {
+      "id": 0,
+      "cle": "numero_serie",
+      "sem": "numero_serie",
+      "role": "verite",
+      "texte": "LOR-6262-0",
+      "couche": null,
+      "valeur": "LOR-6262-0",
+      "nature": null,
+      "mode": "image",
+      "zone": "plaque",
+      "contexte": [
+        "plaque"
+      ],
+      "pages": [
+        0
+      ],
+      "cadres": [
+        {
+          "page": 0,
+          "cadre": [
+            48.0,
+            257.3,
+            278.0,
+            339.3
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "cle": "adresse_automate",
+      "sem": "adresse_automate",
+      "role": "verite",
+      "texte": "172.016.044.011",
+      "couche": "172.016.044.011",
+      "valeur": "172.016.044.011",
+      "nature": null,
+      "mode": "texte",
+      "zone": "reseau",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 2,
+      "cle": "reference_rapport",
+      "sem": "reference_rapport",
+      "role": "leurre",
+      "texte": "DEP-2026-0402",
+      "couche": "DEP-2026-0402",
+      "valeur": "DEP-2026-0402",
+      "nature": "contredite",
+      "mode": "texte",
+      "zone": "identification",
+      "contexte": [
+        "annule"
+      ],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 3,
+      "cle": "reference_rapport",
+      "sem": "reference_rapport",
+      "role": "leurre",
+      "texte": "DEP-2026-0402",
+      "couche": null,
+      "valeur": "DEP-2026-0402",
+      "nature": "contredite",
+      "mode": "manuscrit",
+      "zone": "recit",
+      "contexte": [
+        "annule",
+        "manuscrit"
+      ],
+      "pages": [
+        2
+      ],
+      "cadres": [
+        {
+          "page": 2,
+          "cadre": [
+            77.6,
+            73.9,
+            517.6,
+            342.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "cle": "reference_rapport",
+      "sem": "reference_rapport",
+      "role": "verite",
+      "texte": "DEP-2026-0679",
+      "couche": null,
+      "valeur": "DEP-2026-0679",
+      "nature": null,
+      "mode": "manuscrit",
+      "zone": "recit",
+      "contexte": [
+        "manuscrit"
+      ],
+      "pages": [
+        2
+      ],
+      "cadres": [
+        {
+          "page": 2,
+          "cadre": [
+            77.6,
+            73.9,
+            517.6,
+            342.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "cle": "site",
+      "sem": "site",
+      "role": "verite",
+      "texte": "Kerignac sur Drenne",
+      "couche": "Kerignac sur Drenne",
+      "valeur": "KDE-01",
+      "nature": null,
+      "mode": "texte",
+      "zone": "identification",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 6,
+      "cle": "constructeur",
+      "sem": "constructeur",
+      "role": "verite",
+      "texte": "LOREQUIN",
+      "couche": "LOREQUIN",
+      "valeur": "LOREQUIN",
+      "nature": null,
+      "mode": "texte",
+      "zone": "identification",
+      "contexte": [],
+      "pages": [
+        0,
+        1
+      ],
+      "cadres": []
+    },
+    {
+      "id": 7,
+      "cle": "constructeur",
+      "sem": "constructeur",
+      "role": "verite",
+      "texte": "Lorequin",
+      "couche": null,
+      "valeur": "LOREQUIN",
+      "nature": null,
+      "mode": "image",
+      "zone": "logo",
+      "contexte": [
+        "logo"
+      ],
+      "pages": [
+        0
+      ],
+      "cadres": [
+        {
+          "page": 0,
+          "cadre": [
+            303.6,
+            270.3,
+            473.6,
+            326.3
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "cle": "constructeur",
+      "sem": "constructeur",
+      "role": "verite",
+      "texte": "LOREQUIN",
+      "couche": "LOREQUIN",
+      "valeur": "LOREQUIN",
+      "nature": null,
+      "mode": "texte",
+      "zone": "recit",
+      "contexte": [],
+      "pages": [
+        0,
+        1
+      ],
+      "cadres": []
+    },
+    {
+      "id": 9,
+      "cle": "modele",
+      "sem": "modele",
+      "role": "verite",
+      "texte": "juvzor 160",
+      "couche": null,
+      "valeur": "JUVZOR 160",
+      "nature": null,
+      "mode": "image",
+      "zone": "plaque",
+      "contexte": [
+        "plaque"
+      ],
+      "pages": [
+        0
+      ],
+      "cadres": [
+        {
+          "page": 0,
+          "cadre": [
+            48.0,
+            257.3,
+            278.0,
+            339.3
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "cle": "technicien",
+      "sem": "technicien",
+      "role": "verite",
+      "texte": "MARSH Callum",
+      "couche": "MARSH Callum",
+      "valeur": "MARSH Callum",
+      "nature": null,
+      "mode": "texte",
+      "zone": "recit",
+      "contexte": [],
+      "pages": [
+        1,
+        2
+      ],
+      "cadres": []
+    },
+    {
+      "id": 11,
+      "cle": "technicien",
+      "sem": "technicien",
+      "role": "verite",
+      "texte": "MARSH Callum",
+      "couche": "MARSH Callum",
+      "valeur": "MARSH Callum",
+      "nature": null,
+      "mode": "texte",
+      "zone": "signatures",
+      "contexte": [],
+      "pages": [
+        1,
+        2
+      ],
+      "cadres": []
+    },
+    {
+      "id": 12,
+      "cle": "date_intervention",
+      "sem": "date_intervention",
+      "role": "verite",
+      "texte": "06/10/2026",
+      "couche": "06/10/2026",
+      "valeur": "2026-06-10",
+      "nature": null,
+      "mode": "texte",
+      "zone": "recit",
+      "contexte": [],
+      "pages": [
+        1
+      ],
+      "cadres": []
+    },
+    {
+      "id": 13,
+      "cle": "date_validation",
+      "sem": "date_validation",
+      "role": "verite",
+      "texte": "13 June 2026",
+      "couche": "13 June 2026",
+      "valeur": "2026-06-13",
+      "nature": null,
+      "mode": "texte",
+      "zone": "conclusion",
+      "contexte": [],
+      "pages": [
+        2
+      ],
+      "cadres": []
+    },
+    {
+      "id": 14,
+      "cle": "volume_dose_l",
+      "sem": "volume_dose_l",
+      "role": "verite",
+      "texte": "0.252 L",
+      "couche": null,
+      "valeur": 0.252,
+      "nature": null,
+      "mode": "manuscrit",
+      "zone": "mesures",
+      "contexte": [
+        "manuscrit"
+      ],
+      "pages": [
+        0
+      ],
+      "cadres": [
+        {
+          "page": 0,
+          "cadre": [
+            500.5,
+            406.8,
+            547.6,
+            422.3
+          ]
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "cle": "volume_dose_l",
+      "sem": "volume_dose_l",
+      "role": "verite",
+      "texte": "0.252 L",
+      "couche": "0.252 L",
+      "valeur": 0.252,
+      "nature": null,
+      "mode": "texte",
+      "zone": "recit",
+      "contexte": [],
+      "pages": [
+        1
+      ],
+      "cadres": []
+    },
+    {
+      "id": 16,
+      "cle": "debit_l_h",
+      "sem": "debit_l_h",
+      "role": "leurre",
+      "texte": "3180 L/h",
+      "couche": "3180 L/h",
+      "valeur": 3180,
+      "nature": "barree",
+      "mode": "texte",
+      "zone": "mesures",
+      "contexte": [
+        "barre"
+      ],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 17,
+      "cle": "debit_l_h",
+      "sem": "debit_l_h",
+      "role": "verite",
+      "texte": "3660 L/h",
+      "couche": null,
+      "valeur": 3660,
+      "nature": null,
+      "mode": "manuscrit",
+      "zone": "mesures",
+      "contexte": [
+        "manuscrit"
+      ],
+      "pages": [
+        0
+      ],
+      "cadres": [
+        {
+          "page": 0,
+          "cadre": [
+            524.1,
+            431.3,
+            558.6,
+            461.9
+          ]
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "cle": "pression_bar",
+      "sem": "pression_bar",
+      "role": "verite",
+      "texte": "4.39 bar",
+      "couche": null,
+      "valeur": 4.39,
+      "nature": null,
+      "mode": "manuscrit",
+      "zone": "mesures",
+      "contexte": [
+        "manuscrit"
+      ],
+      "pages": [
+        0
+      ],
+      "cadres": [
+        {
+          "page": 0,
+          "cadre": [
+            500.8,
+            473.5,
+            547.3,
+            487.6
+          ]
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "cle": "pression_bar",
+      "sem": "pression_bar",
+      "role": "leurre",
+      "texte": "4.8 bar",
+      "couche": null,
+      "valeur": 4.8,
+      "nature": "contredite",
+      "mode": "manuscrit",
+      "zone": "recit",
+      "contexte": [
+        "annule",
+        "manuscrit"
+      ],
+      "pages": [
+        2
+      ],
+      "cadres": [
+        {
+          "page": 2,
+          "cadre": [
+            77.6,
+            73.9,
+            517.6,
+            342.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "cle": "statut",
+      "sem": "statut",
+      "role": "verite",
+      "texte": "Accepted",
+      "couche": "Accepted",
+      "valeur": "CONFORME",
+      "nature": null,
+      "mode": "texte",
+      "zone": "recit",
+      "contexte": [],
+      "pages": [
+        2
+      ],
+      "cadres": []
+    },
+    {
+      "id": 21,
+      "cle": "numero_serie",
+      "sem": "inventaire",
+      "role": "leurre",
+      "texte": "INV-49758",
+      "couche": "INV-49758",
+      "valeur": "INV-49758",
+      "nature": "voisin",
+      "mode": "texte",
+      "zone": "identification",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 22,
+      "cle": "numero_serie",
+      "sem": "serie_moteur",
+      "role": "leurre",
+      "texte": "BEL-0968-8",
+      "couche": "BEL-0968-8",
+      "valeur": "BEL-0968-8",
+      "nature": "voisin",
+      "mode": "texte",
+      "zone": "identification",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 23,
+      "cle": "constructeur",
+      "sem": "marque_moteur",
+      "role": "leurre",
+      "texte": "BELVAN",
+      "couche": "BELVAN",
+      "valeur": "BELVAN",
+      "nature": "voisin",
+      "mode": "texte",
+      "zone": "identification",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 24,
+      "cle": "reference_rapport",
+      "sem": "commande",
+      "role": "leurre",
+      "texte": "PO-2026-6893",
+      "couche": "PO-2026-6893",
+      "valeur": "PO-2026-6893",
+      "nature": "voisin",
+      "mode": "texte",
+      "zone": "identification",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 25,
+      "cle": "reference_rapport",
+      "sem": "ancienne_reference",
+      "role": "leurre",
+      "texte": "DEP-2026-0464",
+      "couche": "DEP-2026-0464",
+      "valeur": "DEP-2026-0464",
+      "nature": "version_annulee",
+      "mode": "texte",
+      "zone": "identification",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 26,
+      "cle": "site",
+      "sem": "siege",
+      "role": "leurre",
+      "texte": "Saint-Amaury-sur-Morge",
+      "couche": "Saint-Amaury-sur-Morge",
+      "valeur": "SAM-01",
+      "nature": "voisin",
+      "mode": "texte",
+      "zone": "identification",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 27,
+      "cle": "modele",
+      "sem": "equipement_voisin",
+      "role": "leurre",
+      "texte": "belirel 120",
+      "couche": "belirel 120",
+      "valeur": "BELIREL 120",
+      "nature": "voisin",
+      "mode": "texte",
+      "zone": "identification",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 28,
+      "cle": "technicien",
+      "sem": "accompagnant",
+      "role": "leurre",
+      "texte": "THORNLEY Liam",
+      "couche": "THORNLEY Liam",
+      "valeur": "THORNLEY Liam",
+      "nature": "voisin",
+      "mode": "texte",
+      "zone": "identification",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 29,
+      "cle": "technicien",
+      "sem": "contact_client",
+      "role": "leurre",
+      "texte": "HARLOW Hannah",
+      "couche": "HARLOW Hannah",
+      "valeur": "HARLOW Hannah",
+      "nature": "voisin",
+      "mode": "texte",
+      "zone": "identification",
+      "contexte": [],
+      "pages": [
+        0,
+        1
+      ],
+      "cadres": []
+    },
+    {
+      "id": 30,
+      "cle": "date_intervention",
+      "sem": "date_demande",
+      "role": "leurre",
+      "texte": "05/31/2026",
+      "couche": "05/31/2026",
+      "valeur": "2026-05-31",
+      "nature": "autre_date",
+      "mode": "texte",
+      "zone": "identification",
+      "contexte": [],
+      "pages": [
+        0,
+        1
+      ],
+      "cadres": []
+    },
+    {
+      "id": 31,
+      "cle": "adresse_automate",
+      "sem": "passerelle",
+      "role": "leurre",
+      "texte": "172.016.044.254",
+      "couche": "172.016.044.254",
+      "valeur": "172.016.044.254",
+      "nature": "voisin",
+      "mode": "texte",
+      "zone": "reseau",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 32,
+      "cle": "adresse_automate",
+      "sem": "supervision",
+      "role": "leurre",
+      "texte": "172.016.044.199",
+      "couche": "172.016.044.199",
+      "valeur": "172.016.044.199",
+      "nature": "voisin",
+      "mode": "texte",
+      "zone": "reseau",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 33,
+      "cle": null,
+      "sem": "masque",
+      "role": "contexte",
+      "texte": "255.255.255.000",
+      "couche": "255.255.255.000",
+      "valeur": null,
+      "nature": null,
+      "mode": "texte",
+      "zone": "reseau",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 34,
+      "cle": "volume_dose_l",
+      "sem": "consigne_volume",
+      "role": "leurre",
+      "texte": "0.25 L",
+      "couche": "0.25 L",
+      "valeur": 0.25,
+      "nature": "consigne",
+      "mode": "texte",
+      "zone": "caracteristiques",
+      "contexte": [],
+      "pages": [
+        0,
+        1
+      ],
+      "cadres": []
+    },
+    {
+      "id": 35,
+      "cle": null,
+      "sem": "gamme_debit",
+      "role": "contexte",
+      "texte": "3000 to 6000 L/h",
+      "couche": "3000 to 6000 L/h",
+      "valeur": [
+        3000,
+        6000
+      ],
+      "nature": null,
+      "mode": "texte",
+      "zone": "caracteristiques",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 36,
+      "cle": null,
+      "sem": "plage_pression",
+      "role": "contexte",
+      "texte": "1.5 to 5.5 bar",
+      "couche": "1.5 to 5.5 bar",
+      "valeur": [
+        1.5,
+        5.5
+      ],
+      "nature": null,
+      "mode": "texte",
+      "zone": "caracteristiques",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 37,
+      "cle": "pression_bar",
+      "sem": "pression_max",
+      "role": "leurre",
+      "texte": "8.2 bar",
+      "couche": "8.2 bar",
+      "valeur": 8.2,
+      "nature": "voisin",
+      "mode": "texte",
+      "zone": "caracteristiques",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 38,
+      "cle": "pression_bar",
+      "sem": "tarage",
+      "role": "leurre",
+      "texte": "6.9 bar",
+      "couche": "6.9 bar",
+      "valeur": 6.9,
+      "nature": "voisin",
+      "mode": "texte",
+      "zone": "caracteristiques",
+      "contexte": [],
+      "pages": [
+        0,
+        1
+      ],
+      "cadres": []
+    },
+    {
+      "id": 39,
+      "cle": "debit_l_h",
+      "sem": "debit_max",
+      "role": "leurre",
+      "texte": "7500 L/h",
+      "couche": "7500 L/h",
+      "valeur": 7500,
+      "nature": "voisin",
+      "mode": "texte",
+      "zone": "caracteristiques",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 40,
+      "cle": "volume_dose_l",
+      "sem": "dose_avant",
+      "role": "leurre",
+      "texte": "0.263 L",
+      "couche": null,
+      "valeur": 0.263,
+      "nature": "voisin",
+      "mode": "manuscrit",
+      "zone": "mesures",
+      "contexte": [
+        "manuscrit"
+      ],
+      "pages": [
+        0
+      ],
+      "cadres": [
+        {
+          "page": 0,
+          "cadre": [
+            279.8,
+            406.8,
+            328.8,
+            422.3
+          ]
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "cle": "debit_l_h",
+      "sem": "debit_avant",
+      "role": "leurre",
+      "texte": "3390 L/h",
+      "couche": null,
+      "valeur": 3390,
+      "nature": "voisin",
+      "mode": "manuscrit",
+      "zone": "mesures",
+      "contexte": [
+        "manuscrit"
+      ],
+      "pages": [
+        0
+      ],
+      "cadres": [
+        {
+          "page": 0,
+          "cadre": [
+            278.4,
+            438.5,
+            330.2,
+            454.7
+          ]
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "cle": "pression_bar",
+      "sem": "pression_avant",
+      "role": "leurre",
+      "texte": "3.6 bar",
+      "couche": null,
+      "valeur": 3.6,
+      "nature": "voisin",
+      "mode": "manuscrit",
+      "zone": "mesures",
+      "contexte": [
+        "manuscrit"
+      ],
+      "pages": [
+        0
+      ],
+      "cadres": [
+        {
+          "page": 0,
+          "cadre": [
+            281.4,
+            472.4,
+            327.2,
+            488.6
+          ]
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "cle": "statut",
+      "sem": "statut_arrivee",
+      "role": "leurre",
+      "texte": "To be reviewed",
+      "couche": "To be reviewed",
+      "valeur": "A_REVOIR",
+      "nature": "voisin",
+      "mode": "texte",
+      "zone": "conclusion",
+      "contexte": [],
+      "pages": [
+        2
+      ],
+      "cadres": []
+    },
+    {
+      "id": 44,
+      "cle": "date_validation",
+      "sem": "date_redaction",
+      "role": "leurre",
+      "texte": "11 June 2026",
+      "couche": "11 June 2026",
+      "valeur": "2026-06-11",
+      "nature": "autre_date",
+      "mode": "texte",
+      "zone": "conclusion",
+      "contexte": [],
+      "pages": [
+        2
+      ],
+      "cadres": []
+    },
+    {
+      "id": 45,
+      "cle": "date_validation",
+      "sem": "date_verification",
+      "role": "leurre",
+      "texte": "12 June 2026",
+      "couche": "12 June 2026",
+      "valeur": "2026-06-12",
+      "nature": "autre_date",
+      "mode": "texte",
+      "zone": "conclusion",
+      "contexte": [],
+      "pages": [
+        2
+      ],
+      "cadres": []
+    },
+    {
+      "id": 46,
+      "cle": "date_intervention",
+      "sem": "prochaine_visite",
+      "role": "leurre",
+      "texte": "10 June 2027",
+      "couche": "10 June 2027",
+      "valeur": "2027-06-10",
+      "nature": "autre_date",
+      "mode": "texte",
+      "zone": "conclusion",
+      "contexte": [],
+      "pages": [
+        2
+      ],
+      "cadres": []
+    },
+    {
+      "id": 47,
+      "cle": "technicien",
+      "sem": "verificateur",
+      "role": "leurre",
+      "texte": "STROUD Emma",
+      "couche": "STROUD Emma",
+      "valeur": "STROUD Emma",
+      "nature": "voisin",
+      "mode": "texte",
+      "zone": "signatures",
+      "contexte": [],
+      "pages": [
+        2
+      ],
+      "cadres": []
+    },
+    {
+      "id": 48,
+      "cle": "technicien",
+      "sem": "approbateur",
+      "role": "leurre",
+      "texte": "DOYLE Owen",
+      "couche": "DOYLE Owen",
+      "valeur": "DOYLE Owen",
+      "nature": "voisin",
+      "mode": "texte",
+      "zone": "signatures",
+      "contexte": [],
+      "pages": [
+        2
+      ],
+      "cadres": []
+    },
+    {
+      "id": 49,
+      "cle": "volume_dose_l",
+      "sem": "essai_apres",
+      "role": "leurre",
+      "texte": "0.245 L",
+      "couche": null,
+      "valeur": 0.245,
+      "nature": "essai",
+      "mode": "manuscrit",
+      "zone": "mesures",
+      "contexte": [
+        "essai",
+        "manuscrit"
+      ],
+      "pages": [
+        0
+      ],
+      "cadres": [
+        {
+          "page": 0,
+          "cadre": [
+            347.5,
+            407.8,
+            389.3,
+            421.3
+          ]
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "cle": "volume_dose_l",
+      "sem": "essai_apres",
+      "role": "leurre",
+      "texte": "0.261 L",
+      "couche": null,
+      "valeur": 0.261,
+      "nature": "essai",
+      "mode": "manuscrit",
+      "zone": "mesures",
+      "contexte": [
+        "essai",
+        "manuscrit"
+      ],
+      "pages": [
+        0
+      ],
+      "cadres": [
+        {
+          "page": 0,
+          "cadre": [
+            393.3,
+            407.2,
+            435.1,
+            422.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "cle": "volume_dose_l",
+      "sem": "essai_apres",
+      "role": "leurre",
+      "texte": "0.25 L",
+      "couche": null,
+      "valeur": 0.25,
+      "nature": "essai",
+      "mode": "manuscrit",
+      "zone": "mesures",
+      "contexte": [
+        "essai",
+        "manuscrit"
+      ],
+      "pages": [
+        0
+      ],
+      "cadres": [
+        {
+          "page": 0,
+          "cadre": [
+            439.4,
+            407.2,
+            480.5,
+            422.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "cle": "debit_l_h",
+      "sem": "essai_apres",
+      "role": "leurre",
+      "texte": "3646 L/h",
+      "couche": null,
+      "valeur": 3646,
+      "nature": "essai",
+      "mode": "manuscrit",
+      "zone": "mesures",
+      "contexte": [
+        "essai",
+        "manuscrit"
+      ],
+      "pages": [
+        0
+      ],
+      "cadres": [
+        {
+          "page": 0,
+          "cadre": [
+            352.0,
+            430.6,
+            384.8,
+            462.6
+          ]
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "cle": "debit_l_h",
+      "sem": "essai_apres",
+      "role": "leurre",
+      "texte": "3625 L/h",
+      "couche": null,
+      "valeur": 3625,
+      "nature": "essai",
+      "mode": "manuscrit",
+      "zone": "mesures",
+      "contexte": [
+        "essai",
+        "manuscrit"
+      ],
+      "pages": [
+        0
+      ],
+      "cadres": [
+        {
+          "page": 0,
+          "cadre": [
+            398.3,
+            430.6,
+            430.0,
+            462.6
+          ]
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "cle": "debit_l_h",
+      "sem": "essai_apres",
+      "role": "leurre",
+      "texte": "3709 L/h",
+      "couche": null,
+      "valeur": 3709,
+      "nature": "essai",
+      "mode": "manuscrit",
+      "zone": "mesures",
+      "contexte": [
+        "essai",
+        "manuscrit"
+      ],
+      "pages": [
+        0
+      ],
+      "cadres": [
+        {
+          "page": 0,
+          "cadre": [
+            444.8,
+            429.7,
+            475.1,
+            463.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "cle": "pression_bar",
+      "sem": "essai_apres",
+      "role": "leurre",
+      "texte": "4.37 bar",
+      "couche": null,
+      "valeur": 4.37,
+      "nature": "essai",
+      "mode": "manuscrit",
+      "zone": "mesures",
+      "contexte": [
+        "essai",
+        "manuscrit"
+      ],
+      "pages": [
+        0
+      ],
+      "cadres": [
+        {
+          "page": 0,
+          "cadre": [
+            347.5,
+            473.6,
+            389.3,
+            487.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "cle": "pression_bar",
+      "sem": "essai_apres",
+      "role": "leurre",
+      "texte": "4.45 bar",
+      "couche": null,
+      "valeur": 4.45,
+      "nature": "essai",
+      "mode": "manuscrit",
+      "zone": "mesures",
+      "contexte": [
+        "essai",
+        "manuscrit"
+      ],
+      "pages": [
+        0
+      ],
+      "cadres": [
+        {
+          "page": 0,
+          "cadre": [
+            393.3,
+            474.4,
+            435.1,
+            486.7
+          ]
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "cle": "pression_bar",
+      "sem": "essai_apres",
+      "role": "leurre",
+      "texte": "4.35 bar",
+      "couche": null,
+      "valeur": 4.35,
+      "nature": "essai",
+      "mode": "manuscrit",
+      "zone": "mesures",
+      "contexte": [
+        "essai",
+        "manuscrit"
+      ],
+      "pages": [
+        0
+      ],
+      "cadres": [
+        {
+          "page": 0,
+          "cadre": [
+            439.1,
+            474.2,
+            480.9,
+            486.9
+          ]
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "cle": "volume_dose_l",
+      "sem": "essai_avant",
+      "role": "leurre",
+      "texte": "0.26 L",
+      "couche": null,
+      "valeur": 0.26,
+      "nature": "essai",
+      "mode": "manuscrit",
+      "zone": "mesures",
+      "contexte": [
+        "essai",
+        "manuscrit"
+      ],
+      "pages": [
+        0
+      ],
+      "cadres": [
+        {
+          "page": 0,
+          "cadre": [
+            128.3,
+            407.4,
+            169.0,
+            421.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "cle": "volume_dose_l",
+      "sem": "essai_avant",
+      "role": "leurre",
+      "texte": "0.254 L",
+      "couche": null,
+      "valeur": 0.254,
+      "nature": "essai",
+      "mode": "manuscrit",
+      "zone": "mesures",
+      "contexte": [
+        "essai",
+        "manuscrit"
+      ],
+      "pages": [
+        0
+      ],
+      "cadres": [
+        {
+          "page": 0,
+          "cadre": [
+            173.5,
+            407.9,
+            215.3,
+            421.2
+          ]
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "cle": "volume_dose_l",
+      "sem": "essai_avant",
+      "role": "leurre",
+      "texte": "0.275 L",
+      "couche": null,
+      "valeur": 0.275,
+      "nature": "essai",
+      "mode": "manuscrit",
+      "zone": "mesures",
+      "contexte": [
+        "essai",
+        "manuscrit"
+      ],
+      "pages": [
+        0
+      ],
+      "cadres": [
+        {
+          "page": 0,
+          "cadre": [
+            219.3,
+            407.6,
+            261.1,
+            421.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "cle": "debit_l_h",
+      "sem": "essai_avant",
+      "role": "leurre",
+      "texte": "3398 L/h",
+      "couche": null,
+      "valeur": 3398,
+      "nature": "essai",
+      "mode": "manuscrit",
+      "zone": "mesures",
+      "contexte": [
+        "essai",
+        "manuscrit"
+      ],
+      "pages": [
+        0
+      ],
+      "cadres": [
+        {
+          "page": 0,
+          "cadre": [
+            127.7,
+            440.2,
+            169.5,
+            453.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "cle": "debit_l_h",
+      "sem": "essai_avant",
+      "role": "leurre",
+      "texte": "3416 L/h",
+      "couche": null,
+      "valeur": 3416,
+      "nature": "essai",
+      "mode": "manuscrit",
+      "zone": "mesures",
+      "contexte": [
+        "essai",
+        "manuscrit"
+      ],
+      "pages": [
+        0
+      ],
+      "cadres": [
+        {
+          "page": 0,
+          "cadre": [
+            173.5,
+            440.2,
+            215.3,
+            453.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "cle": "debit_l_h",
+      "sem": "essai_avant",
+      "role": "leurre",
+      "texte": "3356 L/h",
+      "couche": null,
+      "valeur": 3356,
+      "nature": "essai",
+      "mode": "manuscrit",
+      "zone": "mesures",
+      "contexte": [
+        "essai",
+        "manuscrit"
+      ],
+      "pages": [
+        0
+      ],
+      "cadres": [
+        {
+          "page": 0,
+          "cadre": [
+            224.0,
+            430.1,
+            256.4,
+            463.2
+          ]
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "cle": "pression_bar",
+      "sem": "essai_avant",
+      "role": "leurre",
+      "texte": "3.54 bar",
+      "couche": null,
+      "valeur": 3.54,
+      "nature": "essai",
+      "mode": "manuscrit",
+      "zone": "mesures",
+      "contexte": [
+        "essai",
+        "manuscrit"
+      ],
+      "pages": [
+        0
+      ],
+      "cadres": [
+        {
+          "page": 0,
+          "cadre": [
+            127.7,
+            473.9,
+            169.5,
+            487.2
+          ]
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "cle": "pression_bar",
+      "sem": "essai_avant",
+      "role": "leurre",
+      "texte": "3.55 bar",
+      "couche": null,
+      "valeur": 3.55,
+      "nature": "essai",
+      "mode": "manuscrit",
+      "zone": "mesures",
+      "contexte": [
+        "essai",
+        "manuscrit"
+      ],
+      "pages": [
+        0
+      ],
+      "cadres": [
+        {
+          "page": 0,
+          "cadre": [
+            173.5,
+            474.5,
+            215.3,
+            486.6
+          ]
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "cle": "pression_bar",
+      "sem": "essai_avant",
+      "role": "leurre",
+      "texte": "3.71 bar",
+      "couche": null,
+      "valeur": 3.71,
+      "nature": "essai",
+      "mode": "manuscrit",
+      "zone": "mesures",
+      "contexte": [
+        "essai",
+        "manuscrit"
+      ],
+      "pages": [
+        0
+      ],
+      "cadres": [
+        {
+          "page": 0,
+          "cadre": [
+            219.3,
+            474.0,
+            261.1,
+            487.1
+          ]
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "cle": "pression_bar",
+      "sem": "tarage",
+      "role": "leurre",
+      "texte": "6.9 bar",
+      "couche": null,
+      "valeur": 6.9,
+      "nature": "voisin",
+      "mode": "image",
+      "zone": "schema",
+      "contexte": [
+        "schema"
+      ],
+      "pages": [
+        1
+      ],
+      "cadres": [
+        {
+          "page": 1,
+          "cadre": [
+            77.6,
+            73.9,
+            517.6,
+            293.9
+          ]
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "cle": "debit_l_h",
+      "sem": "debit_max",
+      "role": "leurre",
+      "texte": "7500 L/h",
+      "couche": null,
+      "valeur": 7500,
+      "nature": "voisin",
+      "mode": "image",
+      "zone": "schema",
+      "contexte": [
+        "schema"
+      ],
+      "pages": [
+        1
+      ],
+      "cadres": [
+        {
+          "page": 1,
+          "cadre": [
+            77.6,
+            73.9,
+            517.6,
+            293.9
+          ]
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "cle": "adresse_automate",
+      "sem": "passerelle",
+      "role": "leurre",
+      "texte": "172.016.044.254",
+      "couche": null,
+      "valeur": "172.016.044.254",
+      "nature": "voisin",
+      "mode": "image",
+      "zone": "schema",
+      "contexte": [
+        "schema"
+      ],
+      "pages": [
+        1
+      ],
+      "cadres": [
+        {
+          "page": 1,
+          "cadre": [
+            77.6,
+            73.9,
+            517.6,
+            293.9
+          ]
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "cle": "date_intervention",
+      "sem": "date_demande",
+      "role": "leurre",
+      "texte": "05/31/2026",
+      "couche": "05/31/2026",
+      "valeur": "2026-05-31",
+      "nature": "autre_date",
+      "mode": "texte",
+      "zone": "recit",
+      "contexte": [],
+      "pages": [
+        0,
+        1
+      ],
+      "cadres": []
+    },
+    {
+      "id": 71,
+      "cle": "volume_dose_l",
+      "sem": "consigne_volume",
+      "role": "leurre",
+      "texte": "0.25 L",
+      "couche": "0.25 L",
+      "valeur": 0.25,
+      "nature": "consigne",
+      "mode": "texte",
+      "zone": "recit",
+      "contexte": [],
+      "pages": [
+        0,
+        1
+      ],
+      "cadres": []
+    },
+    {
+      "id": 72,
+      "cle": "pression_bar",
+      "sem": "tarage",
+      "role": "leurre",
+      "texte": "6.9 bar",
+      "couche": "6.9 bar",
+      "valeur": 6.9,
+      "nature": "voisin",
+      "mode": "texte",
+      "zone": "recit",
+      "contexte": [],
+      "pages": [
+        0,
+        1
+      ],
+      "cadres": []
+    },
+    {
+      "id": 73,
+      "cle": "statut",
+      "sem": "statut_arrivee",
+      "role": "leurre",
+      "texte": "To be reviewed",
+      "couche": null,
+      "valeur": "A_REVOIR",
+      "nature": "voisin",
+      "mode": "manuscrit",
+      "zone": "recit",
+      "contexte": [
+        "manuscrit"
+      ],
+      "pages": [
+        2
+      ],
+      "cadres": [
+        {
+          "page": 2,
+          "cadre": [
+            77.6,
+            73.9,
+            517.6,
+            342.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "cle": "volume_dose_l",
+      "sem": "dose_avant",
+      "role": "leurre",
+      "texte": "0.263 L",
+      "couche": "0.263 L",
+      "valeur": 0.263,
+      "nature": "voisin",
+      "mode": "texte",
+      "zone": "recit",
+      "contexte": [],
+      "pages": [
+        1
+      ],
+      "cadres": []
+    },
+    {
+      "id": 75,
+      "cle": "technicien",
+      "sem": "contact_client",
+      "role": "leurre",
+      "texte": "HARLOW Hannah",
+      "couche": "HARLOW Hannah",
+      "valeur": "HARLOW Hannah",
+      "nature": "voisin",
+      "mode": "texte",
+      "zone": "recit",
+      "contexte": [],
+      "pages": [
+        0,
+        1
+      ],
+      "cadres": []
+    },
+    {
+      "id": 76,
+      "cle": "constructeur",
+      "sem": "constructeur",
+      "role": "verite",
+      "texte": "LOREQUIN",
+      "couche": null,
+      "valeur": "LOREQUIN",
+      "nature": null,
+      "mode": "image",
+      "zone": "plaque",
+      "contexte": [
+        "plaque"
+      ],
+      "pages": [
+        0
+      ],
+      "cadres": [
+        {
+          "page": 0,
+          "cadre": [
+            48.0,
+            257.3,
+            278.0,
+            339.3
+          ]
+        }
+      ]
+    }
+  ],
+  "support": "scanne",
+  "lieux": {
+    "adresse_automate": "tableau",
+    "reference_rapport": "contradiction",
+    "site": "tableau",
+    "constructeur": "les_deux",
+    "modele": "visuel",
+    "technicien": "texte",
+    "date_intervention": "texte",
+    "date_validation": "tableau",
+    "volume_dose_l": "les_deux",
+    "pression_bar": "contradiction",
+    "statut": "texte"
+  },
+  "manuscrit": [
+    "tableau_main",
+    "paragraphe_main"
+  ],
+  "scan": "propre"
+}

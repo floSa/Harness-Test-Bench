@@ -1,0 +1,15 @@
+{
+  "numero_serie": "LOR-9407-8",
+  "adresse_automate": null,
+  "reference_rapport": "ETA-2026-2614",
+  "site": "SGM-01",
+  "constructeur": "LOREQUIN",
+  "modele": "NERDRA 900",
+  "technicien": "FAURE Anaïs",
+  "date_intervention": "2026-09-03",
+  "date_validation": "2026-09-14",
+  "volume_dose_l": 1.481,
+  "debit_l_h": 3480,
+  "pression_bar": 2.0,
+  "statut": "CONFORME"
+}

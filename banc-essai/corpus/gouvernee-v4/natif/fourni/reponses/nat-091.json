@@ -1,0 +1,15 @@
+{
+  "numero_serie": "ZEN-8419-4",
+  "adresse_automate": "010.036.023.072",
+  "reference_rapport": "REP-2026-1347",
+  "site": "SRA-01",
+  "constructeur": "ZENINLOR",
+  "modele": "SARAELOR 85",
+  "technicien": "O'NEILL Megan",
+  "date_intervention": "2026-05-10",
+  "date_validation": "2026-05-19",
+  "volume_dose_l": 0.496,
+  "debit_l_h": 5040,
+  "pression_bar": 2.4,
+  "statut": "A_REVOIR"
+}

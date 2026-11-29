@@ -1,0 +1,15 @@
+{
+  "numero_serie": "TOR-9644-6",
+  "adresse_automate": "192.168.011.044",
+  "reference_rapport": "REP-2026-0827",
+  "site": "SMB-01",
+  "constructeur": "TOREPAX",
+  "modele": "GALIOLOR 250",
+  "technicien": "L'HOSTIS Élodie",
+  "date_intervention": "2026-07-09",
+  "date_validation": "2026-07-18",
+  "volume_dose_l": 0.997,
+  "debit_l_h": 1620,
+  "pression_bar": 4.9,
+  "statut": "NON_CONFORME"
+}

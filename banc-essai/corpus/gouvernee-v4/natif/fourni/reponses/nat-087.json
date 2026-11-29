@@ -1,0 +1,15 @@
+{
+  "numero_serie": "LOR-5747-1",
+  "adresse_automate": "192.168.037.008",
+  "reference_rapport": "REP-2026-1174",
+  "site": "BEL-03",
+  "constructeur": "LOREQUIN",
+  "modele": "JUVZOR 40",
+  "technicien": "FENWICK Emma",
+  "date_intervention": "2026-08-04",
+  "date_validation": "2026-08-24",
+  "volume_dose_l": 1.983,
+  "debit_l_h": 2880,
+  "pression_bar": 4.82,
+  "statut": "CONFORME"
+}

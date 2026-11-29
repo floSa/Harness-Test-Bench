@@ -1,0 +1,15 @@
+{
+  "numero_serie": "PYR-1322-7",
+  "adresse_automate": "192.168.035.091",
+  "reference_rapport": "DEP-2026-6739",
+  "site": "VER-03",
+  "constructeur": "PYRDOR",
+  "modele": "GALINIS 85",
+  "technicien": "CALLOWAY Emma",
+  "date_intervention": "2026-10-11",
+  "date_validation": null,
+  "volume_dose_l": 0.324,
+  "debit_l_h": 780,
+  "pression_bar": 2.9,
+  "statut": "CONFORME"
+}

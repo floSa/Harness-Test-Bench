@@ -1,0 +1,15 @@
+{
+  "numero_serie": "PYR-4493-3",
+  "adresse_automate": "192.168.047.020",
+  "reference_rapport": "ETA-2026-5799",
+  "site": "BER-01",
+  "constructeur": "PYRDOR",
+  "modele": "GALINIS 600",
+  "technicien": "FAURE Loïc",
+  "date_intervention": "2026-06-01",
+  "date_validation": "2026-06-10",
+  "volume_dose_l": 1.962,
+  "debit_l_h": 4500,
+  "pression_bar": 2.2,
+  "statut": "CONFORME"
+}

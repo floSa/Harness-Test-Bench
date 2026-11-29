@@ -14,7 +14,7 @@ import random
 import gv_canon as cn
 import gv4_textes as tx
 from gv_contenu import ZONE_PRINCIPALE, Contenu
-from gv_document import canon, ecrire, ecriture_de, nombre, valeur_ecrite
+from gv_document import GRANDEUR, canon, ecrire, ecriture_de, nombre, valeur_ecrite
 from gv4_plan import VISUELS
 
 NOMBRES = ("volume_dose_l", "debit_l_h", "pression_bar")
@@ -122,6 +122,9 @@ class Contenu4(Contenu):
 
     def _essais(self, cle, cible, sem, e):
         dec = cn.SCHEMA[cle]["decimales"] or 0
+        unite = self.doc.get("unites", {}).get(cle)
+        if sem == "essai_apres" and e in ("unite_a_convertir", "unite_implicite") and unite:
+            return self._essais_unite(cle, cible, sem, e, unite)
         pas = 10 ** -dec
         lo, hi = ECART_ESSAI[cle]
         r = self.r4
@@ -136,6 +139,29 @@ class Contenu4(Contenu):
             # Avant réglage : écrit comme la moyenne d'arrivée (unité canonique) ; après : comme la valeur.
             t = self._nombre_meme_unite(cle, x, e if sem == "essai_apres" else None)
             ids.append(self.o(cle, sem, "leurre", t, round(x, dec) if dec else int(round(x)), nature="essai",
+                              zone="mesures", contexte=("essai",)))
+        return ids
+
+    def _essais_unite(self, cle, cible, sem, e, unite):
+        """Essais tirés dans l'unité affichée (sinon des décimales sans fin), moyenne égale à la valeur."""
+        f = cn.UNITES[GRANDEUR[cle]][unite]
+        y = round(cible / f, 6)
+        dec = len(f"{y:.6f}".rstrip("0").split(".")[1]) if "." in f"{y:.6f}".rstrip("0").rstrip(".") else 0
+        dec = min(dec, 3)
+        pas = 10 ** -dec
+        lo, hi = 1, max(3, int(round(abs(y) * 0.01 / pas)))
+        r = self.r4
+        while True:
+            k1, k2 = r.randint(lo, hi) * r.choice([-1, 1]), r.randint(lo, hi) * r.choice([-1, 1])
+            e1, e2 = round(y + k1 * pas, dec), round(y + k2 * pas, dec)
+            e3 = round(3 * y - e1 - e2, dec)
+            if len({e1, e2, e3, round(y, dec)}) == 4 and min(e1, e2, e3) > 0:
+                break
+        ids = []
+        for z in (e1, e2, e3):
+            x = z * f
+            t = self._nombre_meme_unite(cle, x, e)
+            ids.append(self.o(cle, sem, "leurre", t, round(x, cn.SCHEMA[cle]["decimales"] or 0), nature="essai",
                               zone="mesures", contexte=("essai",)))
         return ids
 
@@ -220,8 +246,21 @@ class Contenu4(Contenu):
             else:
                 for l in self.z["identification"]:
                     self._a_la_main(l["occs"])
-        if "paragraphe_main" in m:
+        if "paragraphe_main" in m or "tout_main" in m:
             self.z["main"]["paragraphe_main"] = "observations"
+        if "tout_main" in m:
+            self.z["main"]["tableau_main"] = "tout"
+            for zone in ("identification", "reseau", "caracteristiques", "conclusion"):
+                for l in self.z[zone]:
+                    self._a_la_main(l["occs"])
+            for t in ("A", "B"):
+                for l in self.z["mesures"][t]:
+                    self._a_la_main(l["occs"])
+            for es in self.z["essais"].values():
+                for ids in es.values():
+                    self._a_la_main(ids)
+            for c in self.z["cadres"]:
+                self._a_la_main([c["intervenant"]])
 
     def section(self, e):
         if e["phrase"] == "contradiction":

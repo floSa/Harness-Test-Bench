@@ -1,0 +1,15 @@
+{
+  "numero_serie": "OST-5865-1",
+  "adresse_automate": "010.006.021.091",
+  "reference_rapport": "DEP-2026-9491",
+  "site": "KER-01",
+  "constructeur": "OSTNET",
+  "modele": "NERNET 120",
+  "technicien": "FENWICK Liam",
+  "date_intervention": "2026-07-01",
+  "date_validation": "2026-07-03",
+  "volume_dose_l": 1.019,
+  "debit_l_h": 3960,
+  "pression_bar": 2.3,
+  "statut": "CONFORME"
+}

@@ -1,0 +1,15 @@
+{
+  "numero_serie": "NEV-3907-3",
+  "adresse_automate": "192.168.005.038",
+  "reference_rapport": "REG-2026-7112",
+  "site": "SAU-01",
+  "constructeur": "NEVOTIK",
+  "modele": "MABINRA 40",
+  "technicien": "REDDING Olivia",
+  "date_intervention": "2026-04-01",
+  "date_validation": "2026-04-12",
+  "volume_dose_l": 1.018,
+  "debit_l_h": 1380,
+  "pression_bar": null,
+  "statut": "CONFORME"
+}

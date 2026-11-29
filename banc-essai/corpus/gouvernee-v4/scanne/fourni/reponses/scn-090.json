@@ -1,0 +1,15 @@
+{
+  "numero_serie": "BRA-5172-2",
+  "adresse_automate": "010.004.050.041",
+  "reference_rapport": "ETA-2026-2875",
+  "site": "SYB-01",
+  "constructeur": "BRAARQUIN",
+  "modele": "CORVEX 450",
+  "technicien": "DELMAS Bastien",
+  "date_intervention": "2026-07-27",
+  "date_validation": null,
+  "volume_dose_l": 0.994,
+  "debit_l_h": 2280,
+  "pression_bar": 3.5,
+  "statut": "A_REVOIR"
+}

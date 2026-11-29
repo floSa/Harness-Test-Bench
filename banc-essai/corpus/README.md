@@ -84,7 +84,7 @@ Cahier des charges : [documentations/cahier-des-charges-extraction-v3.md](../../
 
 `gouvernee/referentiels/` (sites, constructeurs) est donné au harnais avec le jeu fourni. `gouvernee/test-cache/` et `gouvernee/relance/` ne sont jamais versionnés.
 
-## Suite d'extraction gouvernée (version 4, en cours)
+## Suite d'extraction gouvernée (version 4)
 
 Projet : `documentations/projet-suite-gouvernee-v4.md`. Deux corpus de 100 documents : natif (PDF né numérique, couche texte exacte, aucun manuscrit) et scanné (pages en image, sans couche texte, écriture à la main localisée). Reprend le plan des pièges, les écritures et la vérité de la version 3 ; ajoute le lieu de la bonne valeur (tableau, texte, les deux, contradiction, visuel), la grille d'entrée, les tableaux à entrées multiples, le schéma, les cases à cocher et le texte rédigé.
 
@@ -93,7 +93,9 @@ Projet : `documentations/projet-suite-gouvernee-v4.md`. Deux corpus de 100 docum
 | `uv run python gv4_plan.py` | bilan du plan des deux corpus (lieux, pièges par document, manuscrit) |
 | `uv run python gv4_generer.py --exemples` | trois documents d'exemple dans `gouvernee-v4/exemples/` |
 | `uv run python gv4_generer.py --ids nat-004 scn-011` | quelques documents (mise au point) |
-| `uv run python gv4_generer.py` | les 200 documents dans `gouvernee-v4/<natif|scanne>/<fourni|test-cache|relance>/` |
+| `uv run python gv4_generer.py` | les 200 documents dans `gouvernee-v4/<natif\|scanne>/<fourni\|test-cache\|relance>/` (environ 4 min) |
+| `uv run python gv4_lecture.py --cache DIR` | relit les 100 scannés par OCR (Docker) et écrit `gouvernee-v4/controle-lecture.md` |
+| `cd gouvernee-v4 && sha256sum -c empreintes.sha256` | vérifie que les fichiers versionnés n'ont pas changé |
 
 | Fichier | Rôle |
 |---|---|
@@ -103,4 +105,5 @@ Projet : `documentations/projet-suite-gouvernee-v4.md`. Deux corpus de 100 docum
 | `gv4_rendu.py` | grille, tableaux croisés, schéma, cases, texte, signatures |
 | `gv_main.py` | écriture à la main (polices de `polices/manuscrites/`) et passage au scanner (Augraphy) |
 | `gv4_generer.py` | rendu, numérisation, vérité, annotations, contrôles |
+| `gv4_lecture.py` | contrôle de lisibilité du corpus scanné par OCR |
 

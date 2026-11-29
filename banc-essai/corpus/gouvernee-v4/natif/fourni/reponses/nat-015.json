@@ -1,0 +1,15 @@
+{
+  "numero_serie": "BRA-6392-5",
+  "adresse_automate": "172.016.041.039",
+  "reference_rapport": "ETA-2026-4804",
+  "site": "KDE-01",
+  "constructeur": "BRAARQUIN",
+  "modele": "DRAREL 450",
+  "technicien": "MAC LEAN Grace",
+  "date_intervention": "2026-02-18",
+  "date_validation": "2026-02-26",
+  "volume_dose_l": 0.335,
+  "debit_l_h": 5760,
+  "pression_bar": 3.4,
+  "statut": "NON_CONFORME"
+}

@@ -1,0 +1,15 @@
+{
+  "numero_serie": "BRA-0309-5",
+  "adresse_automate": "192.168.059.011",
+  "reference_rapport": "REG-2026-1646",
+  "site": "SGM-01",
+  "constructeur": "BRAARQUIN",
+  "modele": "DRAREL 85",
+  "technicien": "RIVIERE Camille",
+  "date_intervention": "2026-04-13",
+  "date_validation": "2026-05-03",
+  "volume_dose_l": 0.509,
+  "debit_l_h": 3780,
+  "pression_bar": 4.15,
+  "statut": "CONFORME"
+}

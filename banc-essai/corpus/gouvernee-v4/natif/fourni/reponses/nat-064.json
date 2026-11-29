@@ -1,0 +1,15 @@
+{
+  "numero_serie": "LOR-9749-3",
+  "adresse_automate": "192.168.028.095",
+  "reference_rapport": "DEP-2026-1692",
+  "site": "SMA-01",
+  "constructeur": "LOREQUIN",
+  "modele": "NERDRA 600",
+  "technicien": "D'ALMEIDA Yann",
+  "date_intervention": "2026-09-10",
+  "date_validation": "2026-09-20",
+  "volume_dose_l": 0.993,
+  "debit_l_h": 2220,
+  "pression_bar": 2.0,
+  "statut": "CONFORME"
+}

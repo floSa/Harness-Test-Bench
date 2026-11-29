@@ -1,0 +1,15 @@
+{
+  "numero_serie": "ZEN-9617-2",
+  "adresse_automate": "172.016.042.029",
+  "reference_rapport": "VER-2026-3339",
+  "site": "SGM-01",
+  "constructeur": "ZENINLOR",
+  "modele": "SARAELOR 160",
+  "technicien": "JOLY Claire",
+  "date_intervention": "2026-08-12",
+  "date_validation": "2026-08-18",
+  "volume_dose_l": 1.004,
+  "debit_l_h": 2700,
+  "pression_bar": 3.52,
+  "statut": "NON_CONFORME"
+}

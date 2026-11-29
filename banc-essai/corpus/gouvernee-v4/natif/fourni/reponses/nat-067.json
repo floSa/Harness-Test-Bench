@@ -1,0 +1,15 @@
+{
+  "numero_serie": "BRA-6870-0",
+  "adresse_automate": "010.009.029.059",
+  "reference_rapport": "REG-2026-5680",
+  "site": "SEN-01",
+  "constructeur": "BRAARQUIN",
+  "modele": "CORVEX 300",
+  "technicien": "HEBERT Jérôme",
+  "date_intervention": "2026-10-19",
+  "date_validation": null,
+  "volume_dose_l": 5.025,
+  "debit_l_h": 780,
+  "pression_bar": 4.7,
+  "statut": "NON_CONFORME"
+}

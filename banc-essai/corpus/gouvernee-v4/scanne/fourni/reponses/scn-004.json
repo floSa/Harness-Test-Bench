@@ -1,0 +1,15 @@
+{
+  "numero_serie": "BRA-9266-8",
+  "adresse_automate": "010.004.011.034",
+  "reference_rapport": "REG-2026-3534",
+  "site": "SMO-01",
+  "constructeur": "BRAARQUIN",
+  "modele": "CORVEX 120",
+  "technicien": "D'ARCY Rémi",
+  "date_intervention": "2026-08-12",
+  "date_validation": "2026-08-15",
+  "volume_dose_l": 4.935,
+  "debit_l_h": 2760,
+  "pression_bar": 3.3,
+  "statut": "NON_CONFORME"
+}

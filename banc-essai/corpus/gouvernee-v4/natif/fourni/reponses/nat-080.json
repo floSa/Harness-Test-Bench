@@ -1,0 +1,15 @@
+{
+  "numero_serie": "TOR-0459-8",
+  "adresse_automate": "192.168.007.051",
+  "reference_rapport": "DEP-2026-4341",
+  "site": "SMA-01",
+  "constructeur": "TOREPAX",
+  "modele": "FENORIX 40",
+  "technicien": "JOLY Claire",
+  "date_intervention": "2026-08-07",
+  "date_validation": "2026-08-22",
+  "volume_dose_l": 0.76,
+  "debit_l_h": 3180,
+  "pression_bar": 1.9,
+  "statut": "CONFORME"
+}

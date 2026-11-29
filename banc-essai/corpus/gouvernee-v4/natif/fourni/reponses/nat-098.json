@@ -1,0 +1,15 @@
+{
+  "numero_serie": "CAL-8855-9",
+  "adresse_automate": "172.016.017.021",
+  "reference_rapport": "REP-2026-3650",
+  "site": "SYA-01",
+  "constructeur": "CALAETIS",
+  "modele": "HELOMOS 250",
+  "technicien": "BARBIER Bastien",
+  "date_intervention": "2026-09-24",
+  "date_validation": "2026-09-30",
+  "volume_dose_l": 1.994,
+  "debit_l_h": 2160,
+  "pression_bar": 3.5,
+  "statut": "CONFORME"
+}

@@ -26,6 +26,8 @@ VISUELS = {"volume_dose_l": "schema", "debit_l_h": "schema", "pression_bar": "sc
 CORPUS = {"natif": "nat", "scanne": "scn"}   # support : préfixe des identifiants
 MAX_CONTRADICTIONS = 3
 ELEMENTS_MAIN = ["tableau_main", "note_correction", "paragraphe_main"]
+PART_TOUT_MAIN = 0.1     # documents scannés remplis presque entièrement à la main
+QUALITES_SCAN = {"propre": 0.70, "moyen": 0.26, "degrade": 0.04}   # dégradés rares (moins de 5 %)
 PART_NOMS_SIGNATURES = 0.85
 
 
@@ -94,7 +96,11 @@ def manuscrits(docs, r):
     compte = Counter()
     for d in docs:
         d["manuscrit"] = []
+    tout = set(id(d) for d in r.sample(papier, round(PART_TOUT_MAIN * len(papier))))
     for d in papier:
+        if id(d) in tout:
+            d["manuscrit"] = ["tout_main", "noms_signatures"]
+            continue
         n = r.choice([1, 1, 2])
         possibles = [e for e in ELEMENTS_MAIN
                      if e != "note_correction" or "contradiction" in d["lieux"].values()]
@@ -104,6 +110,22 @@ def manuscrits(docs, r):
             compte[e] += 1
         if r.random() < PART_NOMS_SIGNATURES:
             d["manuscrit"].append("noms_signatures")
+
+
+def qualites(docs, r):
+    """Qualité de numérisation des documents scannés, en effectifs exacts."""
+    papier = [d for d in docs if d["support"] == "scanne"]
+    r.shuffle(papier)
+    cibles = [(q, round(p * len(papier))) for q, p in QUALITES_SCAN.items()]
+    k = 0
+    for q, n in cibles:
+        for d in papier[k:k + n]:
+            d["scan"] = q
+        k += n
+    for d in papier[k:]:
+        d["scan"] = "propre"
+    for d in docs:
+        d.setdefault("scan", None)
 
 
 def planifier4(graine=GRAINE):
@@ -136,6 +158,7 @@ def planifier4(graine=GRAINE):
             ds = [d for d in docs if d["jeu"] == jeu]
             lieux(ds, r)
             manuscrits(ds, r)
+            qualites(ds, r)
         tous += docs
     return tous, prest, cons
 
@@ -149,7 +172,7 @@ def bilan(docs):
         m = Counter(e for d in ds for e in d["manuscrit"])
         L.append(f"{support} {jeu} : " + ", ".join(f"{l} {c[l]} ({100 * c[l] / n:.0f} %)" for l in LIEUX)
                  + f" ; pièges par document {sum(len(v) for d in ds for v in d['pieges'].values()) / len(ds):.1f}"
-                 + (f" ; manuscrit {dict(m)}" if m else ""))
+                 + (f" ; manuscrit {dict(m)} ; scan {dict(Counter(d['scan'] for d in ds))}" if m else ""))
     return "\n".join(L)
 
 

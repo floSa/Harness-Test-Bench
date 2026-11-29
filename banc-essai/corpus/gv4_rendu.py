@@ -69,6 +69,9 @@ class Rendu4(Rendu):
             pil, l, h = gm.cases(texte, sc, g)
         else:
             pil, l, h = gm.ecrire(texte, sc, g)
+            if l * 0.8 > maxl and " " in texte:
+                # Trop long pour la case : retour à la ligne plutôt qu'une écriture rétrécie illisible.
+                pil, l, h = gm.ecrire_lignes(texte, sc, g, maxl / 0.9)
         if l > maxl:
             l, h = maxl, h * maxl / l
         return Image(_png(pil), l, h)
@@ -77,10 +80,11 @@ class Rendu4(Rendu):
         if not any(self.occ[i]["mode"] == "manuscrit" for i in ids):
             return super().fl(ids, style)
         morceaux = []
+        part = maxl / len(ids)
         for i in ids:
             o = self.occ[i]
             if o["mode"] == "manuscrit":
-                morceaux.append(Trace(self._image_main(o, maxl), [i], self.registre))
+                morceaux.append(Trace(self._image_main(o, part), [i], self.registre))
             else:
                 morceaux.append(super().fl([i], style))
         if len(morceaux) == 1:
@@ -167,8 +171,8 @@ class Rendu4(Rendu):
             blocs.append(("apres", self.t("Après réglage", "As left"), self.t("Moyenne retenue", "Average kept")))
         n = 4 * len(blocs)
         w_lib = largeur * (0.16 if apres else 0.3)
-        w = (largeur - w_lib) / (n + 0.4)
-        largeurs = [w_lib] + ([w] * 3 + [w * 1.4]) * len(blocs)
+        w = (largeur - w_lib) / (n + 0.8 * len(blocs))
+        largeurs = [w_lib] + ([w] * 3 + [w * 1.8]) * len(blocs)
         tete1, tete2 = [P(self.t("Grandeur", "Quantity"))], [""]
         for _, titre, moy in blocs:
             tete1 += [P(titre), "", "", ""]
@@ -181,7 +185,7 @@ class Rendu4(Rendu):
                 ligne = par.get(AVANT[cle] if b == "avant" else cle)
                 ids = es.get(b, [])
                 row += [self.fl([i], style="petit", maxl=w - 4) for i in ids] or ["", "", ""]
-                row.append(self.fl(ligne["occs"], style="petit", maxl=w * 1.4 - 4) if ligne else "")
+                row.append(self.fl(ligne["occs"], style="petit", maxl=w * 1.8 - 4) if ligne else "")
             rows.append(row)
         t = Table(rows, colWidths=largeurs, hAlign="LEFT")
         st = [("GRID", (0, 0), (-1, -1), 0.4, colors.grey), ("SPAN", (0, 0), (0, 1)),
@@ -313,7 +317,7 @@ class Rendu4(Rendu):
 
     def phrase4(self, e):
         langue = 1 if self.fr else 2
-        if e["phrase"] == "contradiction":
+        if e.get("phrase") == "contradiction":
             gabarits = tx.CONTRADICTIONS[e["variante"]][langue - 1]
             deja = self.gabarits_pris.setdefault(e["variante"], [])
             libres = [x for x in gabarits if x not in deja] or gabarits
@@ -362,7 +366,9 @@ class Rendu4(Rendu):
                 ids += e["occs"]
             out.append(self.titre(*tx.TITRES[s]))
             if self.main.get("paragraphe_main") == s:
-                out += self.paragraphe_main(phrases, ids)
+                titre = out.pop()
+                para = self.paragraphe_main(phrases, ids)
+                out += [KeepTogether([titre, para[0]])] + para[1:]
                 continue
             moitie = (len(phrases) + 1) // 2
             for bloc in (phrases[:moitie], phrases[moitie:]):

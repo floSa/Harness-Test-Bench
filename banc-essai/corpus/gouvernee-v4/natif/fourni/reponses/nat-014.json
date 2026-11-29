@@ -1,0 +1,15 @@
+{
+  "numero_serie": "ZEN-0989-4",
+  "adresse_automate": "172.016.054.037",
+  "reference_rapport": "ETA-2026-3098",
+  "site": "SEN-02",
+  "constructeur": "ZENINLOR",
+  "modele": "JUVNIS 450",
+  "technicien": "JOLY Julien",
+  "date_intervention": "2026-04-11",
+  "date_validation": "2026-04-22",
+  "volume_dose_l": 1.242,
+  "debit_l_h": 1200,
+  "pression_bar": 2.0,
+  "statut": "CONFORME"
+}

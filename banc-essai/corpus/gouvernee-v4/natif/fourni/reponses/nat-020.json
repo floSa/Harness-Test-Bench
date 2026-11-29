@@ -1,0 +1,15 @@
+{
+  "numero_serie": "TOR-8368-3",
+  "adresse_automate": "192.168.051.024",
+  "reference_rapport": "ETA-2026-4284",
+  "site": "SAV-01",
+  "constructeur": "TOREPAX",
+  "modele": "FENORIX 250",
+  "technicien": "LE GOFF Manon",
+  "date_intervention": "2026-05-05",
+  "date_validation": "2026-05-26",
+  "volume_dose_l": 1.012,
+  "debit_l_h": 1080,
+  "pression_bar": 4.1,
+  "statut": "NON_CONFORME"
+}

@@ -1,0 +1,15 @@
+{
+  "numero_serie": "NEV-6068-1",
+  "adresse_automate": "172.016.017.074",
+  "reference_rapport": "REG-2026-2808",
+  "site": "KDE-01",
+  "constructeur": "NEVOTIK",
+  "modele": "MABINRA 40",
+  "technicien": "JOLY Loïc",
+  "date_intervention": "2026-03-24",
+  "date_validation": "2026-04-03",
+  "volume_dose_l": 1.241,
+  "debit_l_h": 3540,
+  "pression_bar": 4.64,
+  "statut": "NON_CONFORME"
+}

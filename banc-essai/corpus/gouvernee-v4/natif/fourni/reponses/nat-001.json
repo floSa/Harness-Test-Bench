@@ -1,0 +1,15 @@
+{
+  "numero_serie": "ZEN-9417-7",
+  "adresse_automate": "010.007.027.030",
+  "reference_rapport": "VER-2026-5860",
+  "site": "SRB-01",
+  "constructeur": "ZENINLOR",
+  "modele": "JUVNIS 300",
+  "technicien": "PERRIN Joffrey",
+  "date_intervention": "2026-05-07",
+  "date_validation": null,
+  "volume_dose_l": 4.963,
+  "debit_l_h": 1260,
+  "pression_bar": 4.2,
+  "statut": "CONFORME"
+}

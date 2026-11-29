@@ -1,0 +1,15 @@
+{
+  "numero_serie": "OST-9141-3",
+  "adresse_automate": "010.000.001.074",
+  "reference_rapport": "REP-2026-0153",
+  "site": "VER-02",
+  "constructeur": "OSTNET",
+  "modele": "LORARTIS 40",
+  "technicien": "REDDING Griffin",
+  "date_intervention": "2026-02-21",
+  "date_validation": "2026-03-10",
+  "volume_dose_l": 1.234,
+  "debit_l_h": 1620,
+  "pression_bar": null,
+  "statut": "A_REVOIR"
+}

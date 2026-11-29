@@ -1,0 +1,15 @@
+{
+  "numero_serie": "CAL-7513-5",
+  "adresse_automate": "010.011.050.041",
+  "reference_rapport": "DEP-2026-0640",
+  "site": "VAA-01",
+  "constructeur": "CALAETIS",
+  "modele": "VARANGEN 120",
+  "technicien": "GARNIER Julien",
+  "date_intervention": "2026-05-26",
+  "date_validation": "2026-06-05",
+  "volume_dose_l": 0.997,
+  "debit_l_h": 5160,
+  "pression_bar": 4.54,
+  "statut": "CONFORME"
+}

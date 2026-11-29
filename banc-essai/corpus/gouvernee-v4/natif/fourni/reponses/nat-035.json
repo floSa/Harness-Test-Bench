@@ -1,0 +1,15 @@
+{
+  "numero_serie": "NEV-9142-1",
+  "adresse_automate": "192.168.036.054",
+  "reference_rapport": "VER-2026-6782",
+  "site": "BER-01",
+  "constructeur": "NEVOTIK",
+  "modele": "MABINRA 300",
+  "technicien": "BARBIER Hugo",
+  "date_intervention": "2026-05-27",
+  "date_validation": "2026-06-05",
+  "volume_dose_l": 1.007,
+  "debit_l_h": 720,
+  "pression_bar": 2.1,
+  "statut": "CONFORME"
+}

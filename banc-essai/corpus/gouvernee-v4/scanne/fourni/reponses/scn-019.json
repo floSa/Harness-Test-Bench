@@ -1,0 +1,15 @@
+{
+  "numero_serie": "PYR-5311-6",
+  "adresse_automate": null,
+  "reference_rapport": "DEP-2026-2598",
+  "site": "AMR-01",
+  "constructeur": "PYRDOR",
+  "modele": "GALINIS 120",
+  "technicien": "L'HOSTIS Julien",
+  "date_intervention": "2026-09-22",
+  "date_validation": "2026-09-29",
+  "volume_dose_l": 1.475,
+  "debit_l_h": 900,
+  "pression_bar": 3.36,
+  "statut": "CONFORME"
+}

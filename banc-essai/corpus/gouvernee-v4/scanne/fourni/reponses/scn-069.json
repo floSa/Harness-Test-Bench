@@ -1,0 +1,15 @@
+{
+  "numero_serie": "OST-1401-9",
+  "adresse_automate": "172.016.057.060",
+  "reference_rapport": "REG-2026-0886",
+  "site": "SRA-01",
+  "constructeur": "OSTNET",
+  "modele": "LORARTIS 300",
+  "technicien": "ROYER Anaïs",
+  "date_intervention": "2026-08-17",
+  "date_validation": "2026-08-28",
+  "volume_dose_l": 1.239,
+  "debit_l_h": 2940,
+  "pression_bar": 1.1,
+  "statut": "NON_CONFORME"
+}

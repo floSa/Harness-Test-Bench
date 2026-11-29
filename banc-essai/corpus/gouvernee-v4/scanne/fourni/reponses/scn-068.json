@@ -1,0 +1,15 @@
+{
+  "numero_serie": "ZEN-3518-8",
+  "adresse_automate": "010.036.046.019",
+  "reference_rapport": "REG-2026-6837",
+  "site": "SGD-01",
+  "constructeur": "ZENINLOR",
+  "modele": "SARAELOR 120",
+  "technicien": "FAURE Inès",
+  "date_intervention": "2026-07-11",
+  "date_validation": "2026-07-15",
+  "volume_dose_l": 1.994,
+  "debit_l_h": 2520,
+  "pression_bar": 4.8,
+  "statut": "CONFORME"
+}

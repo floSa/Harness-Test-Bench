@@ -1,0 +1,521 @@
+id,jeu,langue,gabarit,champ,valeur,nulle,pieges,leurres
+scn-003,fourni,fr,rapport,numero_serie,LOR-9407-8,False,prefixe_manquant:vu,2
+scn-003,fourni,fr,rapport,adresse_automate,,True,marqueur_absence:vu,3
+scn-003,fourni,fr,rapport,reference_rapport,ETA-2026-2614,False,,2
+scn-003,fourni,fr,rapport,site,SGM-01,False,,1
+scn-003,fourni,fr,rapport,constructeur,LOREQUIN,False,,1
+scn-003,fourni,fr,rapport,modele,NERDRA 900,False,,1
+scn-003,fourni,fr,rapport,technicien,FAURE Anaïs,False,,8
+scn-003,fourni,fr,rapport,date_intervention,2026-09-03,False,,4
+scn-003,fourni,fr,rapport,date_validation,2026-09-14,False,,2
+scn-003,fourni,fr,rapport,volume_dose_l,1.481,False,separateur_ambigu:vu,6
+scn-003,fourni,fr,rapport,debit_l_h,3480,False,,6
+scn-003,fourni,fr,rapport,pression_bar,2.0,False,,9
+scn-003,fourni,fr,rapport,statut,CONFORME,False,brouillon_signe:vu,2
+scn-004,fourni,fr,rapport,numero_serie,BRA-9266-8,False,inversion_chiffres:vu,3
+scn-004,fourni,fr,rapport,adresse_automate,010.004.011.034,False,,4
+scn-004,fourni,fr,rapport,reference_rapport,REG-2026-3534,False,tiret_long:vu,1
+scn-004,fourni,fr,rapport,site,SMO-01,False,,2
+scn-004,fourni,fr,rapport,constructeur,BRAARQUIN,False,,1
+scn-004,fourni,fr,rapport,modele,CORVEX 120,False,,1
+scn-004,fourni,fr,rapport,technicien,D'ARCY Rémi,False,,5
+scn-004,fourni,fr,rapport,date_intervention,2026-08-12,False,annee_deux_chiffres:vu,2
+scn-004,fourni,fr,rapport,date_validation,2026-08-15,False,,2
+scn-004,fourni,fr,rapport,volume_dose_l,4.935,False,unite_a_convertir:vu,10
+scn-004,fourni,fr,rapport,debit_l_h,2760,False,note_de_bas_de_page:vu,7
+scn-004,fourni,fr,rapport,pression_bar,3.3,False,,8
+scn-004,fourni,fr,rapport,statut,NON_CONFORME,False,,2
+scn-006,fourni,fr,bordereau,numero_serie,ZEN-7047-4,False,prefixe_manquant:vu,3
+scn-006,fourni,fr,bordereau,adresse_automate,192.168.017.079,False,,4
+scn-006,fourni,fr,bordereau,reference_rapport,VER-2026-7607,False,,1
+scn-006,fourni,fr,bordereau,site,SAV-01,False,,1
+scn-006,fourni,fr,bordereau,constructeur,ZENINLOR,False,,1
+scn-006,fourni,fr,bordereau,modele,SARAELOR 450,False,,1
+scn-006,fourni,fr,bordereau,technicien,VASSEUR Inès,False,manuscrit_seul:vu,6
+scn-006,fourni,fr,bordereau,date_intervention,2026-06-28,False,date_en_lettres:vu,4
+scn-006,fourni,fr,bordereau,date_validation,2026-07-16,False,,2
+scn-006,fourni,fr,bordereau,volume_dose_l,0.988,False,tableau_designe:vu,14
+scn-006,fourni,fr,bordereau,debit_l_h,1200,False,,11
+scn-006,fourni,fr,bordereau,pression_bar,2.4,False,,11
+scn-006,fourni,fr,bordereau,statut,CONFORME,False,,2
+scn-007,fourni,fr,fiche,numero_serie,PYR-5021-1,False,inversion_chiffres:vu,3
+scn-007,fourni,fr,fiche,adresse_automate,192.168.014.051,False,,6
+scn-007,fourni,fr,fiche,reference_rapport,REG-2026-0652,False,,1
+scn-007,fourni,fr,fiche,site,VER-02,False,,1
+scn-007,fourni,fr,fiche,constructeur,PYRDOR,False,,1
+scn-007,fourni,fr,fiche,modele,KALIOVAN 120,False,,1
+scn-007,fourni,fr,fiche,technicien,JOLY Hugo,False,ordre_nom:vu,7
+scn-007,fourni,fr,fiche,date_intervention,2026-08-27,False,date_en_lettres:vu,2
+scn-007,fourni,fr,fiche,date_validation,2026-08-30,False,manuscrit_seul:vu,2
+scn-007,fourni,fr,fiche,volume_dose_l,0.506,False,unite_implicite:vu,6
+scn-007,fourni,fr,fiche,debit_l_h,1140,False,,7
+scn-007,fourni,fr,fiche,pression_bar,1.82,False,,8
+scn-007,fourni,fr,fiche,statut,A_REVOIR,False,,2
+scn-008,fourni,en,rapport,numero_serie,BRA-8098-6,False,,2
+scn-008,fourni,en,rapport,adresse_automate,010.003.000.006,False,,3
+scn-008,fourni,en,rapport,reference_rapport,REP-2026-6091,False,,3
+scn-008,fourni,en,rapport,site,SEA-01,False,alias_referentiel:vu,1
+scn-008,fourni,en,rapport,constructeur,BRAARQUIN,False,,1
+scn-008,fourni,en,rapport,modele,CORVEX 900,False,casse:vu,1
+scn-008,fourni,en,rapport,technicien,HARLOW Ryan,False,ordre_nom:vu,5
+scn-008,fourni,en,rapport,date_intervention,2026-09-24,False,,4
+scn-008,fourni,en,rapport,date_validation,2026-10-12,False,,4
+scn-008,fourni,en,rapport,volume_dose_l,0.247,False,tableau_designe:vu,13
+scn-008,fourni,en,rapport,debit_l_h,5160,False,,6
+scn-008,fourni,en,rapport,pression_bar,2.6,False,brouillon_signe:vu,12
+scn-008,fourni,en,rapport,statut,NON_CONFORME,False,,2
+scn-010,fourni,fr,fiche,numero_serie,CAL-0233-7,False,prefixe_manquant:vu,2
+scn-010,fourni,fr,fiche,adresse_automate,010.030.016.003,False,,4
+scn-010,fourni,fr,fiche,reference_rapport,ETA-2026-7458,False,,3
+scn-010,fourni,fr,fiche,site,SVD-01,False,,1
+scn-010,fourni,fr,fiche,constructeur,CALAETIS,False,,1
+scn-010,fourni,fr,fiche,modele,VARANGEN 40,False,,1
+scn-010,fourni,fr,fiche,technicien,PERRIN Manon,False,manuscrit_seul:vu,4
+scn-010,fourni,fr,fiche,date_intervention,2026-07-03,False,date_us:vu,3
+scn-010,fourni,fr,fiche,date_validation,2026-07-10,False,,4
+scn-010,fourni,fr,fiche,volume_dose_l,1.494,False,,6
+scn-010,fourni,fr,fiche,debit_l_h,900,False,note_de_bas_de_page:vu,6
+scn-010,fourni,fr,fiche,pression_bar,2.1,False,,9
+scn-010,fourni,fr,fiche,statut,NON_CONFORME,False,,2
+scn-015,fourni,en,rapport,numero_serie,PYR-1322-7,False,,2
+scn-015,fourni,en,rapport,adresse_automate,192.168.035.091,False,,3
+scn-015,fourni,en,rapport,reference_rapport,DEP-2026-6739,False,accents:vu,3
+scn-015,fourni,en,rapport,site,VER-03,False,,1
+scn-015,fourni,en,rapport,constructeur,PYRDOR,False,,1
+scn-015,fourni,en,rapport,modele,GALINIS 85,False,,1
+scn-015,fourni,en,rapport,technicien,CALLOWAY Emma,False,initiale:vu,4
+scn-015,fourni,en,rapport,date_intervention,2026-10-11,False,,4
+scn-015,fourni,en,rapport,date_validation,,True,absent_voisin:vu,2
+scn-015,fourni,en,rapport,volume_dose_l,0.324,False,,7
+scn-015,fourni,en,rapport,debit_l_h,780,False,,10
+scn-015,fourni,en,rapport,pression_bar,2.9,False,,8
+scn-015,fourni,en,rapport,statut,CONFORME,False,brouillon_signe:vu,2
+scn-018,fourni,fr,compact,numero_serie,OST-9110-8,False,,2
+scn-018,fourni,fr,compact,adresse_automate,010.002.001.097,False,,4
+scn-018,fourni,fr,compact,reference_rapport,QUA-2026-0497,False,zeros_tete:vu,2
+scn-018,fourni,fr,compact,site,BEL-02,False,,1
+scn-018,fourni,fr,compact,constructeur,OSTNET,False,,1
+scn-018,fourni,fr,compact,modele,NERNET 900,False,,2
+scn-018,fourni,fr,compact,technicien,MERCIER Hugo,False,,4
+scn-018,fourni,fr,compact,date_intervention,2026-08-06,False,date_us:vu,3
+scn-018,fourni,fr,compact,date_validation,2026-08-08,False,manuscrit_seul:vu,2
+scn-018,fourni,fr,compact,volume_dose_l,1.508,False,unite_implicite:vu,7
+scn-018,fourni,fr,compact,debit_l_h,720,False,valeur_barree:vu,11
+scn-018,fourni,fr,compact,pression_bar,3.3,False,,13
+scn-018,fourni,fr,compact,statut,NON_CONFORME,False,,2
+scn-019,fourni,fr,fiche,numero_serie,PYR-5311-6,False,,4
+scn-019,fourni,fr,fiche,adresse_automate,,True,marqueur_absence:vu,4
+scn-019,fourni,fr,fiche,reference_rapport,DEP-2026-2598,False,,2
+scn-019,fourni,fr,fiche,site,AMR-01,False,,1
+scn-019,fourni,fr,fiche,constructeur,PYRDOR,False,,1
+scn-019,fourni,fr,fiche,modele,GALINIS 120,False,,1
+scn-019,fourni,fr,fiche,technicien,L'HOSTIS Julien,False,,4
+scn-019,fourni,fr,fiche,date_intervention,2026-09-22,False,erratum:vu,6
+scn-019,fourni,fr,fiche,date_validation,2026-09-29,False,date_sans_annee:vu,2
+scn-019,fourni,fr,fiche,volume_dose_l,1.475,False,correction_manuscrite:vu,10
+scn-019,fourni,fr,fiche,debit_l_h,900,False,,11
+scn-019,fourni,fr,fiche,pression_bar,3.36,False,,9
+scn-019,fourni,fr,fiche,statut,CONFORME,False,,1
+scn-020,fourni,fr,fiche,numero_serie,LOR-4593-0,False,prefixe_manquant:vu,2
+scn-020,fourni,fr,fiche,adresse_automate,192.168.056.078,False,,3
+scn-020,fourni,fr,fiche,reference_rapport,ETA-2026-1697,False,accents:vu,1
+scn-020,fourni,fr,fiche,site,SMD-01,False,,1
+scn-020,fourni,fr,fiche,constructeur,LOREQUIN,False,,3
+scn-020,fourni,fr,fiche,modele,JUVZOR 900,False,,1
+scn-020,fourni,fr,fiche,technicien,GARNIER Manon,False,faute_frappe:vu,6
+scn-020,fourni,fr,fiche,date_intervention,2026-02-21,False,,4
+scn-020,fourni,fr,fiche,date_validation,2026-03-05,False,image_seule:vu,2
+scn-020,fourni,fr,fiche,volume_dose_l,1.011,False,,6
+scn-020,fourni,fr,fiche,debit_l_h,1080,False,,6
+scn-020,fourni,fr,fiche,pression_bar,2.32,False,,12
+scn-020,fourni,fr,fiche,statut,NON_CONFORME,False,,3
+scn-025,fourni,fr,bordereau,numero_serie,PYR-4493-3,False,separateur:vu,2
+scn-025,fourni,fr,bordereau,adresse_automate,192.168.047.020,False,,3
+scn-025,fourni,fr,bordereau,reference_rapport,ETA-2026-5799,False,,1
+scn-025,fourni,fr,bordereau,site,BER-01,False,,1
+scn-025,fourni,fr,bordereau,constructeur,PYRDOR,False,,1
+scn-025,fourni,fr,bordereau,modele,GALINIS 600,False,,2
+scn-025,fourni,fr,bordereau,technicien,FAURE Loïc,False,initiale:vu,5
+scn-025,fourni,fr,bordereau,date_intervention,2026-06-01,False,,3
+scn-025,fourni,fr,bordereau,date_validation,2026-06-10,False,,2
+scn-025,fourni,fr,bordereau,volume_dose_l,1.962,False,tableau_designe:vu,13
+scn-025,fourni,fr,bordereau,debit_l_h,4500,False,cadre_humain:vu,7
+scn-025,fourni,fr,bordereau,pression_bar,2.2,False,,11
+scn-025,fourni,fr,bordereau,statut,CONFORME,False,,3
+scn-029,fourni,fr,rapport,numero_serie,CAL-7918-6,False,casse:vu,3
+scn-029,fourni,fr,rapport,adresse_automate,192.168.023.065,False,,4
+scn-029,fourni,fr,rapport,reference_rapport,DEP-2026-1860,False,pied_de_page:vu,1
+scn-029,fourni,fr,rapport,site,SSS-01,False,,1
+scn-029,fourni,fr,rapport,constructeur,CALAETIS,False,,2
+scn-029,fourni,fr,rapport,modele,HELOMOS 600,False,,1
+scn-029,fourni,fr,rapport,technicien,MORVAN Élodie,False,,6
+scn-029,fourni,fr,rapport,date_intervention,2026-07-20,False,annee_deux_chiffres:vu,2
+scn-029,fourni,fr,rapport,date_validation,2026-08-10,False,,2
+scn-029,fourni,fr,rapport,volume_dose_l,0.324,False,unite_a_convertir:vu,6
+scn-029,fourni,fr,rapport,debit_l_h,2940,False,,7
+scn-029,fourni,fr,rapport,pression_bar,,True,absent_voisin:vu,8
+scn-029,fourni,fr,rapport,statut,A_REVOIR,False,,2
+scn-031,fourni,fr,fiche,numero_serie,LOR-7877-4,False,,2
+scn-031,fourni,fr,fiche,adresse_automate,192.168.039.092,False,,5
+scn-031,fourni,fr,fiche,reference_rapport,REP-2026-5034,False,,1
+scn-031,fourni,fr,fiche,site,SAU-01,False,,1
+scn-031,fourni,fr,fiche,constructeur,LOREQUIN,False,,1
+scn-031,fourni,fr,fiche,modele,NERDRA 900,False,,1
+scn-031,fourni,fr,fiche,technicien,FAURE Jérôme,False,ordre_nom:vu,7
+scn-031,fourni,fr,fiche,date_intervention,2026-09-19,False,,3
+scn-031,fourni,fr,fiche,date_validation,2026-10-05,False,date_sans_annee:vu,3
+scn-031,fourni,fr,fiche,volume_dose_l,0.496,False,,6
+scn-031,fourni,fr,fiche,debit_l_h,2580,False,valeur_barree:vu,10
+scn-031,fourni,fr,fiche,pression_bar,3.2,False,brouillon_signe:vu,13
+scn-031,fourni,fr,fiche,statut,CONFORME,False,,3
+scn-032,fourni,en,compact,numero_serie,BRA-3670-7,False,,2
+scn-032,fourni,en,compact,adresse_automate,010.018.058.048,False,,5
+scn-032,fourni,en,compact,reference_rapport,REP-2026-3495,False,accents:vu,2
+scn-032,fourni,en,compact,site,SAU-01,False,,1
+scn-032,fourni,en,compact,constructeur,BRAARQUIN,False,,2
+scn-032,fourni,en,compact,modele,DRAREL 250,False,,1
+scn-032,fourni,en,compact,technicien,HOLLIS Ethan,False,,6
+scn-032,fourni,en,compact,date_intervention,2026-05-29,False,,4
+scn-032,fourni,en,compact,date_validation,,True,marqueur_absence:vu,2
+scn-032,fourni,en,compact,volume_dose_l,1.01,False,separateur_ambigu:vu,6
+scn-032,fourni,en,compact,debit_l_h,2280,False,,9
+scn-032,fourni,en,compact,pression_bar,1.7,False,correction_manuscrite:vu,11
+scn-032,fourni,en,compact,statut,CONFORME,False,,2
+scn-037,fourni,fr,compact,numero_serie,NEV-7076-3,False,,2
+scn-037,fourni,fr,compact,adresse_automate,172.016.019.074,False,,3
+scn-037,fourni,fr,compact,reference_rapport,DEP-2026-3262,False,,2
+scn-037,fourni,fr,compact,site,TRE-01,False,alias_referentiel:vu,1
+scn-037,fourni,fr,compact,constructeur,NEVOTIK,False,,1
+scn-037,fourni,fr,compact,modele,NERANRA 85,False,,1
+scn-037,fourni,fr,compact,technicien,DE SMET Noémie,False,,6
+scn-037,fourni,fr,compact,date_intervention,2026-02-20,False,erratum:vu,5
+scn-037,fourni,fr,compact,date_validation,2026-03-06,False,date_sans_annee:vu,2
+scn-037,fourni,fr,compact,volume_dose_l,0.507,False,,11
+scn-037,fourni,fr,compact,debit_l_h,900,False,note_de_bas_de_page:vu,6
+scn-037,fourni,fr,compact,pression_bar,3.1,False,unite_a_convertir:vu,12
+scn-037,fourni,fr,compact,statut,CONFORME,False,,3
+scn-039,fourni,en,rapport,numero_serie,OST-1546-1,False,,3
+scn-039,fourni,en,rapport,adresse_automate,192.168.010.010,False,,4
+scn-039,fourni,en,rapport,reference_rapport,DEP-2026-2195,False,,1
+scn-039,fourni,en,rapport,site,SEA-01,False,,1
+scn-039,fourni,en,rapport,constructeur,OSTNET,False,,1
+scn-039,fourni,en,rapport,modele,LORARTIS 160,False,,2
+scn-039,fourni,en,rapport,technicien,MAC LEAN Megan,False,faute_frappe:vu,7
+scn-039,fourni,en,rapport,date_intervention,2026-06-20,False,date_en_lettres:vu,3
+scn-039,fourni,en,rapport,date_validation,2026-07-11,False,correction_manuscrite:vu,3
+scn-039,fourni,en,rapport,volume_dose_l,0.246,False,,5
+scn-039,fourni,en,rapport,debit_l_h,1620,False,,10
+scn-039,fourni,en,rapport,pression_bar,2.9,False,erratum:vu,13
+scn-039,fourni,en,rapport,statut,NON_CONFORME,False,,1
+scn-040,fourni,fr,rapport,numero_serie,NEV-8557-1,False,prefixe_manquant:vu,2
+scn-040,fourni,fr,rapport,adresse_automate,192.168.030.011,False,separateur:vu,3
+scn-040,fourni,fr,rapport,reference_rapport,DEP-2026-1990,False,pied_de_page:vu,1
+scn-040,fourni,fr,rapport,site,SOB-01,False,,1
+scn-040,fourni,fr,rapport,constructeur,NEVOTIK,False,,1
+scn-040,fourni,fr,rapport,modele,NERANRA 300,False,,1
+scn-040,fourni,fr,rapport,technicien,LECUYER Pauline,False,,6
+scn-040,fourni,fr,rapport,date_intervention,2026-06-29,False,,4
+scn-040,fourni,fr,rapport,date_validation,2026-07-11,False,manuscrit_seul:vu,2
+scn-040,fourni,fr,rapport,volume_dose_l,0.735,False,,9
+scn-040,fourni,fr,rapport,debit_l_h,4200,False,,7
+scn-040,fourni,fr,rapport,pression_bar,1.4,False,,8
+scn-040,fourni,fr,rapport,statut,A_REVOIR,False,,2
+scn-047,fourni,en,compact,numero_serie,OST-5865-1,False,inversion_chiffres:vu,3
+scn-047,fourni,en,compact,adresse_automate,010.006.021.091,False,,3
+scn-047,fourni,en,compact,reference_rapport,DEP-2026-9491,False,accents:vu,1
+scn-047,fourni,en,compact,site,KER-01,False,,2
+scn-047,fourni,en,compact,constructeur,OSTNET,False,,1
+scn-047,fourni,en,compact,modele,NERNET 120,False,,1
+scn-047,fourni,en,compact,technicien,FENWICK Liam,False,,5
+scn-047,fourni,en,compact,date_intervention,2026-07-01,False,,4
+scn-047,fourni,en,compact,date_validation,2026-07-03,False,,2
+scn-047,fourni,en,compact,volume_dose_l,1.019,False,separateur_ambigu:vu,9
+scn-047,fourni,en,compact,debit_l_h,3960,False,note_de_bas_de_page:vu,7
+scn-047,fourni,en,compact,pression_bar,2.3,False,,8
+scn-047,fourni,en,compact,statut,CONFORME,False,,3
+scn-048,fourni,fr,fiche,numero_serie,CAL-7513-5,False,inversion_chiffres:vu,3
+scn-048,fourni,fr,fiche,adresse_automate,010.011.050.041,False,,4
+scn-048,fourni,fr,fiche,reference_rapport,DEP-2026-0640,False,tiret_long:vu,2
+scn-048,fourni,fr,fiche,site,VAA-01,False,,1
+scn-048,fourni,fr,fiche,constructeur,CALAETIS,False,,1
+scn-048,fourni,fr,fiche,modele,VARANGEN 120,False,,2
+scn-048,fourni,fr,fiche,technicien,GARNIER Julien,False,initiale:vu,4
+scn-048,fourni,fr,fiche,date_intervention,2026-05-26,False,,4
+scn-048,fourni,fr,fiche,date_validation,2026-06-05,False,,2
+scn-048,fourni,fr,fiche,volume_dose_l,0.997,False,,9
+scn-048,fourni,fr,fiche,debit_l_h,5160,False,note_de_bas_de_page:vu,6
+scn-048,fourni,fr,fiche,pression_bar,4.54,False,,9
+scn-048,fourni,fr,fiche,statut,CONFORME,False,,2
+scn-050,fourni,fr,bordereau,numero_serie,TOR-9285-8,False,,3
+scn-050,fourni,fr,bordereau,adresse_automate,172.016.025.096,False,,4
+scn-050,fourni,fr,bordereau,reference_rapport,ETA-2026-7987,False,pied_de_page:vu,2
+scn-050,fourni,fr,bordereau,site,SVD-01,False,,1
+scn-050,fourni,fr,bordereau,constructeur,TOREPAX,False,,2
+scn-050,fourni,fr,bordereau,modele,FENORIX 600,False,image_seule:vu,1
+scn-050,fourni,fr,bordereau,technicien,PRIGENT Noémie,False,initiale:vu,5
+scn-050,fourni,fr,bordereau,date_intervention,2026-04-05,False,date_us:vu,3
+scn-050,fourni,fr,bordereau,date_validation,2026-04-21,False,,2
+scn-050,fourni,fr,bordereau,volume_dose_l,0.493,False,unite_implicite:vu,7
+scn-050,fourni,fr,bordereau,debit_l_h,3240,False,,6
+scn-050,fourni,fr,bordereau,pression_bar,2.01,False,,11
+scn-050,fourni,fr,bordereau,statut,NON_CONFORME,False,,2
+scn-052,fourni,fr,compact,numero_serie,PYR-6108-5,False,inversion_chiffres:vu,3
+scn-052,fourni,fr,compact,adresse_automate,,True,marqueur_absence:vu,4
+scn-052,fourni,fr,compact,reference_rapport,REG-2026-0129,False,zeros_tete:vu,1
+scn-052,fourni,fr,compact,site,GRA-01,False,alias_referentiel:vu,2
+scn-052,fourni,fr,compact,constructeur,PYRDOR,False,,1
+scn-052,fourni,fr,compact,modele,KALIOVAN 120,False,casse:vu,1
+scn-052,fourni,fr,compact,technicien,DA SILVA Bastien,False,,5
+scn-052,fourni,fr,compact,date_intervention,2026-06-02,False,,2
+scn-052,fourni,fr,compact,date_validation,2026-06-06,False,,2
+scn-052,fourni,fr,compact,volume_dose_l,0.246,False,,10
+scn-052,fourni,fr,compact,debit_l_h,1200,False,,11
+scn-052,fourni,fr,compact,pression_bar,1.5,False,,8
+scn-052,fourni,fr,compact,statut,CONFORME,False,,3
+scn-060,fourni,fr,fiche,numero_serie,NEV-3960-2,False,separateur:vu,2
+scn-060,fourni,fr,fiche,adresse_automate,192.168.043.084,False,,3
+scn-060,fourni,fr,fiche,reference_rapport,ETA-2026-7831,False,accents:vu,1
+scn-060,fourni,fr,fiche,site,SYB-01,False,,2
+scn-060,fourni,fr,fiche,constructeur,NEVOTIK,False,,1
+scn-060,fourni,fr,fiche,modele,NERANRA 450,False,,1
+scn-060,fourni,fr,fiche,technicien,D'ARCY Noémie,False,,6
+scn-060,fourni,fr,fiche,date_intervention,2026-06-17,False,date_en_lettres:vu,4
+scn-060,fourni,fr,fiche,date_validation,2026-07-06,False,correction_manuscrite:vu,3
+scn-060,fourni,fr,fiche,volume_dose_l,0.987,False,tableau_designe:vu,13
+scn-060,fourni,fr,fiche,debit_l_h,3240,False,,6
+scn-060,fourni,fr,fiche,pression_bar,2.5,False,,11
+scn-060,fourni,fr,fiche,statut,CONFORME,False,,2
+scn-061,fourni,fr,rapport,numero_serie,TOR-6642-3,False,,2
+scn-061,fourni,fr,rapport,adresse_automate,172.016.047.099,False,separateur:vu,4
+scn-061,fourni,fr,rapport,reference_rapport,ETA-2026-3522,False,,1
+scn-061,fourni,fr,rapport,site,SRB-01,False,,3
+scn-061,fourni,fr,rapport,constructeur,TOREPAX,False,,1
+scn-061,fourni,fr,rapport,modele,GALIOLOR 900,False,,1
+scn-061,fourni,fr,rapport,technicien,N'DIAYE Inès,False,faute_frappe:vu,5
+scn-061,fourni,fr,rapport,date_intervention,2026-08-19,False,,5
+scn-061,fourni,fr,rapport,date_validation,2026-08-21,False,,2
+scn-061,fourni,fr,rapport,volume_dose_l,1.254,False,cadre_humain:vu separateur_ambigu:vu,8
+scn-061,fourni,fr,rapport,debit_l_h,720,False,,9
+scn-061,fourni,fr,rapport,pression_bar,2.34,False,,9
+scn-061,fourni,fr,rapport,statut,A_REVOIR,False,,3
+scn-065,fourni,en,rapport,numero_serie,ZEN-7371-8,False,separateur:vu,2
+scn-065,fourni,en,rapport,adresse_automate,010.014.059.013,False,,3
+scn-065,fourni,en,rapport,reference_rapport,VER-2026-9865,False,accents:vu,2
+scn-065,fourni,en,rapport,site,SAU-01,False,alias_referentiel:vu,1
+scn-065,fourni,en,rapport,constructeur,ZENINLOR,False,,1
+scn-065,fourni,en,rapport,modele,SARAELOR 300,False,,1
+scn-065,fourni,en,rapport,technicien,MAC LEAN Ethan,False,,5
+scn-065,fourni,en,rapport,date_intervention,2026-10-09,False,,5
+scn-065,fourni,en,rapport,date_validation,2026-10-22,False,,3
+scn-065,fourni,en,rapport,volume_dose_l,0.764,False,cadre_humain:vu,8
+scn-065,fourni,en,rapport,debit_l_h,4680,False,,6
+scn-065,fourni,en,rapport,pression_bar,,True,absent_voisin:vu,8
+scn-065,fourni,en,rapport,statut,CONFORME,False,,2
+scn-067,fourni,fr,bordereau,numero_serie,NEV-0201-4,False,zeros_tete:vu,2
+scn-067,fourni,fr,bordereau,adresse_automate,172.016.020.002,False,,4
+scn-067,fourni,fr,bordereau,reference_rapport,QUA-2026-6401,False,,3
+scn-067,fourni,fr,bordereau,site,SRA-01,False,,1
+scn-067,fourni,fr,bordereau,constructeur,NEVOTIK,False,,1
+scn-067,fourni,fr,bordereau,modele,NERANRA 300,False,,1
+scn-067,fourni,fr,bordereau,technicien,HEBERT Hélène,False,faute_frappe:vu,6
+scn-067,fourni,fr,bordereau,date_intervention,2026-09-09,False,,2
+scn-067,fourni,fr,bordereau,date_validation,2026-09-12,False,date_sans_annee:vu,3
+scn-067,fourni,fr,bordereau,volume_dose_l,0.986,False,correction_manuscrite:vu,11
+scn-067,fourni,fr,bordereau,debit_l_h,3300,False,cadre_humain:vu,8
+scn-067,fourni,fr,bordereau,pression_bar,2.4,False,,12
+scn-067,fourni,fr,bordereau,statut,CONFORME,False,,1
+scn-068,fourni,fr,fiche,numero_serie,ZEN-3518-8,False,inversion_chiffres:vu,3
+scn-068,fourni,fr,fiche,adresse_automate,010.036.046.019,False,,4
+scn-068,fourni,fr,fiche,reference_rapport,REG-2026-6837,False,tiret_long:vu,2
+scn-068,fourni,fr,fiche,site,SGD-01,False,,1
+scn-068,fourni,fr,fiche,constructeur,ZENINLOR,False,,1
+scn-068,fourni,fr,fiche,modele,SARAELOR 120,False,,2
+scn-068,fourni,fr,fiche,technicien,FAURE Inès,False,manuscrit_seul:vu,4
+scn-068,fourni,fr,fiche,date_intervention,2026-07-11,False,annee_deux_chiffres:vu,3
+scn-068,fourni,fr,fiche,date_validation,2026-07-15,False,,2
+scn-068,fourni,fr,fiche,volume_dose_l,1.994,False,,10
+scn-068,fourni,fr,fiche,debit_l_h,2520,False,,7
+scn-068,fourni,fr,fiche,pression_bar,4.8,False,,11
+scn-068,fourni,fr,fiche,statut,CONFORME,False,,3
+scn-069,fourni,fr,fiche,numero_serie,OST-1401-9,False,image_seule:vu,2
+scn-069,fourni,fr,fiche,adresse_automate,172.016.057.060,False,,4
+scn-069,fourni,fr,fiche,reference_rapport,REG-2026-0886,False,zeros_tete:vu,1
+scn-069,fourni,fr,fiche,site,SRA-01,False,,2
+scn-069,fourni,fr,fiche,constructeur,OSTNET,False,,1
+scn-069,fourni,fr,fiche,modele,LORARTIS 300,False,,1
+scn-069,fourni,fr,fiche,technicien,ROYER Anaïs,False,initiale:vu,6
+scn-069,fourni,fr,fiche,date_intervention,2026-08-17,False,,3
+scn-069,fourni,fr,fiche,date_validation,2026-08-28,False,,2
+scn-069,fourni,fr,fiche,volume_dose_l,1.239,False,,6
+scn-069,fourni,fr,fiche,debit_l_h,2940,False,valeur_barree:vu,10
+scn-069,fourni,fr,fiche,pression_bar,1.1,False,unite_a_convertir:vu,11
+scn-069,fourni,fr,fiche,statut,NON_CONFORME,False,,2
+scn-073,fourni,fr,fiche,numero_serie,TOR-0787-2,False,,2
+scn-073,fourni,fr,fiche,adresse_automate,,True,absent_voisin:vu,4
+scn-073,fourni,fr,fiche,reference_rapport,REP-2026-7818,False,pied_de_page:vu,1
+scn-073,fourni,fr,fiche,site,SSB-01,False,,1
+scn-073,fourni,fr,fiche,constructeur,TOREPAX,False,,1
+scn-073,fourni,fr,fiche,modele,FENORIX 450,False,,2
+scn-073,fourni,fr,fiche,technicien,LE BIHAN Camille,False,,7
+scn-073,fourni,fr,fiche,date_intervention,2026-06-18,False,annee_deux_chiffres:vu,2
+scn-073,fourni,fr,fiche,date_validation,2026-06-25,False,,2
+scn-073,fourni,fr,fiche,volume_dose_l,1.274,False,,11
+scn-073,fourni,fr,fiche,debit_l_h,720,False,,7
+scn-073,fourni,fr,fiche,pression_bar,3.7,False,correction_manuscrite:vu,12
+scn-073,fourni,fr,fiche,statut,CONFORME,False,,2
+scn-074,fourni,fr,fiche,numero_serie,BRA-0309-5,False,zeros_tete:vu,2
+scn-074,fourni,fr,fiche,adresse_automate,192.168.059.011,False,,3
+scn-074,fourni,fr,fiche,reference_rapport,REG-2026-1646,False,,2
+scn-074,fourni,fr,fiche,site,SGM-01,False,alias_referentiel:vu,1
+scn-074,fourni,fr,fiche,constructeur,BRAARQUIN,False,,1
+scn-074,fourni,fr,fiche,modele,DRAREL 85,False,,1
+scn-074,fourni,fr,fiche,technicien,RIVIERE Camille,False,,6
+scn-074,fourni,fr,fiche,date_intervention,2026-04-13,False,,6
+scn-074,fourni,fr,fiche,date_validation,2026-05-03,False,,2
+scn-074,fourni,fr,fiche,volume_dose_l,0.509,False,cadre_humain:vu,8
+scn-074,fourni,fr,fiche,debit_l_h,3780,False,note_de_bas_de_page:vu,6
+scn-074,fourni,fr,fiche,pression_bar,4.15,False,,11
+scn-074,fourni,fr,fiche,statut,CONFORME,False,,3
+scn-075,fourni,en,compact,numero_serie,LOR-6262-0,False,image_seule:vu,2
+scn-075,fourni,en,compact,adresse_automate,172.016.044.011,False,,3
+scn-075,fourni,en,compact,reference_rapport,DEP-2026-0679,False,,4
+scn-075,fourni,en,compact,site,KDE-01,False,alias_referentiel:vu,1
+scn-075,fourni,en,compact,constructeur,LOREQUIN,False,,1
+scn-075,fourni,en,compact,modele,JUVZOR 160,False,casse:vu,1
+scn-075,fourni,en,compact,technicien,MARSH Callum,False,,5
+scn-075,fourni,en,compact,date_intervention,2026-06-10,False,date_us:vu,3
+scn-075,fourni,en,compact,date_validation,2026-06-13,False,,2
+scn-075,fourni,en,compact,volume_dose_l,0.252,False,,10
+scn-075,fourni,en,compact,debit_l_h,3660,False,valeur_barree:vu,10
+scn-075,fourni,en,compact,pression_bar,4.39,False,,12
+scn-075,fourni,en,compact,statut,CONFORME,False,,2
+scn-077,fourni,fr,fiche,numero_serie,TOR-6332-1,False,,2
+scn-077,fourni,fr,fiche,adresse_automate,192.168.004.026,False,,4
+scn-077,fourni,fr,fiche,reference_rapport,VER-2026-8331,False,,2
+scn-077,fourni,fr,fiche,site,AMR-01,False,,1
+scn-077,fourni,fr,fiche,constructeur,TOREPAX,False,,1
+scn-077,fourni,fr,fiche,modele,GALIOLOR 40,False,,1
+scn-077,fourni,fr,fiche,technicien,TANGUY Élodie,False,ordre_nom:vu,6
+scn-077,fourni,fr,fiche,date_intervention,2026-06-09,False,date_us:vu,3
+scn-077,fourni,fr,fiche,date_validation,2026-06-20,False,,2
+scn-077,fourni,fr,fiche,volume_dose_l,1.518,False,,6
+scn-077,fourni,fr,fiche,debit_l_h,6780,False,valeur_barree:vu,10
+scn-077,fourni,fr,fiche,pression_bar,1.8,False,erratum:vu,14
+scn-077,fourni,fr,fiche,statut,CONFORME,False,,2
+scn-078,fourni,en,compact,numero_serie,ZEN-4524-5,False,,2
+scn-078,fourni,en,compact,adresse_automate,,True,absent_voisin:vu,4
+scn-078,fourni,en,compact,reference_rapport,DEP-2026-8308,False,pied_de_page:vu,1
+scn-078,fourni,en,compact,site,SSS-01,False,,1
+scn-078,fourni,en,compact,constructeur,ZENINLOR,False,,1
+scn-078,fourni,en,compact,modele,JUVNIS 900,False,,1
+scn-078,fourni,en,compact,technicien,PRYCE Ethan,False,,6
+scn-078,fourni,en,compact,date_intervention,2026-08-02,False,,3
+scn-078,fourni,en,compact,date_validation,2026-08-05,False,date_sans_annee:vu,2
+scn-078,fourni,en,compact,volume_dose_l,4.912,False,unite_implicite:vu,6
+scn-078,fourni,en,compact,debit_l_h,3360,False,,11
+scn-078,fourni,en,compact,pression_bar,4.1,False,,12
+scn-078,fourni,en,compact,statut,CONFORME,False,,1
+scn-079,fourni,en,compact,numero_serie,NEV-2542-9,False,casse:vu,2
+scn-079,fourni,en,compact,adresse_automate,010.038.031.098,False,,3
+scn-079,fourni,en,compact,reference_rapport,REG-2026-6861,False,tiret_long:vu,2
+scn-079,fourni,en,compact,site,VAA-01,False,,1
+scn-079,fourni,en,compact,constructeur,NEVOTIK,False,,1
+scn-079,fourni,en,compact,modele,NERANRA 300,False,image_seule:vu,1
+scn-079,fourni,en,compact,technicien,O'CONNOR Hannah,False,,6
+scn-079,fourni,en,compact,date_intervention,2026-02-18,False,date_en_lettres:vu,3
+scn-079,fourni,en,compact,date_validation,2026-03-05,False,,4
+scn-079,fourni,en,compact,volume_dose_l,0.246,False,tableau_designe:vu,13
+scn-079,fourni,en,compact,debit_l_h,4860,False,,10
+scn-079,fourni,en,compact,pression_bar,4.63,False,,8
+scn-079,fourni,en,compact,statut,CONFORME,False,,3
+scn-081,fourni,en,compact,numero_serie,TOR-6622-5,False,casse:vu,2
+scn-081,fourni,en,compact,adresse_automate,010.039.055.037,False,,4
+scn-081,fourni,en,compact,reference_rapport,VER-2026-0381,False,tiret_long:vu,1
+scn-081,fourni,en,compact,site,SOD-01,False,,1
+scn-081,fourni,en,compact,constructeur,TOREPAX,False,,3
+scn-081,fourni,en,compact,modele,GALIOLOR 600,False,,1
+scn-081,fourni,en,compact,technicien,CALLOWAY Hannah,False,ordre_nom:vu,5
+scn-081,fourni,en,compact,date_intervention,2026-04-07,False,erratum:vu,6
+scn-081,fourni,en,compact,date_validation,,True,absent_voisin:vu,2
+scn-081,fourni,en,compact,volume_dose_l,1.269,False,,10
+scn-081,fourni,en,compact,debit_l_h,2700,False,,9
+scn-081,fourni,en,compact,pression_bar,0.87,False,,7
+scn-081,fourni,en,compact,statut,NON_CONFORME,False,,2
+scn-082,fourni,fr,rapport,numero_serie,OST-0852-4,False,zeros_tete:vu,2
+scn-082,fourni,fr,rapport,adresse_automate,010.015.013.026,False,,4
+scn-082,fourni,fr,rapport,reference_rapport,QUA-2026-3701,False,,2
+scn-082,fourni,fr,rapport,site,VDA-01,False,,1
+scn-082,fourni,fr,rapport,constructeur,OSTNET,False,,1
+scn-082,fourni,fr,rapport,modele,NERNET 85,False,,1
+scn-082,fourni,fr,rapport,technicien,LECUYER Hélène,False,faute_frappe:vu,6
+scn-082,fourni,fr,rapport,date_intervention,2026-08-04,False,date_us:vu,4
+scn-082,fourni,fr,rapport,date_validation,2026-08-13,False,image_seule:vu,2
+scn-082,fourni,fr,rapport,volume_dose_l,1.242,False,separateur_ambigu:vu,7
+scn-082,fourni,fr,rapport,debit_l_h,3960,False,,10
+scn-082,fourni,fr,rapport,pression_bar,4.0,False,,8
+scn-082,fourni,fr,rapport,statut,CONFORME,False,,2
+scn-089,fourni,fr,compact,numero_serie,ZEN-2750-8,False,,3
+scn-089,fourni,fr,compact,adresse_automate,192.168.053.028,False,,4
+scn-089,fourni,fr,compact,reference_rapport,REG-2026-1895,False,,1
+scn-089,fourni,fr,compact,site,ROS-01,False,,1
+scn-089,fourni,fr,compact,constructeur,ZENINLOR,False,,3
+scn-089,fourni,fr,compact,modele,SARAELOR 85,False,,1
+scn-089,fourni,fr,compact,technicien,JOLY Anaïs,False,faute_frappe:vu,6
+scn-089,fourni,fr,compact,date_intervention,2026-02-28,False,date_en_lettres:vu,4
+scn-089,fourni,fr,compact,date_validation,2026-03-19,False,,2
+scn-089,fourni,fr,compact,volume_dose_l,1.263,False,unite_implicite:vu,7
+scn-089,fourni,fr,compact,debit_l_h,720,False,cadre_humain:vu,7
+scn-089,fourni,fr,compact,pression_bar,2.4,False,unite_a_convertir:vu,7
+scn-089,fourni,fr,compact,statut,CONFORME,False,,1
+scn-090,fourni,fr,bordereau,numero_serie,BRA-5172-2,False,,2
+scn-090,fourni,fr,bordereau,adresse_automate,010.004.050.041,False,,3
+scn-090,fourni,fr,bordereau,reference_rapport,ETA-2026-2875,False,tiret_long:vu,2
+scn-090,fourni,fr,bordereau,site,SYB-01,False,,1
+scn-090,fourni,fr,bordereau,constructeur,BRAARQUIN,False,,3
+scn-090,fourni,fr,bordereau,modele,CORVEX 450,False,,1
+scn-090,fourni,fr,bordereau,technicien,DELMAS Bastien,False,initiale:vu,6
+scn-090,fourni,fr,bordereau,date_intervention,2026-07-27,False,,2
+scn-090,fourni,fr,bordereau,date_validation,,True,marqueur_absence:vu,2
+scn-090,fourni,fr,bordereau,volume_dose_l,0.994,False,unite_implicite:vu,6
+scn-090,fourni,fr,bordereau,debit_l_h,2280,False,,6
+scn-090,fourni,fr,bordereau,pression_bar,3.5,False,brouillon_signe:vu,13
+scn-090,fourni,fr,bordereau,statut,A_REVOIR,False,,3
+scn-093,fourni,fr,bordereau,numero_serie,LOR-8076-2,False,,3
+scn-093,fourni,fr,bordereau,adresse_automate,192.168.010.047,False,,5
+scn-093,fourni,fr,bordereau,reference_rapport,DEP-2026-7742,False,,1
+scn-093,fourni,fr,bordereau,site,SAB-02,False,,1
+scn-093,fourni,fr,bordereau,constructeur,LOREQUIN,False,,1
+scn-093,fourni,fr,bordereau,modele,JUVZOR 160,False,,1
+scn-093,fourni,fr,bordereau,technicien,MARCHAL Margot,False,,5
+scn-093,fourni,fr,bordereau,date_intervention,2026-02-06,False,annee_deux_chiffres:vu,3
+scn-093,fourni,fr,bordereau,date_validation,2026-02-14,False,date_sans_annee:vu,2
+scn-093,fourni,fr,bordereau,volume_dose_l,2.014,False,tableau_designe:vu,14
+scn-093,fourni,fr,bordereau,debit_l_h,1440,False,,7
+scn-093,fourni,fr,bordereau,pression_bar,1.8,False,,7
+scn-093,fourni,fr,bordereau,statut,NON_CONFORME,False,brouillon_signe:vu,2
+scn-094,fourni,fr,compact,numero_serie,CAL-6867-6,False,,2
+scn-094,fourni,fr,compact,adresse_automate,010.017.033.092,False,separateur:vu,3
+scn-094,fourni,fr,compact,reference_rapport,ETA-2026-2248,False,,1
+scn-094,fourni,fr,compact,site,KER-02,False,,3
+scn-094,fourni,fr,compact,constructeur,CALAETIS,False,,1
+scn-094,fourni,fr,compact,modele,HELOMOS 600,False,,3
+scn-094,fourni,fr,compact,technicien,ROYER Bastien,False,ordre_nom:vu,5
+scn-094,fourni,fr,compact,date_intervention,2026-08-29,False,,3
+scn-094,fourni,fr,compact,date_validation,2026-09-16,False,,2
+scn-094,fourni,fr,compact,volume_dose_l,1.246,False,separateur_ambigu:vu,12
+scn-094,fourni,fr,compact,debit_l_h,840,False,valeur_barree:vu,10
+scn-094,fourni,fr,compact,pression_bar,1.8,False,erratum:vu,13
+scn-094,fourni,fr,compact,statut,CONFORME,False,,1
+scn-099,fourni,en,rapport,numero_serie,CAL-9166-0,False,prefixe_manquant:vu,2
+scn-099,fourni,en,rapport,adresse_automate,192.168.004.058,False,,6
+scn-099,fourni,en,rapport,reference_rapport,REP-2026-6616,False,pied_de_page:vu,2
+scn-099,fourni,en,rapport,site,SRB-01,False,,1
+scn-099,fourni,en,rapport,constructeur,CALAETIS,False,,1
+scn-099,fourni,en,rapport,modele,HELOMOS 85,False,,1
+scn-099,fourni,en,rapport,technicien,STROUD Callum,False,,6
+scn-099,fourni,en,rapport,date_intervention,2026-02-14,False,annee_deux_chiffres:vu,3
+scn-099,fourni,en,rapport,date_validation,,True,marqueur_absence:vu,2
+scn-099,fourni,en,rapport,volume_dose_l,0.335,False,unite_a_convertir:vu,7
+scn-099,fourni,en,rapport,debit_l_h,5460,False,,6
+scn-099,fourni,en,rapport,pression_bar,2.63,False,,8
+scn-099,fourni,en,rapport,statut,CONFORME,False,,1

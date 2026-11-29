@@ -1,0 +1,15 @@
+{
+  "numero_serie": "LOR-4139-2",
+  "adresse_automate": "172.016.035.086",
+  "reference_rapport": "REG-2026-8123",
+  "site": "GBR-01",
+  "constructeur": "LOREQUIN",
+  "modele": "NERDRA 900",
+  "technicien": "PREVOST Inès",
+  "date_intervention": "2026-09-04",
+  "date_validation": "2026-09-13",
+  "volume_dose_l": 1.968,
+  "debit_l_h": 960,
+  "pression_bar": 3.9,
+  "statut": "A_REVOIR"
+}

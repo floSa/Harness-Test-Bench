@@ -1,0 +1,15 @@
+{
+  "numero_serie": "CAL-0598-3",
+  "adresse_automate": "172.016.001.072",
+  "reference_rapport": "DEP-2026-6449",
+  "site": "SYB-01",
+  "constructeur": "CALAETIS",
+  "modele": "VARANGEN 160",
+  "technicien": "FENWICK Liam",
+  "date_intervention": "2026-03-02",
+  "date_validation": "2026-03-16",
+  "volume_dose_l": 1.271,
+  "debit_l_h": 4260,
+  "pression_bar": 2.3,
+  "statut": "CONFORME"
+}

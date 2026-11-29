@@ -1,0 +1,15 @@
+{
+  "numero_serie": "LOR-6262-0",
+  "adresse_automate": "172.016.044.011",
+  "reference_rapport": "DEP-2026-0679",
+  "site": "KDE-01",
+  "constructeur": "LOREQUIN",
+  "modele": "JUVZOR 160",
+  "technicien": "MARSH Callum",
+  "date_intervention": "2026-06-10",
+  "date_validation": "2026-06-13",
+  "volume_dose_l": 0.252,
+  "debit_l_h": 3660,
+  "pression_bar": 4.39,
+  "statut": "CONFORME"
+}

@@ -1,0 +1,15 @@
+{
+  "numero_serie": "BRA-8098-6",
+  "adresse_automate": "010.003.000.006",
+  "reference_rapport": "REP-2026-6091",
+  "site": "SEA-01",
+  "constructeur": "BRAARQUIN",
+  "modele": "CORVEX 900",
+  "technicien": "HARLOW Ryan",
+  "date_intervention": "2026-09-24",
+  "date_validation": "2026-10-12",
+  "volume_dose_l": 0.247,
+  "debit_l_h": 5160,
+  "pression_bar": 2.6,
+  "statut": "NON_CONFORME"
+}

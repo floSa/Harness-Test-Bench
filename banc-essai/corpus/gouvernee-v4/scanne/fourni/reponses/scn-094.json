@@ -1,0 +1,15 @@
+{
+  "numero_serie": "CAL-6867-6",
+  "adresse_automate": "010.017.033.092",
+  "reference_rapport": "ETA-2026-2248",
+  "site": "KER-02",
+  "constructeur": "CALAETIS",
+  "modele": "HELOMOS 600",
+  "technicien": "ROYER Bastien",
+  "date_intervention": "2026-08-29",
+  "date_validation": "2026-09-16",
+  "volume_dose_l": 1.246,
+  "debit_l_h": 840,
+  "pression_bar": 1.8,
+  "statut": "CONFORME"
+}

@@ -1,0 +1,15 @@
+{
+  "numero_serie": "NEV-3960-2",
+  "adresse_automate": "192.168.043.084",
+  "reference_rapport": "ETA-2026-7831",
+  "site": "SYB-01",
+  "constructeur": "NEVOTIK",
+  "modele": "NERANRA 450",
+  "technicien": "D'ARCY Noémie",
+  "date_intervention": "2026-06-17",
+  "date_validation": "2026-07-06",
+  "volume_dose_l": 0.987,
+  "debit_l_h": 3240,
+  "pression_bar": 2.5,
+  "statut": "CONFORME"
+}

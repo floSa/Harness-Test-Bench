@@ -1,0 +1,15 @@
+{
+  "numero_serie": "LOR-3990-9",
+  "adresse_automate": "010.026.028.092",
+  "reference_rapport": "VER-2026-4459",
+  "site": "GRA-01",
+  "constructeur": "LOREQUIN",
+  "modele": "JUVZOR 450",
+  "technicien": "D'ARCY Claire",
+  "date_intervention": "2026-03-17",
+  "date_validation": null,
+  "volume_dose_l": 4.939,
+  "debit_l_h": 4740,
+  "pression_bar": 2.2,
+  "statut": "CONFORME"
+}

@@ -1,0 +1,15 @@
+{
+  "numero_serie": "CAL-6161-4",
+  "adresse_automate": "192.168.019.073",
+  "reference_rapport": "ETA-2026-0663",
+  "site": "VER-02",
+  "constructeur": "CALAETIS",
+  "modele": "HELOMOS 900",
+  "technicien": "THEZE Manon",
+  "date_intervention": "2026-04-23",
+  "date_validation": "2026-05-03",
+  "volume_dose_l": 0.247,
+  "debit_l_h": 3360,
+  "pression_bar": 1.86,
+  "statut": "NON_CONFORME"
+}

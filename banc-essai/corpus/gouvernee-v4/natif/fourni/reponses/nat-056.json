@@ -1,0 +1,15 @@
+{
+  "numero_serie": "BRA-8785-8",
+  "adresse_automate": "192.168.042.078",
+  "reference_rapport": "ETA-2026-6406",
+  "site": "VIL-01",
+  "constructeur": "BRAARQUIN",
+  "modele": "CORVEX 600",
+  "technicien": "ROBIN Jérôme",
+  "date_intervention": "2026-05-09",
+  "date_validation": "2026-05-26",
+  "volume_dose_l": 0.334,
+  "debit_l_h": 3420,
+  "pression_bar": 4.0,
+  "statut": "NON_CONFORME"
+}

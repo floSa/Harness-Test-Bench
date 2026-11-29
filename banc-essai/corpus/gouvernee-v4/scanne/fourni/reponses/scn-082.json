@@ -1,0 +1,15 @@
+{
+  "numero_serie": "OST-0852-4",
+  "adresse_automate": "010.015.013.026",
+  "reference_rapport": "QUA-2026-3701",
+  "site": "VDA-01",
+  "constructeur": "OSTNET",
+  "modele": "NERNET 85",
+  "technicien": "LECUYER Hélène",
+  "date_intervention": "2026-08-04",
+  "date_validation": "2026-08-13",
+  "volume_dose_l": 1.242,
+  "debit_l_h": 3960,
+  "pression_bar": 4.0,
+  "statut": "CONFORME"
+}

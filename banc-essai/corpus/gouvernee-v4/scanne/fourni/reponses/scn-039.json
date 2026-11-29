@@ -1,0 +1,15 @@
+{
+  "numero_serie": "OST-1546-1",
+  "adresse_automate": "192.168.010.010",
+  "reference_rapport": "DEP-2026-2195",
+  "site": "SEA-01",
+  "constructeur": "OSTNET",
+  "modele": "LORARTIS 160",
+  "technicien": "MAC LEAN Megan",
+  "date_intervention": "2026-06-20",
+  "date_validation": "2026-07-11",
+  "volume_dose_l": 0.246,
+  "debit_l_h": 1620,
+  "pression_bar": 2.9,
+  "statut": "NON_CONFORME"
+}

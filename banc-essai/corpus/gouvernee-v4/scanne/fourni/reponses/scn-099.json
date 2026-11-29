@@ -1,0 +1,15 @@
+{
+  "numero_serie": "CAL-9166-0",
+  "adresse_automate": "192.168.004.058",
+  "reference_rapport": "REP-2026-6616",
+  "site": "SRB-01",
+  "constructeur": "CALAETIS",
+  "modele": "HELOMOS 85",
+  "technicien": "STROUD Callum",
+  "date_intervention": "2026-02-14",
+  "date_validation": null,
+  "volume_dose_l": 0.335,
+  "debit_l_h": 5460,
+  "pression_bar": 2.63,
+  "statut": "CONFORME"
+}

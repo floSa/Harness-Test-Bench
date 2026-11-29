@@ -1,0 +1,15 @@
+{
+  "numero_serie": "ZEN-7047-4",
+  "adresse_automate": "192.168.017.079",
+  "reference_rapport": "VER-2026-7607",
+  "site": "SAV-01",
+  "constructeur": "ZENINLOR",
+  "modele": "SARAELOR 450",
+  "technicien": "VASSEUR Inès",
+  "date_intervention": "2026-06-28",
+  "date_validation": "2026-07-16",
+  "volume_dose_l": 0.988,
+  "debit_l_h": 1200,
+  "pression_bar": 2.4,
+  "statut": "CONFORME"
+}

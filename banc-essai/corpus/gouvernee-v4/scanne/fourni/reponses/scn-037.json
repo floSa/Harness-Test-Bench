@@ -1,0 +1,15 @@
+{
+  "numero_serie": "NEV-7076-3",
+  "adresse_automate": "172.016.019.074",
+  "reference_rapport": "DEP-2026-3262",
+  "site": "TRE-01",
+  "constructeur": "NEVOTIK",
+  "modele": "NERANRA 85",
+  "technicien": "DE SMET Noémie",
+  "date_intervention": "2026-02-20",
+  "date_validation": "2026-03-06",
+  "volume_dose_l": 0.507,
+  "debit_l_h": 900,
+  "pression_bar": 3.1,
+  "statut": "CONFORME"
+}

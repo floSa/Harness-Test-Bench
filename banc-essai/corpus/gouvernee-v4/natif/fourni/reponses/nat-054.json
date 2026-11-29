@@ -1,0 +1,15 @@
+{
+  "numero_serie": "OST-0725-2",
+  "adresse_automate": "010.016.048.011",
+  "reference_rapport": "REG-2026-8619",
+  "site": "BEL-01",
+  "constructeur": "OSTNET",
+  "modele": "NERNET 600",
+  "technicien": "KEANE Jeffrey",
+  "date_intervention": "2026-09-12",
+  "date_validation": "2026-10-02",
+  "volume_dose_l": 0.505,
+  "debit_l_h": 1620,
+  "pression_bar": 4.1,
+  "statut": "NON_CONFORME"
+}

@@ -1,0 +1,15 @@
+{
+  "numero_serie": "CAL-7918-6",
+  "adresse_automate": "192.168.023.065",
+  "reference_rapport": "DEP-2026-1860",
+  "site": "SSS-01",
+  "constructeur": "CALAETIS",
+  "modele": "HELOMOS 600",
+  "technicien": "MORVAN Élodie",
+  "date_intervention": "2026-07-20",
+  "date_validation": "2026-08-10",
+  "volume_dose_l": 0.324,
+  "debit_l_h": 2940,
+  "pression_bar": null,
+  "statut": "A_REVOIR"
+}

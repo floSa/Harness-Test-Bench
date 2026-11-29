@@ -1,0 +1,15 @@
+{
+  "numero_serie": "CAL-0233-7",
+  "adresse_automate": "010.030.016.003",
+  "reference_rapport": "ETA-2026-7458",
+  "site": "SVD-01",
+  "constructeur": "CALAETIS",
+  "modele": "VARANGEN 40",
+  "technicien": "PERRIN Manon",
+  "date_intervention": "2026-07-03",
+  "date_validation": "2026-07-10",
+  "volume_dose_l": 1.494,
+  "debit_l_h": 900,
+  "pression_bar": 2.1,
+  "statut": "NON_CONFORME"
+}

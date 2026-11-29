@@ -30,7 +30,7 @@ SIGNATURES = ["Cedarville-Cursive.ttf", "LaBelleAurore.ttf", "DawningofaNewDay.t
 ECHELLE = {"JustAnotherHand-Regular.ttf": 1.35, "SueEllenFrancisco-Regular.ttf": 1.4, "ReenieBeanie.ttf": 1.3,
            "ShadowsIntoLight.ttf": 1.05, "Caveat.ttf": 1.2, "NothingYouCouldDo.ttf": 0.95,
            "GloriaHallelujah.ttf": 0.85, "ArchitectsDaughter-Regular.ttf": 0.9}
-ENCRES = [(0.08, 0.13, 0.52), (0.05, 0.05, 0.12), (0.10, 0.20, 0.62), (0.12, 0.12, 0.16), (0.02, 0.25, 0.55)]
+ENCRES = [(0.06, 0.10, 0.45), (0.05, 0.05, 0.12), (0.08, 0.15, 0.52), (0.10, 0.10, 0.14), (0.02, 0.18, 0.46)]
 DPI = 200
 # Polices au trait fin : toujours épaissies, sinon le passage au scanner les efface.
 FINES = {"ShadowsIntoLight.ttf", "ArchitectsDaughter-Regular.ttf", "Kalam-Light.ttf", "IndieFlower-Regular.ttf",
@@ -66,7 +66,7 @@ def _encrer(alpha, sc, r):
     """Couche d'encre : couleur du stylo, pression inégale (texture), bords légèrement adoucis."""
     g = np.random.default_rng(r.randrange(2**32))
     h, w = alpha.shape
-    tex = cv2.GaussianBlur(g.uniform(0.72, 1.0, (h, w)).astype(np.float32), (0, 0), 1.2)
+    tex = cv2.GaussianBlur(g.uniform(0.86, 1.0, (h, w)).astype(np.float32), (0, 0), 1.2)
     a = np.clip(alpha.astype(np.float32) * tex, 0, 255).astype(np.uint8)
     rgb = np.zeros((h, w, 4), np.uint8)
     c = [int(255 * min(1, max(0, x + r.uniform(-0.04, 0.04)))) for x in sc["encre"]]
@@ -87,8 +87,21 @@ def ecrire(texte, sc, graine, taille=None):
         f = _police(sc["police"], pt * (1 + r.uniform(-0.06, 0.06) * irr))
         x0, y0, x1, y1 = f.getbbox(m)
         pad = int(f.size * 0.6)
-        im = Image.new("L", (x1 - x0 + 2 * pad, int(f.size * 1.9) + 2 * pad), 0)
-        ImageDraw.Draw(im).text((pad - x0, pad), m, font=f, fill=255)
+        sep = "./:-,'\u2019"
+        chiffre = any(c.isdigit() for c in m) or "'" in m or "\u2019" in m
+        if chiffre:
+            # Nombres, dates, adresses : lettre par lettre, un peu d'air autour des séparateurs (sinon
+            # les points d'une adresse IP disparaissent dans certaines écritures).
+            air = lambda i: int(f.size * 0.12) if (m[i] in sep or (i + 1 < len(m) and m[i + 1] in sep)) else 0
+            larg_m = int(sum(f.getlength(c) + air(i) for i, c in enumerate(m))) + 2
+            im = Image.new("L", (larg_m + 2 * pad, int(f.size * 1.9) + 2 * pad), 0)
+            d, xc = ImageDraw.Draw(im), pad
+            for i, c in enumerate(m):
+                d.text((xc, pad), c, font=f, fill=255)
+                xc += f.getlength(c) + air(i)
+        else:
+            im = Image.new("L", (x1 - x0 + 2 * pad, int(f.size * 1.9) + 2 * pad), 0)
+            ImageDraw.Draw(im).text((pad - x0, pad), m, font=f, fill=255)
         if sc["epaisseur"]:
             im = im.filter(ImageFilter.MaxFilter(3))
         # Inclinaison de la main (cisaillement) et rotation propre au mot.
@@ -103,15 +116,18 @@ def ecrire(texte, sc, graine, taille=None):
     if not rendus:
         rendus = [(Image.new("L", (10, 10), 0), _police(sc["police"], pt), 0)]
     espace = int(rendus[0][1].size * 0.32)
-    larg = sum(im.size[0] for im, _, _ in rendus) + espace * (len(rendus) - 1)
-    haut = max(im.size[1] for im, _, _ in rendus) + int(rendus[0][1].size * 0.6)
-    toile = Image.new("L", (larg, haut), 0)
-    x = 0
-    pente = np.tan(np.radians(sc["pente"]))
-    for im, f, dy in rendus:
-        y = int(haut * 0.15 + dy + pente * x)
-        toile.paste(im, (x, max(0, min(haut - im.size[1], y))), im)
+    xs_mots, x = [], 0
+    for im, _, _ in rendus:          # positions d'abord : la toile contient le dernier mot en entier
+        xs_mots.append(x)
         x += im.size[0] + espace + int(r.uniform(-0.25, 0.35) * espace)
+    larg = xs_mots[-1] + rendus[-1][0].size[0] + 4
+    pente = np.tan(np.radians(sc["pente"]))
+    haut = max(im.size[1] for im, _, _ in rendus) + int(rendus[0][1].size * 0.6) + int(abs(pente) * larg)
+    toile = Image.new("L", (larg, haut), 0)
+    base = int(haut * 0.15) + (int(abs(pente) * larg) if pente < 0 else 0)
+    for (im, f, dy), x in zip(rendus, xs_mots):
+        y = int(base + dy + pente * x)
+        toile.paste(im, (x, max(0, min(haut - im.size[1], y))), im)
     a = np.array(toile)
     a = _elastique(a, r, force=1.6 * irr, pas=6)
     a = cv2.GaussianBlur(a, (0, 0), 0.6)
@@ -121,6 +137,28 @@ def ecrire(texte, sc, graine, taille=None):
         a = a[max(0, ys.min() - m):ys.max() + m, max(0, xs.min() - m):xs.max() + m]
     img = _encrer(a, sc, r)
     return img, img.size[0] * 72 / DPI, img.size[1] * 72 / DPI
+
+
+def ecrire_lignes(texte, sc, graine, largeur_pt, taille=None):
+    """Texte écrit à la main sur plusieurs lignes, coupées pour tenir dans largeur_pt."""
+    mots = texte.split()
+    lignes, cour = [], []
+    for m in mots:
+        essai = " ".join(cour + [m])
+        if cour and ecrire(essai, sc, f"{graine}/mesure", taille)[1] > largeur_pt:
+            lignes.append(" ".join(cour))
+            cour = [m]
+        else:
+            cour.append(m)
+    if cour:
+        lignes.append(" ".join(cour))
+    imgs = [ecrire(l, sc, f"{graine}/{k}", taille)[0] for k, l in enumerate(lignes)]
+    inter = int(max(im.size[1] for im in imgs) * 0.85)
+    toile = Image.new("RGBA", (max(im.size[0] for im in imgs) + 6, inter * (len(imgs) - 1) + imgs[-1].size[1] + 4),
+                      (0, 0, 0, 0))
+    for k, im in enumerate(imgs):
+        toile.alpha_composite(im, (3, k * inter))
+    return toile, toile.size[0] * 72 / DPI, toile.size[1] * 72 / DPI
 
 
 def cases(texte, sc, graine, n=None, case_pt=13):
@@ -186,23 +224,42 @@ def png(img):
 
 # Passage au scanner -----------------------------------------------------------------------------
 
-def scanner(page_rgb, graine, force=1.0):
+# Qualité de numérisation : propre (scanner de bureau récent), moyenne, dégradée (copie de copie,
+# papier jauni, encre baveuse). La dégradée reste lisible : aucun effet ne masque le texte.
+NIVEAUX = ["propre", "moyen", "degrade"]
+
+
+def scanner(page_rgb, graine, niveau="moyen"):
     """Page numérisée : rotation légère, effets d'Augraphy (encre, papier, numérisation), JPEG."""
     import augraphy as ag
     r = random.Random(f"scanner/{graine}")
     np.random.seed(r.randrange(2**32))
     random.seed(r.randrange(2**32))
     im = page_rgb.convert("RGB")
-    im = im.rotate(r.uniform(-0.9, 0.9) * force, Image.BICUBIC, expand=False, fillcolor=(255, 255, 255))
-    pipeline = ag.AugraphyPipeline(
-        ink_phase=[ag.InkBleed(intensity_range=(0.1, 0.25), kernel_size=(3, 3), severity=(0.2, 0.4), p=0.8),
-                   ag.LowInkRandomLines(count_range=(3, 8), use_consistent_lines=False, noise_probability=0.1, p=0.4)],
-        paper_phase=[ag.ColorPaper(hue_range=(18, 32), saturation_range=(8, 22), p=0.6),
-                     ag.NoiseTexturize(sigma_range=(2, 5), turbulence_range=(2, 4), p=0.7)],
-        random_seed=r.randrange(2**31),
-        post_phase=[ag.SubtleNoise(subtle_range=8, p=0.8),
-                    ag.Brightness(brightness_range=(0.92, 1.05), p=0.6)],
-    )
+    rot = {"propre": 0.4, "moyen": 0.9, "degrade": 1.6}[niveau]
+    im = im.rotate(r.uniform(-rot, rot), Image.BICUBIC, expand=False, fillcolor=(255, 255, 255))
+    if niveau == "propre":
+        encre = [ag.InkBleed(intensity_range=(0.05, 0.12), kernel_size=(3, 3), severity=(0.1, 0.2), p=0.5)]
+        papier = [ag.NoiseTexturize(sigma_range=(1, 2), turbulence_range=(2, 3), p=0.4)]
+        apres = [ag.SubtleNoise(subtle_range=4, p=0.6)]
+        qualite = (80, 90)
+    elif niveau == "moyen":
+        encre = [ag.InkBleed(intensity_range=(0.1, 0.25), kernel_size=(3, 3), severity=(0.2, 0.4), p=0.8),
+                 ag.LowInkRandomLines(count_range=(3, 8), use_consistent_lines=False, noise_probability=0.1, p=0.4)]
+        papier = [ag.ColorPaper(hue_range=(18, 32), saturation_range=(5, 15), p=0.5),
+                  ag.NoiseTexturize(sigma_range=(1, 3), turbulence_range=(2, 4), p=0.6)]
+        apres = [ag.SubtleNoise(subtle_range=8, p=0.8), ag.Brightness(brightness_range=(0.92, 1.05), p=0.6)]
+        qualite = (68, 82)
+    else:
+        encre = [ag.InkBleed(intensity_range=(0.25, 0.45), kernel_size=(3, 5), severity=(0.35, 0.6), p=1.0),
+                 ag.LowInkRandomLines(count_range=(2, 5), use_consistent_lines=False, noise_probability=0.1, p=0.5)]
+        papier = [ag.ColorPaper(hue_range=(20, 32), saturation_range=(18, 40), p=0.9),
+                  ag.NoiseTexturize(sigma_range=(4, 8), turbulence_range=(3, 6), p=0.9)]
+        apres = [ag.SubtleNoise(subtle_range=14, p=1.0), ag.Brightness(brightness_range=(0.85, 1.0), p=0.8),
+                 ag.Jpeg(quality_range=(40, 60), p=0.6)]
+        qualite = (55, 68)
+    pipeline = ag.AugraphyPipeline(ink_phase=encre, paper_phase=papier, post_phase=apres,
+                                   random_seed=r.randrange(2**31))
     arr = cv2.cvtColor(np.array(im), cv2.COLOR_RGB2BGR)
     # Augraphy écrit un cache d'images dans le dossier courant : exécution dans un dossier temporaire.
     with tempfile.TemporaryDirectory() as tmp, contextlib.chdir(tmp):
@@ -212,5 +269,7 @@ def scanner(page_rgb, graine, force=1.0):
         out = cv2.cvtColor(out, cv2.COLOR_GRAY2BGR)
     pil = Image.fromarray(cv2.cvtColor(out, cv2.COLOR_BGR2RGB))
     f = io.BytesIO()
-    pil.save(f, format="JPEG", quality=r.randint(68, 82), optimize=True)
+    if niveau == "degrade":
+        pil = pil.filter(ImageFilter.GaussianBlur(r.uniform(0.3, 0.6)))
+    pil.save(f, format="JPEG", quality=r.randint(*qualite), optimize=True)
     return f.getvalue()

@@ -1,0 +1,15 @@
+{
+  "numero_serie": "TOR-6332-1",
+  "adresse_automate": "192.168.004.026",
+  "reference_rapport": "VER-2026-8331",
+  "site": "AMR-01",
+  "constructeur": "TOREPAX",
+  "modele": "GALIOLOR 40",
+  "technicien": "TANGUY Élodie",
+  "date_intervention": "2026-06-09",
+  "date_validation": "2026-06-20",
+  "volume_dose_l": 1.518,
+  "debit_l_h": 6780,
+  "pression_bar": 1.8,
+  "statut": "CONFORME"
+}

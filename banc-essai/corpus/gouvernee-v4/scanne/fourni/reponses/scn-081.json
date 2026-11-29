@@ -1,0 +1,15 @@
+{
+  "numero_serie": "TOR-6622-5",
+  "adresse_automate": "010.039.055.037",
+  "reference_rapport": "VER-2026-0381",
+  "site": "SOD-01",
+  "constructeur": "TOREPAX",
+  "modele": "GALIOLOR 600",
+  "technicien": "CALLOWAY Hannah",
+  "date_intervention": "2026-04-07",
+  "date_validation": null,
+  "volume_dose_l": 1.269,
+  "debit_l_h": 2700,
+  "pression_bar": 0.87,
+  "statut": "NON_CONFORME"
+}

@@ -1,0 +1,15 @@
+{
+  "numero_serie": "TOR-4781-1",
+  "adresse_automate": null,
+  "reference_rapport": "DEP-2026-7640",
+  "site": "SSB-01",
+  "constructeur": "TOREPAX",
+  "modele": "FENORIX 600",
+  "technicien": "PRYCE Jeffrey",
+  "date_intervention": "2026-08-03",
+  "date_validation": "2026-08-23",
+  "volume_dose_l": 5.046,
+  "debit_l_h": 4140,
+  "pression_bar": 2.39,
+  "statut": "CONFORME"
+}

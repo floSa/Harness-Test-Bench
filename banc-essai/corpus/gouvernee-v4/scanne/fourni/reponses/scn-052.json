@@ -1,0 +1,15 @@
+{
+  "numero_serie": "PYR-6108-5",
+  "adresse_automate": null,
+  "reference_rapport": "REG-2026-0129",
+  "site": "GRA-01",
+  "constructeur": "PYRDOR",
+  "modele": "KALIOVAN 120",
+  "technicien": "DA SILVA Bastien",
+  "date_intervention": "2026-06-02",
+  "date_validation": "2026-06-06",
+  "volume_dose_l": 0.246,
+  "debit_l_h": 1200,
+  "pression_bar": 1.5,
+  "statut": "CONFORME"
+}

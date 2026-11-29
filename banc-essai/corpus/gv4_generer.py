@@ -35,14 +35,14 @@ DPI_SCAN = 170
 EXEMPLES = ["nat-001", "scn-029", "scn-025"]   # fiche native ; rapport et bordereau scannés (jeux fournis)
 
 
-def numeriser(pdf, graine):
+def numeriser(pdf, graine, niveau):
     """Chaque page rendue en image puis passée au scanner ; PDF d'images, sans couche texte."""
     src = pymupdf.open(stream=pdf, filetype="pdf")
     out = pymupdf.open()
     for k, page in enumerate(src):
         pix = page.get_pixmap(dpi=DPI_SCAN)
         pil = PILImage.frombytes("RGB", (pix.width, pix.height), pix.samples)
-        jpeg = gm.scanner(pil, f"{graine}/p{k}")
+        jpeg = gm.scanner(pil, f"{graine}/p{k}", niveau)
         p = out.new_page(width=page.rect.width, height=page.rect.height)
         p.insert_image(p.rect, stream=jpeg)
     return out.tobytes(garbage=3, deflate=True, no_new_id=True)
@@ -65,7 +65,7 @@ def annoter4(affiche, source, v):
                     doc[p].draw_rect(r, color=coul, width=0.9)
     L, H = doc[0].rect.width, doc[0].rect.height
     lignes = [f"Vérité : {v['id']} ({v['support']}, {v['prestataire']}, {v['langue']}, {v['gabarit']}) ; "
-              f"dates {v['ordre_dates']} ; manuscrit : {', '.join(v['manuscrit']) or 'aucun'}", ""]
+              f"dates {v['ordre_dates']} ; manuscrit : {', '.join(v['manuscrit']) or 'aucun'} ; scan : {v['scan'] or 'sans objet'}", ""]
     for cle, ch in v["champs"].items():
         lignes.append(f"{cle} = {ch['valeur']!r}   [lieu : {v['lieux'].get(cle, 'piège de placement ou absence')}]")
         for pg in ch["pieges"]:
@@ -85,8 +85,8 @@ def produire(pdoc, graine, sortie, refs):
     ct = contenu4(pdoc, graine, refs)
     rendu, registre, n = Rendu4(pdoc, ct, graine).rendre()
     v = verite(pdoc, ct, registre, texte_pages(rendu), n, refs)
-    v |= {"support": pdoc["support"], "lieux": pdoc["lieux"], "manuscrit": pdoc["manuscrit"]}
-    final = numeriser(rendu, f"{graine}/{pdoc['id']}") if pdoc["support"] == "scanne" else rendu
+    v |= {"support": pdoc["support"], "lieux": pdoc["lieux"], "manuscrit": pdoc["manuscrit"], "scan": pdoc["scan"]}
+    final = numeriser(rendu, f"{graine}/{pdoc['id']}", pdoc["scan"]) if pdoc["support"] == "scanne" else rendu
     sortie.mkdir(parents=True, exist_ok=True)
     (sortie / f"{pdoc['id']}.pdf").write_bytes(final)
     ecrire_json(sortie / "verite" / f"{pdoc['id']}.json", v)

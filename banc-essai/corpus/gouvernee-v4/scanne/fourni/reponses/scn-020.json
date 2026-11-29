@@ -1,0 +1,15 @@
+{
+  "numero_serie": "LOR-4593-0",
+  "adresse_automate": "192.168.056.078",
+  "reference_rapport": "ETA-2026-1697",
+  "site": "SMD-01",
+  "constructeur": "LOREQUIN",
+  "modele": "JUVZOR 900",
+  "technicien": "GARNIER Manon",
+  "date_intervention": "2026-02-21",
+  "date_validation": "2026-03-05",
+  "volume_dose_l": 1.011,
+  "debit_l_h": 1080,
+  "pression_bar": 2.32,
+  "statut": "NON_CONFORME"
+}

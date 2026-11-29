@@ -1,0 +1,15 @@
+{
+  "numero_serie": "NEV-0201-4",
+  "adresse_automate": "172.016.020.002",
+  "reference_rapport": "QUA-2026-6401",
+  "site": "SRA-01",
+  "constructeur": "NEVOTIK",
+  "modele": "NERANRA 300",
+  "technicien": "HEBERT Hélène",
+  "date_intervention": "2026-09-09",
+  "date_validation": "2026-09-12",
+  "volume_dose_l": 0.986,
+  "debit_l_h": 3300,
+  "pression_bar": 2.4,
+  "statut": "CONFORME"
+}

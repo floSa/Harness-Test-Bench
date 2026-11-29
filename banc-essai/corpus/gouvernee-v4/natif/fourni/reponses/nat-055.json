@@ -1,0 +1,15 @@
+{
+  "numero_serie": "NEV-6791-8",
+  "adresse_automate": null,
+  "reference_rapport": "REP-2026-9447",
+  "site": "TRE-01",
+  "constructeur": "NEVOTIK",
+  "modele": "NERANRA 250",
+  "technicien": "BARBIER Camille",
+  "date_intervention": "2026-03-27",
+  "date_validation": "2026-04-15",
+  "volume_dose_l": 1.019,
+  "debit_l_h": 2520,
+  "pression_bar": 3.66,
+  "statut": "CONFORME"
+}

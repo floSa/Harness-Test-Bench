@@ -1,0 +1,15 @@
+{
+  "numero_serie": "NEV-8557-1",
+  "adresse_automate": "192.168.030.011",
+  "reference_rapport": "DEP-2026-1990",
+  "site": "SOB-01",
+  "constructeur": "NEVOTIK",
+  "modele": "NERANRA 300",
+  "technicien": "LECUYER Pauline",
+  "date_intervention": "2026-06-29",
+  "date_validation": "2026-07-11",
+  "volume_dose_l": 0.735,
+  "debit_l_h": 4200,
+  "pression_bar": 1.4,
+  "statut": "A_REVOIR"
+}

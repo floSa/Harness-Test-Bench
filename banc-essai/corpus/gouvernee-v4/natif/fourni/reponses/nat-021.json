@@ -1,0 +1,15 @@
+{
+  "numero_serie": "BRA-7109-2",
+  "adresse_automate": "172.016.025.035",
+  "reference_rapport": "QUA-2026-2581",
+  "site": "SSB-01",
+  "constructeur": "BRAARQUIN",
+  "modele": "DRAREL 85",
+  "technicien": "PERRIN Steffie",
+  "date_intervention": "2026-05-23",
+  "date_validation": "2026-06-13",
+  "volume_dose_l": 0.333,
+  "debit_l_h": 2160,
+  "pression_bar": 3.5,
+  "statut": "A_REVOIR"
+}

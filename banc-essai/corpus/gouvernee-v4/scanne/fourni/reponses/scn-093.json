@@ -1,0 +1,15 @@
+{
+  "numero_serie": "LOR-8076-2",
+  "adresse_automate": "192.168.010.047",
+  "reference_rapport": "DEP-2026-7742",
+  "site": "SAB-02",
+  "constructeur": "LOREQUIN",
+  "modele": "JUVZOR 160",
+  "technicien": "MARCHAL Margot",
+  "date_intervention": "2026-02-06",
+  "date_validation": "2026-02-14",
+  "volume_dose_l": 2.014,
+  "debit_l_h": 1440,
+  "pression_bar": 1.8,
+  "statut": "NON_CONFORME"
+}

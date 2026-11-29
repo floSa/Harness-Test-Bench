@@ -1,0 +1,15 @@
+{
+  "numero_serie": "OST-7811-3",
+  "adresse_automate": "192.168.004.065",
+  "reference_rapport": "QUA-2026-9333",
+  "site": "SSS-01",
+  "constructeur": "OSTNET",
+  "modele": "LORARTIS 300",
+  "technicien": "JOLY Julien",
+  "date_intervention": "2026-05-11",
+  "date_validation": null,
+  "volume_dose_l": 5.031,
+  "debit_l_h": 7380,
+  "pression_bar": 1.36,
+  "statut": "A_REVOIR"
+}

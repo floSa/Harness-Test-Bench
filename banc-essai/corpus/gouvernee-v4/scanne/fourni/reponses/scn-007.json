@@ -1,0 +1,15 @@
+{
+  "numero_serie": "PYR-5021-1",
+  "adresse_automate": "192.168.014.051",
+  "reference_rapport": "REG-2026-0652",
+  "site": "VER-02",
+  "constructeur": "PYRDOR",
+  "modele": "KALIOVAN 120",
+  "technicien": "JOLY Hugo",
+  "date_intervention": "2026-08-27",
+  "date_validation": "2026-08-30",
+  "volume_dose_l": 0.506,
+  "debit_l_h": 1140,
+  "pression_bar": 1.82,
+  "statut": "A_REVOIR"
+}

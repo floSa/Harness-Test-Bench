@@ -7,7 +7,7 @@
   "prestataire_vu": true,
   "constructeur": "PYRDOR",
   "constructeur_vu": true,
-  "pages": 4,
+  "pages": 5,
   "ordre_dates": "eu",
   "format_date": "long",
   "champs": {
@@ -43,7 +43,7 @@
         {
           "valeur": "INV-68840",
           "texte": "INV-68840",
-          "mode": "manuscrit",
+          "mode": "texte",
           "zone": "identification",
           "nature": "voisin",
           "sem": "inventaire",
@@ -54,7 +54,7 @@
         {
           "valeur": "BRA-5953-5",
           "texte": "BRA 5953 5",
-          "mode": "manuscrit",
+          "mode": "texte",
           "zone": "identification",
           "nature": "voisin",
           "sem": "serie_moteur",
@@ -94,7 +94,7 @@
           "nature": "voisin",
           "sem": "passerelle",
           "pages": [
-            2
+            1
           ]
         },
         {
@@ -105,7 +105,7 @@
           "nature": "voisin",
           "sem": "supervision",
           "pages": [
-            2
+            1
           ]
         },
         {
@@ -127,14 +127,13 @@
       "ecritures": [
         {
           "texte": "ETA-2026-5799",
-          "couche": null,
-          "mode": "manuscrit",
+          "couche": "ETA-2026-5799",
+          "mode": "texte",
           "zone": "identification",
-          "contexte": [
-            "manuscrit"
-          ],
+          "contexte": [],
           "pages": [
-            0
+            0,
+            2
           ]
         },
         {
@@ -144,6 +143,7 @@
           "zone": "recit",
           "contexte": [],
           "pages": [
+            0,
             2
           ]
         }
@@ -156,7 +156,7 @@
         {
           "valeur": "CDE-2026-2699",
           "texte": "CDE-2026-2699",
-          "mode": "manuscrit",
+          "mode": "texte",
           "zone": "identification",
           "nature": "voisin",
           "sem": "commande",
@@ -189,7 +189,7 @@
         {
           "valeur": "SMO-01",
           "texte": "Saint-Médard-sur-Ostre",
-          "mode": "manuscrit",
+          "mode": "texte",
           "zone": "identification",
           "nature": "voisin",
           "sem": "siege",
@@ -236,7 +236,7 @@
         {
           "valeur": "BRAARQUIN",
           "texte": "BRAARQUIN",
-          "mode": "manuscrit",
+          "mode": "texte",
           "zone": "identification",
           "nature": "voisin",
           "sem": "marque_moteur",
@@ -283,7 +283,7 @@
         {
           "valeur": "GALINIS 120",
           "texte": "GALINIS 120",
-          "mode": "manuscrit",
+          "mode": "texte",
           "zone": "identification",
           "nature": "contredite",
           "sem": "modele",
@@ -294,7 +294,7 @@
         {
           "valeur": "VERMOS 250",
           "texte": "VERMOS 250",
-          "mode": "manuscrit",
+          "mode": "texte",
           "zone": "identification",
           "nature": "voisin",
           "sem": "equipement_voisin",
@@ -310,12 +310,10 @@
       "ecritures": [
         {
           "texte": "FAURE L.",
-          "couche": null,
-          "mode": "manuscrit",
+          "couche": "FAURE L.",
+          "mode": "texte",
           "zone": "identification",
-          "contexte": [
-            "manuscrit"
-          ],
+          "contexte": [],
           "pages": [
             0
           ]
@@ -329,7 +327,7 @@
             "manuscrit"
           ],
           "pages": [
-            3
+            4
           ]
         }
       ],
@@ -348,7 +346,7 @@
         {
           "valeur": "ROBIN Thomas",
           "texte": "ROBIN T.",
-          "mode": "manuscrit",
+          "mode": "texte",
           "zone": "identification",
           "nature": "voisin",
           "sem": "accompagnant",
@@ -359,12 +357,13 @@
         {
           "valeur": "ROYER Hélène",
           "texte": "ROYER H.",
-          "mode": "manuscrit",
+          "mode": "texte",
           "zone": "identification",
           "nature": "voisin",
           "sem": "contact_client",
           "pages": [
-            0
+            0,
+            2
           ]
         },
         {
@@ -375,7 +374,7 @@
           "nature": "voisin",
           "sem": "verificateur",
           "pages": [
-            3
+            4
           ]
         },
         {
@@ -386,7 +385,7 @@
           "nature": "voisin",
           "sem": "approbateur",
           "pages": [
-            3
+            4
           ]
         },
         {
@@ -397,6 +396,7 @@
           "nature": "voisin",
           "sem": "contact_client",
           "pages": [
+            0,
             2
           ]
         }
@@ -408,12 +408,10 @@
       "ecritures": [
         {
           "texte": "1er juin 2026",
-          "couche": null,
-          "mode": "manuscrit",
+          "couche": "1er juin 2026",
+          "mode": "texte",
           "zone": "identification",
-          "contexte": [
-            "manuscrit"
-          ],
+          "contexte": [],
           "pages": [
             0
           ]
@@ -427,7 +425,7 @@
         {
           "valeur": "2026-05-24",
           "texte": "24/05/2026",
-          "mode": "manuscrit",
+          "mode": "texte",
           "zone": "identification",
           "nature": "autre_date",
           "sem": "date_demande",
@@ -516,7 +514,7 @@
             "tableau_retenu"
           ],
           "pages": [
-            1
+            0
           ]
         }
       ],
@@ -550,7 +548,7 @@
           "nature": "consigne",
           "sem": "consigne_volume",
           "pages": [
-            1,
+            0,
             2
           ]
         },
@@ -574,7 +572,7 @@
           "nature": "essai",
           "sem": "essai_apres",
           "pages": [
-            1
+            0
           ]
         },
         {
@@ -585,7 +583,7 @@
           "nature": "essai",
           "sem": "essai_apres",
           "pages": [
-            1
+            0
           ]
         },
         {
@@ -596,7 +594,7 @@
           "nature": "essai",
           "sem": "essai_apres",
           "pages": [
-            1
+            0
           ]
         },
         {
@@ -837,7 +835,7 @@
           "nature": "voisin",
           "sem": "tarage",
           "pages": [
-            2
+            1
           ]
         },
         {
@@ -974,12 +972,12 @@
         {
           "valeur": "NON_CONFORME",
           "texte": "Hors tolérance",
-          "mode": "texte",
+          "mode": "manuscrit",
           "zone": "recit",
           "nature": "contredite",
           "sem": "statut",
           "pages": [
-            2
+            3
           ]
         },
         {
@@ -990,19 +988,17 @@
           "nature": "voisin",
           "sem": "statut_arrivee",
           "pages": [
-            2,
             3
           ]
         },
         {
           "valeur": "A_REVOIR",
           "texte": "À revoir",
-          "mode": "texte",
+          "mode": "manuscrit",
           "zone": "recit",
           "nature": "voisin",
           "sem": "statut_arrivee",
           "pages": [
-            2,
             3
           ]
         }
@@ -1032,9 +1028,9 @@
           "page": 0,
           "cadre": [
             48.0,
-            365.8,
+            295.2,
             278.0,
-            447.8
+            377.2
           ]
         }
       ]
@@ -1061,9 +1057,9 @@
           "page": 1,
           "cadre": [
             200.9,
-            304.7,
+            203.2,
             640.9,
-            524.7
+            423.2
           ]
         }
       ]
@@ -1074,28 +1070,17 @@
       "sem": "reference_rapport",
       "role": "verite",
       "texte": "ETA-2026-5799",
-      "couche": null,
+      "couche": "ETA-2026-5799",
       "valeur": "ETA-2026-5799",
       "nature": null,
-      "mode": "manuscrit",
+      "mode": "texte",
       "zone": "identification",
-      "contexte": [
-        "manuscrit"
-      ],
+      "contexte": [],
       "pages": [
-        0
+        0,
+        2
       ],
-      "cadres": [
-        {
-          "page": 0,
-          "cadre": [
-            301.6,
-            197.2,
-            377.2,
-            218.1
-          ]
-        }
-      ]
+      "cadres": []
     },
     {
       "id": 3,
@@ -1110,6 +1095,7 @@
       "zone": "recit",
       "contexte": [],
       "pages": [
+        0,
         2
       ],
       "cadres": []
@@ -1154,29 +1140,18 @@
       "sem": "modele",
       "role": "leurre",
       "texte": "GALINIS 120",
-      "couche": null,
+      "couche": "GALINIS 120",
       "valeur": "GALINIS 120",
       "nature": "contredite",
-      "mode": "manuscrit",
+      "mode": "texte",
       "zone": "identification",
       "contexte": [
-        "annule",
-        "manuscrit"
+        "annule"
       ],
       "pages": [
         0
       ],
-      "cadres": [
-        {
-          "page": 0,
-          "cadre": [
-            45.0,
-            160.8,
-            121.3,
-            182.4
-          ]
-        }
-      ]
+      "cadres": []
     },
     {
       "id": 7,
@@ -1199,10 +1174,10 @@
         {
           "page": 0,
           "cadre": [
-            341.9,
-            337.5,
-            500.0,
-            358.8
+            340.3,
+            266.6,
+            501.6,
+            288.2
           ]
         }
       ]
@@ -1229,9 +1204,9 @@
           "page": 0,
           "cadre": [
             48.0,
-            365.8,
+            295.2,
             278.0,
-            447.8
+            377.2
           ]
         }
       ]
@@ -1242,28 +1217,16 @@
       "sem": "technicien",
       "role": "verite",
       "texte": "FAURE L.",
-      "couche": null,
+      "couche": "FAURE L.",
       "valeur": "FAURE Loïc",
       "nature": null,
-      "mode": "manuscrit",
+      "mode": "texte",
       "zone": "identification",
-      "contexte": [
-        "manuscrit"
-      ],
+      "contexte": [],
       "pages": [
         0
       ],
-      "cadres": [
-        {
-          "page": 0,
-          "cadre": [
-            237.5,
-            125.6,
-            292.9,
-            146.1
-          ]
-        }
-      ]
+      "cadres": []
     },
     {
       "id": 10,
@@ -1280,16 +1243,16 @@
         "manuscrit"
       ],
       "pages": [
-        3
+        4
       ],
       "cadres": [
         {
-          "page": 3,
+          "page": 4,
           "cadre": [
             232.8,
-            248.7,
-            302.3,
-            264.9
+            65.3,
+            306.6,
+            84.1
           ]
         }
       ]
@@ -1300,28 +1263,16 @@
       "sem": "date_intervention",
       "role": "verite",
       "texte": "1er juin 2026",
-      "couche": null,
+      "couche": "1er juin 2026",
       "valeur": "2026-06-01",
       "nature": null,
-      "mode": "manuscrit",
+      "mode": "texte",
       "zone": "identification",
-      "contexte": [
-        "manuscrit"
-      ],
+      "contexte": [],
       "pages": [
         0
       ],
-      "cadres": [
-        {
-          "page": 0,
-          "cadre": [
-            45.0,
-            197.2,
-            114.5,
-            223.1
-          ]
-        }
-      ]
+      "cadres": []
     },
     {
       "id": 12,
@@ -1374,7 +1325,7 @@
         "tableau_retenu"
       ],
       "pages": [
-        1
+        0
       ],
       "cadres": []
     },
@@ -1475,18 +1426,29 @@
       "sem": "statut",
       "role": "leurre",
       "texte": "Hors tolérance",
-      "couche": "Hors tolérance",
+      "couche": null,
       "valeur": "NON_CONFORME",
       "nature": "contredite",
-      "mode": "texte",
+      "mode": "manuscrit",
       "zone": "recit",
       "contexte": [
-        "annule"
+        "annule",
+        "manuscrit"
       ],
       "pages": [
-        2
+        3
       ],
-      "cadres": []
+      "cadres": [
+        {
+          "page": 3,
+          "cadre": [
+            233.6,
+            75.0,
+            608.3,
+            298.2
+          ]
+        }
+      ]
     },
     {
       "id": 21,
@@ -1494,28 +1456,16 @@
       "sem": "inventaire",
       "role": "leurre",
       "texte": "INV-68840",
-      "couche": null,
+      "couche": "INV-68840",
       "valeur": "INV-68840",
       "nature": "voisin",
-      "mode": "manuscrit",
+      "mode": "texte",
       "zone": "identification",
-      "contexte": [
-        "manuscrit"
-      ],
+      "contexte": [],
       "pages": [
         0
       ],
-      "cadres": [
-        {
-          "page": 0,
-          "cadre": [
-            237.5,
-            90.6,
-            354.8,
-            107.6
-          ]
-        }
-      ]
+      "cadres": []
     },
     {
       "id": 22,
@@ -1523,28 +1473,16 @@
       "sem": "serie_moteur",
       "role": "leurre",
       "texte": "BRA 5953 5",
-      "couche": null,
+      "couche": "BRA 5953 5",
       "valeur": "BRA-5953-5",
       "nature": "voisin",
-      "mode": "manuscrit",
+      "mode": "texte",
       "zone": "identification",
-      "contexte": [
-        "manuscrit"
-      ],
+      "contexte": [],
       "pages": [
         0
       ],
-      "cadres": [
-        {
-          "page": 0,
-          "cadre": [
-            301.6,
-            237.8,
-            431.9,
-            254.8
-          ]
-        }
-      ]
+      "cadres": []
     },
     {
       "id": 23,
@@ -1552,28 +1490,16 @@
       "sem": "marque_moteur",
       "role": "leurre",
       "texte": "BRAARQUIN",
-      "couche": null,
+      "couche": "BRAARQUIN",
       "valeur": "BRAARQUIN",
       "nature": "voisin",
-      "mode": "manuscrit",
+      "mode": "texte",
       "zone": "identification",
-      "contexte": [
-        "manuscrit"
-      ],
+      "contexte": [],
       "pages": [
         0
       ],
-      "cadres": [
-        {
-          "page": 0,
-          "cadre": [
-            494.1,
-            272.0,
-            559.6,
-            291.8
-          ]
-        }
-      ]
+      "cadres": []
     },
     {
       "id": 24,
@@ -1581,28 +1507,16 @@
       "sem": "commande",
       "role": "leurre",
       "texte": "CDE-2026-2699",
-      "couche": null,
+      "couche": "CDE-2026-2699",
       "valeur": "CDE-2026-2699",
       "nature": "voisin",
-      "mode": "manuscrit",
+      "mode": "texte",
       "zone": "identification",
-      "contexte": [
-        "manuscrit"
-      ],
+      "contexte": [],
       "pages": [
         0
       ],
-      "cadres": [
-        {
-          "page": 0,
-          "cadre": [
-            45.0,
-            237.8,
-            125.3,
-            257.3
-          ]
-        }
-      ]
+      "cadres": []
     },
     {
       "id": 25,
@@ -1610,28 +1524,16 @@
       "sem": "siege",
       "role": "leurre",
       "texte": "Saint-Médard-sur-Ostre",
-      "couche": null,
+      "couche": "Saint-Médard-sur-Ostre",
       "valeur": "SMO-01",
       "nature": "voisin",
-      "mode": "manuscrit",
+      "mode": "texte",
       "zone": "identification",
-      "contexte": [
-        "manuscrit"
-      ],
+      "contexte": [],
       "pages": [
         0
       ],
-      "cadres": [
-        {
-          "page": 0,
-          "cadre": [
-            237.5,
-            160.8,
-            351.6,
-            181.3
-          ]
-        }
-      ]
+      "cadres": []
     },
     {
       "id": 26,
@@ -1639,28 +1541,16 @@
       "sem": "equipement_voisin",
       "role": "leurre",
       "texte": "VERMOS 250",
-      "couche": null,
+      "couche": "VERMOS 250",
       "valeur": "VERMOS 250",
       "nature": "voisin",
-      "mode": "manuscrit",
+      "mode": "texte",
       "zone": "identification",
-      "contexte": [
-        "manuscrit"
-      ],
+      "contexte": [],
       "pages": [
         0
       ],
-      "cadres": [
-        {
-          "page": 0,
-          "cadre": [
-            494.1,
-            160.8,
-            565.7,
-            182.1
-          ]
-        }
-      ]
+      "cadres": []
     },
     {
       "id": 27,
@@ -1668,28 +1558,16 @@
       "sem": "accompagnant",
       "role": "leurre",
       "texte": "ROBIN T.",
-      "couche": null,
+      "couche": "ROBIN T.",
       "valeur": "ROBIN Thomas",
       "nature": "voisin",
-      "mode": "manuscrit",
+      "mode": "texte",
       "zone": "identification",
-      "contexte": [
-        "manuscrit"
-      ],
+      "contexte": [],
       "pages": [
         0
       ],
-      "cadres": [
-        {
-          "page": 0,
-          "cadre": [
-            237.5,
-            272.0,
-            292.6,
-            291.5
-          ]
-        }
-      ]
+      "cadres": []
     },
     {
       "id": 28,
@@ -1697,28 +1575,17 @@
       "sem": "contact_client",
       "role": "leurre",
       "texte": "ROYER H.",
-      "couche": null,
+      "couche": "ROYER H.",
       "valeur": "ROYER Hélène",
       "nature": "voisin",
-      "mode": "manuscrit",
+      "mode": "texte",
       "zone": "identification",
-      "contexte": [
-        "manuscrit"
-      ],
+      "contexte": [],
       "pages": [
-        0
+        0,
+        2
       ],
-      "cadres": [
-        {
-          "page": 0,
-          "cadre": [
-            45.0,
-            306.6,
-            104.0,
-            328.5
-          ]
-        }
-      ]
+      "cadres": []
     },
     {
       "id": 29,
@@ -1726,28 +1593,16 @@
       "sem": "date_demande",
       "role": "leurre",
       "texte": "24/05/2026",
-      "couche": null,
+      "couche": "24/05/2026",
       "valeur": "2026-05-24",
       "nature": "autre_date",
-      "mode": "manuscrit",
+      "mode": "texte",
       "zone": "identification",
-      "contexte": [
-        "manuscrit"
-      ],
+      "contexte": [],
       "pages": [
         0
       ],
-      "cadres": [
-        {
-          "page": 0,
-          "cadre": [
-            494.1,
-            90.6,
-            553.9,
-            110.8
-          ]
-        }
-      ]
+      "cadres": []
     },
     {
       "id": 30,
@@ -1762,7 +1617,7 @@
       "zone": "reseau",
       "contexte": [],
       "pages": [
-        2
+        1
       ],
       "cadres": []
     },
@@ -1779,7 +1634,7 @@
       "zone": "reseau",
       "contexte": [],
       "pages": [
-        2
+        1
       ],
       "cadres": []
     },
@@ -1796,7 +1651,7 @@
       "zone": "reseau",
       "contexte": [],
       "pages": [
-        2
+        1
       ],
       "cadres": []
     },
@@ -1813,7 +1668,7 @@
       "zone": "caracteristiques",
       "contexte": [],
       "pages": [
-        1,
+        0,
         2
       ],
       "cadres": []
@@ -1888,7 +1743,7 @@
       "zone": "caracteristiques",
       "contexte": [],
       "pages": [
-        2
+        1
       ],
       "cadres": []
     },
@@ -1975,7 +1830,6 @@
       "zone": "conclusion",
       "contexte": [],
       "pages": [
-        2,
         3
       ],
       "cadres": []
@@ -2046,16 +1900,16 @@
         "manuscrit"
       ],
       "pages": [
-        3
+        4
       ],
       "cadres": [
         {
-          "page": 3,
+          "page": 4,
           "cadre": [
             232.8,
-            281.8,
-            277.8,
-            299.8
+            107.2,
+            279.2,
+            124.5
           ]
         }
       ]
@@ -2075,16 +1929,16 @@
         "manuscrit"
       ],
       "pages": [
-        3
+        4
       ],
       "cadres": [
         {
-          "page": 3,
+          "page": 4,
           "cadre": [
             232.8,
-            312.4,
-            313.1,
-            337.2
+            144.3,
+            312.3,
+            169.5
           ]
         }
       ]
@@ -2104,7 +1958,7 @@
         "essai"
       ],
       "pages": [
-        1
+        0
       ],
       "cadres": []
     },
@@ -2123,7 +1977,7 @@
         "essai"
       ],
       "pages": [
-        1
+        0
       ],
       "cadres": []
     },
@@ -2142,7 +1996,7 @@
         "essai"
       ],
       "pages": [
-        1
+        0
       ],
       "cadres": []
     },
@@ -2453,9 +2307,9 @@
           "page": 1,
           "cadre": [
             200.9,
-            304.7,
+            203.2,
             640.9,
-            524.7
+            423.2
           ]
         }
       ]
@@ -2482,9 +2336,9 @@
           "page": 1,
           "cadre": [
             200.9,
-            304.7,
+            203.2,
             640.9,
-            524.7
+            423.2
           ]
         }
       ]
@@ -2511,9 +2365,9 @@
           "page": 1,
           "cadre": [
             200.9,
-            304.7,
+            203.2,
             640.9,
-            524.7
+            423.2
           ]
         }
       ]
@@ -2567,6 +2421,7 @@
       "zone": "recit",
       "contexte": [],
       "pages": [
+        0,
         2
       ],
       "cadres": []
@@ -2594,17 +2449,28 @@
       "sem": "statut_arrivee",
       "role": "leurre",
       "texte": "À revoir",
-      "couche": "À revoir",
+      "couche": null,
       "valeur": "A_REVOIR",
       "nature": "voisin",
-      "mode": "texte",
+      "mode": "manuscrit",
       "zone": "recit",
-      "contexte": [],
+      "contexte": [
+        "manuscrit"
+      ],
       "pages": [
-        2,
         3
       ],
-      "cadres": []
+      "cadres": [
+        {
+          "page": 3,
+          "cadre": [
+            233.6,
+            75.0,
+            608.3,
+            298.2
+          ]
+        }
+      ]
     },
     {
       "id": 74,
@@ -2628,9 +2494,9 @@
           "page": 0,
           "cadre": [
             48.0,
-            365.8,
+            295.2,
             278.0,
-            447.8
+            377.2
           ]
         }
       ]
@@ -2651,8 +2517,9 @@
     "statut": "contradiction"
   },
   "manuscrit": [
+    "paragraphe_main",
     "note_correction",
-    "tableau_main",
     "noms_signatures"
-  ]
+  ],
+  "scan": "propre"
 }

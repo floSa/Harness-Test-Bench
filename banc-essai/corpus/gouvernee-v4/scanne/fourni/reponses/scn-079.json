@@ -1,0 +1,15 @@
+{
+  "numero_serie": "NEV-2542-9",
+  "adresse_automate": "010.038.031.098",
+  "reference_rapport": "REG-2026-6861",
+  "site": "VAA-01",
+  "constructeur": "NEVOTIK",
+  "modele": "NERANRA 300",
+  "technicien": "O'CONNOR Hannah",
+  "date_intervention": "2026-02-18",
+  "date_validation": "2026-03-05",
+  "volume_dose_l": 0.246,
+  "debit_l_h": 4860,
+  "pression_bar": 4.63,
+  "statut": "CONFORME"
+}

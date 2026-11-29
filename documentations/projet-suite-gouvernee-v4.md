@@ -1,6 +1,6 @@
 # Suite d'extraction gouvernée, version 4 : écarts et projet
 
-Statut : projet validé, ajusté par l'utilisateur (deux corpus, manuscrit localisé) ; trois documents d'exemple à valider avant la génération complète (section 8). La version 3 (générateur, notation, API, recettes) reste en place et n'est pas supprimée.
+Statut : projet validé, ajusté par l'utilisateur (deux corpus, manuscrit localisé, variabilité, scans dégradés rares) ; exemples validés, corpus complet généré et contrôlé (section 9). La version 3 (générateur, notation, API, recettes) reste en place et n'est pas supprimée.
 
 ## 1. Écarts entre les consignes et la version 3
 
@@ -91,15 +91,23 @@ Le manuscrit est localisé, jamais tout le document. Plan du corpus scanné :
 | Note de correction | 40 à 45 % | « Libellé : lire valeur » sous la valeur imprimée, qui est fausse |
 | Paragraphe écrit à la main | 40 à 45 % | section Observations, valeurs comprises |
 
-Chaque document scanné porte un ou deux de ces trois derniers éléments.
+Chaque document scanné porte un ou deux de ces trois derniers éléments, sauf 10 % des documents scannés, remplis presque entièrement à la main (grille, réseau, caractéristiques, mesures et essais, cadre de l'intervenant, validation, observations, noms des signataires).
+
+Qualité de numérisation, tirée au plan, en effectifs exacts par jeu :
+
+| Niveau | Part des documents scannés | Effets |
+|---|---|---|
+| propre | 70 % | rotation de 0,4° au plus, encre et grain très légers, JPEG de bonne qualité |
+| moyen | 26 % | rotation de 0,9° au plus, papier légèrement teinté, grain léger, encre un peu baveuse |
+| dégradé | 4 % (moins de 5 %, demande de l'utilisateur) | rotation de 1,6° au plus, papier jauni, grain marqué, encre baveuse, compression forte ; reste lisible |
 
 Sources : Augraphy, licence MIT ([PyPI](https://pypi.org/project/augraphy/), [article](https://arxiv.org/abs/2208.14558v2)) ; DiffusionPen ([arXiv 2409.06065](https://arxiv.org/abs/2409.06065)) ; One-DM ([arXiv 2409.04004](https://arxiv.org/abs/2409.04004)) ; DiffBrush ([arXiv 2508.03256](https://arxiv.org/html/2508.03256v1)) ; génération de formulaires synthétiques ([Dessurt, arXiv 2203.16618](https://arxiv.org/pdf/2203.16618)).
 
 ## 7. Ordre des travaux
 
 1. Validation de ce projet (fait, avec les ajustements des sections 5 et 6).
-2. Trois documents d'exemple avec leurs annotations ; validation.
-3. Génération complète (100 natifs, 100 scannés), contrôles, tests, empreintes.
+2. Trois documents d'exemple avec leurs annotations ; validation (fait).
+3. Génération complète (100 natifs, 100 scannés), contrôles, tests, empreintes (fait, section 9).
 4. Cahier des charges version 4, recettes et API par corpus, rapport par corpus, journal.
 
 ## 8. Exemples à valider
@@ -115,3 +123,27 @@ Dossier : `banc-essai/corpus/gouvernee-v4/exemples/` (PDF, `annotations/` avec c
 | Lieux de la bonne valeur | tableau 3, texte 3, les deux 1, contradiction 2, visuel 2 | tableau 2, texte 3, les deux 2, contradiction 2, visuel 2 | tableau 3, texte 2, les deux 2, contradiction 2, visuel 2 |
 
 Contrôles sur les trois : solution de référence à 100 % ; texte imprimé présent dans la couche texte (natif) ; aucune couche texte (scanné) ; aucune écriture à la main dans le natif ; chaque valeur en image dessinée et localisée ; deux générations identiques octet pour octet.
+
+## 9. Corpus complet et contrôles
+
+| Critère | Natif | Scanné |
+|---|---|---|
+| Documents (fourni, test, relance) | 40, 30, 30 | 40, 30, 30 |
+| Pages par document, moyenne (minimum, maximum) | 3,5 (3, 5) | 3,6 (3, 5) |
+| Mots imprimés par document | 610 à 827 | 456 à 815, plus le manuscrit |
+| Taille moyenne d'un PDF | 140 Ko | 900 Ko |
+| Remplis presque entièrement à la main | sans objet | 10 |
+| Scans propres, moyens, dégradés | sans objet | 70, 26, 4 |
+
+| Contrôle | Résultat |
+|---|---|
+| Solution de référence (ne lit jamais la valeur attendue) | 100 % des 2 600 valeurs |
+| Natif : texte imprimé présent dans la couche texte ; aucun manuscrit | 0 écart |
+| Scanné : aucune couche texte | 0 écart |
+| Chaque valeur juste en image ou manuscrite dessinée et localisée | 0 écart |
+| Relecture par OCR (Tesseract) des valeurs justes imprimées du corpus scanné | 1 022 sur 1 025 retrouvées ; les 3 autres vérifiées lisibles à l'œil (`gouvernee-v4/controle-lecture.md`) |
+| Relecture à l'œil des 299 valeurs justes manuscrites (hors paragraphe) | lisibles après corrections (même fichier) |
+| Reproductibilité | exemples régénérés identiques octet pour octet aux mêmes documents du corpus complet |
+
+Versionnés : jeux fournis des deux corpus (sans les annotations du scanné, régénérables), exemples, référentiels, bilan de lecture, empreintes (`gouvernee-v4/empreintes.sha256`). Jamais versionnés : `test-cache/` et `relance/`.
+

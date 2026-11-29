@@ -1,0 +1,15 @@
+{
+  "numero_serie": "OST-6985-6",
+  "adresse_automate": "172.016.036.056",
+  "reference_rapport": "DEP-2026-9862",
+  "site": "KER-02",
+  "constructeur": "OSTNET",
+  "modele": "NERNET 600",
+  "technicien": "BARBIER Inès",
+  "date_intervention": "2026-07-12",
+  "date_validation": "2026-07-17",
+  "volume_dose_l": 0.327,
+  "debit_l_h": 5580,
+  "pression_bar": 1.43,
+  "statut": "CONFORME"
+}

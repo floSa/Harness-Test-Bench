@@ -1,0 +1,15 @@
+{
+  "numero_serie": "PYR-1911-7",
+  "adresse_automate": "192.168.034.091",
+  "reference_rapport": "REG-2026-0119",
+  "site": "KER-02",
+  "constructeur": "PYRDOR",
+  "modele": "GALINIS 900",
+  "technicien": "O'CONNOR Liam",
+  "date_intervention": "2026-02-05",
+  "date_validation": "2026-02-11",
+  "volume_dose_l": 1.995,
+  "debit_l_h": 7860,
+  "pression_bar": 2.9,
+  "statut": "CONFORME"
+}

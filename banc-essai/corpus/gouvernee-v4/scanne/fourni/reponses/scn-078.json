@@ -1,0 +1,15 @@
+{
+  "numero_serie": "ZEN-4524-5",
+  "adresse_automate": null,
+  "reference_rapport": "DEP-2026-8308",
+  "site": "SSS-01",
+  "constructeur": "ZENINLOR",
+  "modele": "JUVNIS 900",
+  "technicien": "PRYCE Ethan",
+  "date_intervention": "2026-08-02",
+  "date_validation": "2026-08-05",
+  "volume_dose_l": 4.912,
+  "debit_l_h": 3360,
+  "pression_bar": 4.1,
+  "statut": "CONFORME"
+}

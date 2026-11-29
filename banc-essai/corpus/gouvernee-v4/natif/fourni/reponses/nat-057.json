@@ -1,0 +1,15 @@
+{
+  "numero_serie": "PYR-2069-3",
+  "adresse_automate": "010.005.045.046",
+  "reference_rapport": "DEP-2026-0667",
+  "site": "VDA-01",
+  "constructeur": "PYRDOR",
+  "modele": "KALIOVAN 900",
+  "technicien": "BARBIER Hugo",
+  "date_intervention": "2026-05-10",
+  "date_validation": null,
+  "volume_dose_l": 1.475,
+  "debit_l_h": 4440,
+  "pression_bar": 1.7,
+  "statut": "NON_CONFORME"
+}

@@ -1,0 +1,15 @@
+{
+  "numero_serie": "CAL-2884-5",
+  "adresse_automate": "172.016.049.022",
+  "reference_rapport": "VER-2026-1420",
+  "site": "SAV-02",
+  "constructeur": "CALAETIS",
+  "modele": "HELOMOS 250",
+  "technicien": "D'ALMEIDA Noémie",
+  "date_intervention": "2026-08-11",
+  "date_validation": "2026-08-16",
+  "volume_dose_l": 0.765,
+  "debit_l_h": 3060,
+  "pression_bar": 2.0,
+  "statut": "CONFORME"
+}

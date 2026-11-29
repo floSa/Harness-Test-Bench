@@ -1,0 +1,53 @@
+"""Suite d'extraction gouvernée, version 4 : plan des deux corpus et jeux fournis (natif et scanné).
+La couche texte des PDF (présente en natif, absente en scanné) est contrôlée par gv4_generer.py."""
+import json
+import sys
+from collections import Counter
+
+from conftest import EVAL
+
+CORPUS = EVAL.parent / "corpus"
+V4 = CORPUS / "gouvernee-v4"
+sys.path.insert(0, str(CORPUS))
+
+import gv4_plan  # noqa: E402
+import gv_plan  # noqa: E402
+import gv_resoudre  # noqa: E402
+
+DOCS = gv4_plan.planifier4()[0]
+
+
+def test_plan_deux_corpus():
+    assert Counter(d["support"] for d in DOCS) == {"natif": 100, "scanne": 100}
+    assert gv_plan.controler(DOCS) == []
+    for d in DOCS:
+        exclus = gv_plan.EXCLUS_SUPPORT[d["support"]]
+        assert not exclus & {t for ps in d["pieges"].values() for t, _ in ps}, d["id"]
+        if d["support"] == "natif":
+            assert d["manuscrit"] == [] and d["scan"] is None
+    scannes = [d for d in DOCS if d["support"] == "scanne"]
+    assert sum(d["scan"] == "degrade" for d in scannes) < 0.05 * len(scannes)
+
+
+def test_plan_lieux():
+    for s in gv4_plan.CORPUS:
+        for jeu in gv_plan.JEUX:
+            c = Counter(l for d in DOCS if d["support"] == s and d["jeu"] == jeu for l in d["lieux"].values())
+            n = sum(c.values())
+            for lieu, part in gv4_plan.LIEUX.items():
+                assert abs(c[lieu] - part * n) <= 1, (s, jeu, lieu)
+
+
+def test_jeux_fournis():
+    refs = gv_resoudre.charger_refs(V4)
+    for s in ("natif", "scanne"):
+        d = V4 / s / "fourni"
+        fichiers = sorted((d / "verite").glob("*.json"))
+        assert len(fichiers) == 40
+        for f in fichiers:
+            v = json.loads(f.read_text())
+            attendu = json.loads((d / "reponses" / f.name).read_text())
+            assert gv_resoudre.resoudre(v, refs) == attendu, v["id"]
+            assert (d / f"{v['id']}.pdf").exists()
+            modes = {o["mode"] for o in v["occurrences"]}
+            assert v["support"] == s and (s == "scanne" or "manuscrit" not in modes), v["id"]
