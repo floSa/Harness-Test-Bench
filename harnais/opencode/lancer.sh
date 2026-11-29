@@ -8,6 +8,8 @@
 # d'erreur = journaux d'OpenCode. Ensuite, export de la session dans $HOME/opencode-sessions/.
 set -euo pipefail
 ICI="$(cd "$(dirname "$0")" && pwd)"
+# ripgrep posé par installer.sh : OpenCode prend le « rg » du PATH avant de le télécharger.
+export PATH="$ICI/installe:$PATH"
 "$ICI/configurer.sh" >&2
 set +e
 "$ICI/installe/opencode" run --format json --print-logs --log-level INFO --auto "$@"
