@@ -15,9 +15,7 @@ banc-essai/cage/lancer.sh pi <recette> [--essai NOM] [--duree SECONDES] [--messa
 | Recette | Tâche | Ordre de grandeur pour Pi | Préalable |
 |---|---|---|---|
 | `jouet` | corriger un petit paquet Python, noté par des tests cachés ; sert à vérifier le harnais | `pi-jouet-1` : 23 s, 11 appels, 0,0013 $ | aucun |
-| `sans-aide` | extraction dans les rapports d'intervention fictifs, une définition d'une ligne par clé | aucun essai de Pi | aucun |
-| `avec-aide` | même tâche, avec l'ontologie des clés | `c1-04-pi-avec-aide` : 27 min, 365 appels, 0,27 $ | aucun |
-| `dossiers` | recoupement de pièces par équipement (tâche 2) | aucun essai de Pi | aucun |
+| `<corpus>-<consignes>-<programme>` | extraction gouvernée (corpus natif, scanné ou mixte ; format écrit ou par l'exemple ; programme libre ou sans modèle) | aucun essai de Pi sur le corpus actuel ; campagne 1 (recette `avec-aide`, archivée) : 27 min, 365 appels, 0,27 $ | aucun |
 | `goldset` | extraction dans le goldset importé | aucun essai terminé de Pi au 27/11/2026 | goldset importé, schéma validé, consignes générées ([`banc-essai/documentation/goldset.md`](../../../banc-essai/documentation/goldset.md)) |
 
 Chiffres tirés de [`banc-essai/resultats/pi-jouet-1/rapport.md`](../../../banc-essai/resultats/pi-jouet-1/rapport.md) et [`banc-essai/resultats/c1-04-pi-avec-aide/rapport.md`](../../../banc-essai/resultats/c1-04-pi-avec-aide/rapport.md) ; les autres recettes n'ont pas encore été essayées avec Pi.
@@ -32,7 +30,7 @@ Exemples :
 
 ```bash
 banc-essai/cage/lancer.sh pi jouet
-banc-essai/cage/lancer.sh pi avec-aide --essai c3-pi-avec-aide
+banc-essai/cage/lancer.sh pi mixte-par-exemple-libre --essai c3-pi-mixte
 ```
 
 Un essai long se lance détaché du terminal, pour survivre à sa fermeture :

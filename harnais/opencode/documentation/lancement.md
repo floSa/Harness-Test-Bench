@@ -13,9 +13,7 @@ banc-essai/cage/lancer.sh opencode <recette> [--essai NOM] [--duree SECONDES] [-
 | Recette | Tâche | Durée et coût relevés avec OpenCode | Preuve |
 |---|---|---|---|
 | `jouet` | correction d'un petit paquet Python, notée par des cas cachés ; sert à vérifier une installation | 20 à 30 s, 11 à 12 appels, 0,0012 à 0,0013 $ | `banc-essai/resultats/opencode-jouet-{1,2,3}/essai.json` |
-| `sans-aide` | extraction de 15 valeurs dans des rapports d'intervention en PDF, consignes sans indication de méthode | 24 min, 286 appels, 0,31 $ | `banc-essai/resultats/c1-01-opencode-sans-aide/essai.json` |
-| `avec-aide` | même tâche, consignes avec indications de méthode | | aucun essai d'OpenCode |
-| `dossiers` | recoupement de pièces par équipement (rapports jumeaux, annulés, rectifiés) | 62 min, 691 appels, 0,87 $ | `banc-essai/resultats/c2-01-opencode-dossiers/essai.json` |
+| `<corpus>-<consignes>-<programme>` | extraction gouvernée de 13 valeurs (corpus natif, scanné ou mixte ; format écrit ou par l'exemple ; programme libre ou sans modèle) ; campagnes 1 et 2 (recettes archivées) : `sans-aide` 24 min, 286 appels, 0,31 $ ; `dossiers` 62 min, 691 appels, 0,87 $ | | aucun essai d'OpenCode sur le corpus actuel ; anciens essais : `banc-essai/resultats/c1-01-opencode-sans-aide/`, `c2-01-opencode-dossiers/` |
 | `goldset` | extraction dans le goldset importé ; résultats dans `banc-essai/resultats-goldset/` (hors git) | | aucun essai d'OpenCode ; préparation : [goldset.md](../../../banc-essai/documentation/goldset.md) |
 
 | Option | Effet | Défaut |
@@ -27,7 +25,7 @@ banc-essai/cage/lancer.sh opencode <recette> [--essai NOM] [--duree SECONDES] [-
 Un essai long se lance détaché du terminal ([lancer-un-essai.md](../../../banc-essai/documentation/lancer-un-essai.md), section 2) :
 
 ```bash
-setsid nohup banc-essai/cage/lancer.sh opencode dossiers --essai essai-01 > ~/banc-espaces/essai-01.log 2>&1 < /dev/null &
+setsid nohup banc-essai/cage/lancer.sh opencode mixte-par-exemple-libre --essai essai-01 > ~/banc-espaces/essai-01.log 2>&1 < /dev/null &
 ```
 
 ## 2. Ce qui se passe

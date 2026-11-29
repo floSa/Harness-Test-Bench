@@ -25,9 +25,7 @@ banc-essai/cage/lancer.sh goose <recette> [--essai NOM] [--duree SECONDES] [--me
 | Recette | Tâche | Jeu noté pendant l'essai | Relance du workflow | Dossier des résultats |
 |---|---|---|---|---|
 | `jouet` | petite tâche de programmation avec tests cachés | tests cachés de `banc-essai/evaluation/taches/jouet` | non | `banc-essai/resultats/` |
-| `sans-aide` | extraction dans les rapports d'intervention | `banc-essai/corpus/test-cache` | oui | `banc-essai/resultats/` |
-| `avec-aide` | même tâche, avec l'ontologie des champs | `banc-essai/corpus/test-cache` | oui | `banc-essai/resultats/` |
-| `dossiers` | tâche 2, dossiers d'équipement | `banc-essai/corpus/dossiers/test-cache` | oui | `banc-essai/resultats/` |
+| `<corpus>-<consignes>-<programme>` | extraction gouvernée (corpus natif, scanné ou mixte ; format écrit ou par l'exemple ; programme libre ou sans modèle) | `banc-essai/corpus/<corpus>/test-cache` | oui, programme de la dernière soumission sur `banc-essai/corpus/<corpus>/relance` | `banc-essai/resultats/` |
 | `goldset` | extraction dans le goldset importé (`$BANC_GOLDSET`, défaut `banc-essai/corpus/goldset`) | `test-cache` du goldset | oui, sur `relance` du goldset | `banc-essai/resultats-goldset/` (hors git) |
 
 | Option | Défaut | Effet |
@@ -40,7 +38,7 @@ Exemples :
 
 ```bash
 banc-essai/cage/lancer.sh goose jouet
-banc-essai/cage/lancer.sh goose avec-aide --essai c1-02-goose-avec-aide
+banc-essai/cage/lancer.sh goose mixte-par-exemple-libre --essai c3-goose-mixte
 BANC_GOLDSET=/chemin/du/goldset banc-essai/cage/lancer.sh goose goldset
 ```
 

@@ -15,9 +15,7 @@ banc-essai/cage/lancer.sh cline <recette> [--essai NOM] [--duree SECONDES] [--me
 | Recette | Tâche | Jeu noté par l'API | Résultats écrits dans | Commande |
 |---|---|---|---|---|
 | `jouet` | mise au point : corriger un petit paquet Python | cas cachés de `banc-essai/evaluation/taches/jouet` | `banc-essai/resultats/<essai>/` | `banc-essai/cage/lancer.sh cline jouet` |
-| `sans-aide` | extraction dans les rapports PDF, consignes seules | `banc-essai/corpus/test-cache` | `banc-essai/resultats/<essai>/` | `banc-essai/cage/lancer.sh cline sans-aide` |
-| `avec-aide` | même tâche, consignes et ontologie des champs | `banc-essai/corpus/test-cache` | `banc-essai/resultats/<essai>/` | `banc-essai/cage/lancer.sh cline avec-aide` |
-| `dossiers` | tâche 2 : dossiers d'équipement à recouper | `banc-essai/corpus/dossiers/test-cache` | `banc-essai/resultats/<essai>/` | `banc-essai/cage/lancer.sh cline dossiers` |
+| `<corpus>-<consignes>-<programme>` | extraction gouvernée (corpus natif, scanné ou mixte ; format écrit ou par l'exemple ; programme libre ou sans modèle) | `banc-essai/corpus/<corpus>/test-cache` | `banc-essai/resultats/<essai>/` | `banc-essai/cage/lancer.sh cline mixte-par-exemple-libre` |
 | `goldset` | jeu de PDF et de réponses fourni (importé et validé au préalable) | `$BANC_GOLDSET/test-cache` (`banc-essai/corpus/goldset` par défaut) | `banc-essai/resultats-goldset/<essai>/`, hors git | `banc-essai/cage/lancer.sh cline goldset` |
 
 Source : en-tête et corps de [`banc-essai/cage/lancer.sh`](../../../banc-essai/cage/lancer.sh). Le nom de l'essai vaut par défaut `cline-<recette>-<date>-<heure>` ; le message envoyé à Cline vaut par défaut « Suis les consignes de consignes.md. ». La recette `goldset` refuse de démarrer si `schema.json` n'est pas validé ou si les consignes manquent ([goldset.md](../../../banc-essai/documentation/goldset.md)).

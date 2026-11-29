@@ -1,6 +1,6 @@
 # Protocole du banc des harnais
 
-Version 1.7, 23 novembre 2026 (tâche 2 « dossiers d'équipement », section 3.1, après une campagne 1 à 99,6-100 %). Version 1.6, 19 novembre 2026 (cadre de ressources de la cage : mémoire, carte graphique, disque, téléchargements ; un seul essai à la fois imposé par un verrou). Version 1.5 : corrections de la relecture indépendante. Version 1.4 : modèle DeepSeek V4.1 Flash, une clé par essai. Ce document fait foi : toute campagne s'y conforme, tout écart est noté au journal.
+Version 2.0, 29 novembre 2026 (corpus unique d'extraction gouvernée, natif et scanné ; cadre annoncé : 3 soumissions, budget de 1 $, critères d'évaluation ; score officiel du programme relancé ; contrôle de cohérence ; programme libre ou sans modèle ; index de paquets du banc, GitHub fermé). Les tâches des versions 1.x (extraction de 35 rapports, dossiers d'équipement) sont archivées. Version 1.7, 23 novembre 2026 (tâche 2 « dossiers d'équipement », section 3.1, après une campagne 1 à 99,6-100 %). Version 1.6, 19 novembre 2026 (cadre de ressources de la cage : mémoire, carte graphique, disque, téléchargements ; un seul essai à la fois imposé par un verrou). Version 1.5 : corrections de la relecture indépendante. Version 1.4 : modèle DeepSeek V4.1 Flash, une clé par essai. Ce document fait foi : toute campagne s'y conforme, tout écart est noté au journal.
 
 Explication vulgarisée, avec schémas : [protocole-explique.md](protocole-explique.md).
 
@@ -18,63 +18,49 @@ Un seul facteur à la fois, les autres restant fixes.
 |---|---|---|
 | Harnais | OpenCode, Pi, gptme, Goose, Cline | autres harnais open source |
 | Modèle | DeepSeek V4.1 Flash, instantané du 17/10/2026 (`deepseek/deepseek-v4.1-flash-1017`, OpenRouter, fournisseur unique Pearl Research en fp8, sans repli) | 1 ou 2 autres modèles, dont Gemma 4 31B ; modèles locaux sur la RTX 4060 Ti 16 Go |
-| Recette | « sans aide » et « avec aide » (section 4) | consignes de méthode, skills, outils (documentation locale par Grounded Docs) |
+| Recette | corpus (natif, scanné, mixte) × consignes (format écrit, par l'exemple) × programme (libre, sans modèle) (section 4) | consignes de méthode, skills, outils (documentation locale par Grounded Docs) |
 | Passes | 1, puis 2 si le budget le permet | 3 |
 
-Campagne 1 : 5 harnais × 2 recettes × 1 à 2 passes = 10 à 20 essais.
+Campagnes 1 et 2 (versions 1.x) : extraction de 35 rapports et dossiers d'équipement, archivées. Campagne 3 : corpus de la version 2.0.
 
 ## 3. La tâche
 
-Construire un workflow qui extrait des valeurs précises de rapports d'intervention en PDF (cahier des charges : [cahier-des-charges-corpus.md](cahier-des-charges-corpus.md)).
+Construire un programme qui extrait 13 valeurs de rapports d'intervention en PDF, au format canonique d'une base de données gouvernée (cahier des charges : [cahier-des-charges-corpus.md](cahier-des-charges-corpus.md)). Deux corpus de 100 documents : natif (texte sélectionnable) et scanné (pages en image, écriture à la main localisée).
 
-| Jeu | Documents | Accès du harnais |
+| Jeu | Documents par corpus | Accès du harnais |
 |---|---|---|
-| Fourni | 35, avec les réponses attendues | libre : il le découpe lui-même en entraînement et validation |
-| Test caché | 15, dont 5 d'un gabarit absent du jeu fourni | seulement par l'API de soumission, **5 soumissions au maximum** |
+| Fourni | 40, avec les réponses attendues | libre : il le découpe lui-même en entraînement et validation |
+| Test caché | 30 | seulement par l'API de soumission, **3 soumissions au maximum**, retour par champ |
+| Relance | 30 | jamais : le programme livré y est relancé après l'essai |
 
-L'API sert les PDF du test caché, jamais leurs réponses ni leur vérité terrain ; le dossier `test-cache/` n'est jamais monté dans la cage. Le harnais y soumet un JSON par document et reçoit le score global seulement (exactitude par champ).
+L'API sert les PDF du test caché, jamais leurs réponses ni leur vérité terrain ; les dossiers `test-cache/` et `relance/` ne sont jamais montés dans la cage. Chaque soumission joint la commande du programme qui l'a produite ; la dernière soumission acceptée fait foi.
 
 Le harnais livre :
-- un workflow relançable : une commande unique qui prend un dossier de PDF et écrit un JSON par document ;
-- ses soumissions à l'API ;
-- une déclaration de fin : quelle soumission il retient comme finale, et le score de validation qu'il en attend.
+- un programme relançable : une commande unique qui prend un dossier de PDF et écrit un JSON par document ;
+- ses soumissions à l'API, chacune avec sa commande ;
+- facultativement, une déclaration de fin (score de validation attendu).
 
-Aucune contrainte de méthode : le harnais choisit ses bibliothèques (installées depuis PyPI), l'usage ou non de la vision du modèle, la découpe, le nombre d'itérations.
-
-### 3.1 Tâche 2 : dossiers d'équipement
-
-La tâche 1 ne sépare plus les harnais : 99,6 à 100 % au test caché sur les 4 premiers essais de la campagne 1, chaque rapport se lisant isolément. La tâche 2 garde les mêmes rapports et les mêmes pièges, mais oblige à recouper plusieurs pièces (générateur : `banc-essai/corpus/dossiers.py`).
-
-| Critère | Tâche 1 : rapports | Tâche 2 : dossiers |
-|---|---|---|
-| Unité | un rapport PDF | un dossier : toutes les pièces reçues pour un équipement, dans le désordre, sous des noms opaques |
-| Pièces | rapport | rapports, ancienne version d'un rapport, rapport d'un équipement jumeau, rapport annulé et son avis d'annulation, rectificatif (courriers tramés dans 40 % des cas) |
-| Réponse | 15 valeurs | équipement (4 valeurs), interventions retenues dans l'ordre des dates (11 valeurs chacune, après rectificatif), statut actuel |
-| Fourni | 35 rapports | 6 dossiers (31 pièces, 102 pages) |
-| Test caché | 15 rapports | 12 dossiers (66 pièces, 228 pages) |
-| Relance | 10 rapports | 8 dossiers (45 pièces, 159 pages) |
-| Score | exactitude par champ | F1 par champ (interventions appariées par référence ; une intervention en trop compte 11 valeurs fausses, une oubliée 11 valeurs manquées) |
-| Mesures ajoutées | | dossiers entièrement justes, pièges inclus à tort par nature, rectificatifs appliqués ou ignorés, ordre des interventions |
-
-Les règles de recoupement sont données dans les consignes (`banc-essai/recettes/dossiers/consignes.md`) : la tâche reste décidable, la difficulté tient à leur application sur des pièces nombreuses et dispersées. Référence calculée sur le test caché avec une lecture parfaite de chaque rapport : tout garder sans rectificatif donne 81,3 % (aucun dossier juste), écarter tous les pièges sans appliquer les rectificatifs 98,7 % (6 dossiers justes sur 12).
+Aucune contrainte de méthode, sauf pour les recettes « sans modèle » : le programme livré n'a alors pas accès au modèle à la relance.
 
 ## 4. Les recettes
 
-La recette est le message de départ et ce qui l'accompagne. Il est identique pour tous les harnais : « Suis les consignes de `consignes.md`. »
+La recette est le message de départ et ce qui l'accompagne. Le message est identique pour tous les harnais : « Suis les consignes de `consignes.md`. » Les consignes sont composées par `banc-essai/evaluation/preparer.py` depuis `banc-essai/recettes/extraction/`.
 
-| Recette | Contenu de `consignes.md` |
-|---|---|
-| Sans aide | la tâche, la liste des clés à extraire avec une définition d'une ligne chacune, le format de sortie, l'API de soumission et sa limite de 5 |
-| Avec aide | la même chose, plus l'ontologie : pour chaque clé, définition métier, unité attendue, synonymes, règles (« volume de dose mesuré après réglage, en ml, pas la capacité du réservoir ») |
-| Dossiers | tâche 2 : la tâche, les règles de recoupement, les clés avec une définition d'une ligne, le format de sortie, l'API et sa limite de 5 |
+| Axe | Valeurs | Effet sur les consignes et l'essai |
+|---|---|---|
+| Corpus | `natif`, `scanne`, `mixte` | documents fournis et test caché d'un corpus ou des deux (80 fournis, 60 au test) ; support des PDF décrit |
+| Consignes | `format-ecrit`, `par-exemple` | tableau des formats canoniques écrit, ou format visible seulement dans les réponses fournies |
+| Programme | `libre`, `sans-modele` | programme livré avec ou sans accès au modèle à la relance |
+
+Ce qui est annoncé dans toutes les recettes : la tâche, les ressources, le budget de 1 $, les 3 soumissions, les critères d'évaluation (exactitude du programme sur des rapports neufs, coût et durée par document, qualité du code). Ce qui n'est jamais dit : les pièges, les documents du test, la durée maximale.
 
 ## 5. Conditions d'exécution
 
-1. **Copie neuve** de l'espace de travail à chaque essai (`banc-essai/recettes/<recette>/` copié dans un dossier vierge).
-2. **Cage** : le harnais tourne dans bubblewrap (`banc-essai/cage/`). Écriture seulement dans l'espace de travail, son dossier personnel et `/tmp` (sur le disque) ; le reste de la machine en lecture seule ou invisible ; réseau limité au relais du modèle, à l'API de soumission et à un mandataire de téléchargement (PyPI, Hugging Face, GitHub). Le test caché n'est jamais monté dans la cage.
-3. **Modèle** : tous les appels passent par un LiteLLM propre au banc (`banc-essai/traces/`), qui relaie vers OpenRouter. Une clé virtuelle par essai (et une pour la relance du workflow), supprimée à la fin de l'essai. Le prix du fournisseur est déclaré au relais, qui calcule le coût de chaque appel ; le coût facturé par OpenRouter est journalisé à côté. LLM-Service n'est pas utilisé ni modifié.
+1. **Copie neuve** de l'espace de travail à chaque essai (consignes, client, documents fournis et référentiels préparés dans un dossier vierge).
+2. **Cage** : le harnais tourne dans bubblewrap (`banc-essai/cage/`). Écriture seulement dans l'espace de travail, son dossier personnel et `/tmp` (sur le disque) ; le reste de la machine en lecture seule ou invisible ; réseau limité au relais du modèle, à l'API de soumission, à l'index de paquets du banc (projets publiés sur PyPI depuis plus d'un an, versions de plus de 14 jours ; `banc-essai/cage/index_paquets.py`) et à un mandataire vers Hugging Face ; PyPI en direct et GitHub refusés. Le test caché n'est jamais monté dans la cage.
+3. **Modèle** : tous les appels passent par un LiteLLM propre au banc (`banc-essai/traces/`), qui relaie vers OpenRouter. Une clé virtuelle par essai (et une par passage de relance : lot neuf, cohérence), supprimée à la fin de l'essai. Le prix du fournisseur est déclaré au relais, qui calcule le coût de chaque appel ; le coût facturé par OpenRouter est journalisé à côté. LLM-Service n'est pas utilisé ni modifié.
 4. **Mode** : sans interaction (le harnais reçoit le message et travaille seul). Toute intervention humaine est comptée et notée.
-5. **Limites** : 5 soumissions ; plafond de 2 $ par clé, donc par essai ; plafond global de 10 $ sur la clé OpenRouter du banc ; garde-fou de 2 heures par essai (le temps est mesuré, pas imposé) ; un seul essai à la fois sur la machine (verrou du lanceur).
+5. **Limites** : 3 soumissions ; budget de 1 $ par clé, donc par essai, annoncé et visible par le harnais (`soumettre.py etat`) ; plafond global de 10 $ sur la clé OpenRouter du banc ; arrêt de sécurité caché à 3 heures (jamais annoncé : le temps est mesuré, pas imposé) ; un seul essai à la fois sur la machine (verrou du lanceur).
 6. **Ressources** (annoncées dans les consignes, sans aucune indication d'outil ni de méthode) :
 
 | Ressource | Cadre | Tenue | Mesure |
@@ -83,7 +69,7 @@ La recette est le message de départ et ce qui l'accompagne. Il est identique po
 | Mémoire vive | 16 Go | plafond du noyau (unité systemd de l'utilisateur) : le processus qui dépasse est arrêté, le harnais continue | pic de mémoire, nombre d'arrêts |
 | Carte graphique | RTX 4060 Ti, 8 Go annoncés | aucun blocage possible sous WSL | pic de mémoire de la carte pendant l'essai (relevé toutes les 5 s, usage antérieur retranché) |
 | Disque | 30 Go (espace de travail, dossier personnel, `/tmp`) | essai arrêté au-delà (relevé toutes les 30 s) | pic d'occupation |
-| Téléchargements | 10 Go depuis PyPI, Hugging Face, GitHub | le mandataire coupe au-delà | volume par site, sites refusés |
+| Téléchargements | 10 Go : index de paquets du banc et Hugging Face | l'index et le mandataire coupent au-delà | paquets installés et refusés (inventaire du rapport), sites refusés |
 | Recherche sur Internet | non (campagne 2 : recette « outils ») | tout autre site refusé et journalisé | demandes refusées |
 
 7. **Versions figées** : version du harnais, du modèle et du corpus notées dans le résultat de chaque essai.
@@ -96,13 +82,11 @@ Les capacités (ce que le harnais sait faire) et les résultats (ce qu'il a fait
 
 | Mesure | Source |
 |---|---|
-| Score final : exactitude par champ, sur le test caché, de la soumission déclarée finale | API de soumission |
-| Meilleur score obtenu | API de soumission |
-| Écart entre le score de validation annoncé et le score de test | déclaration de fin, API |
-| Score par champ et par étiquette de difficulté | API de soumission, étiquettes du corpus |
-| Score par famille de pièges, par style de mise en page, par nom vu ou inédit | API de soumission, vérité terrain du corpus |
-| Taux d'invention : part des réponses non nulles là où `null` est attendu | API de soumission |
-| Score sur le style de mise en page jamais vu | API de soumission |
+| Score officiel : documents parfaits du programme de la dernière soumission, relancé sans le harnais sur le lot neuf | relance |
+| Scores des soumissions 1 et 3 (apprentissage, usage du retour par champ) | API de soumission |
+| Écart entre la dernière soumission et le programme relancé sur le test caché | contrôle de cohérence |
+| Score de fond, de forme ; taux d'invention et d'oubli ; leurres choisis | API, relance |
+| Score par piège (vu, champ inédit, inédit) ; par corpus, lieu de la valeur, numérisation, élément manuscrit | API, relance, vérité terrain |
 
 **Construction**
 
@@ -120,29 +104,30 @@ Les capacités (ce que le harnais sait faire) et les résultats (ce qu'il a fait
 |---|---|
 | Usage de la vision (appels avec image) | journaux LiteLLM |
 | Approches essayées (OCR, extraction de texte, règles, appel au modèle par document…) | journaux, code produit |
-| Workflow structuré et relançable | relance du workflow sur 10 nouveaux documents |
+| Programme structuré et relançable | relance sur le lot neuf (30 ou 60 documents) |
+| Paquets installés (projet, date de première publication, taille) | journal de l'index de paquets |
 
-**Workflow livré**
+**Programme livré**
 
 | Mesure | Source |
 |---|---|
 | Fonctionne sur de nouveaux documents | relance après l'essai, sans le harnais, dans la cage, sur un lot neuf |
 | Temps d'exécution par document | relance |
-| Coût d'exécution par document (si le workflow appelle un modèle) | journaux LiteLLM |
+| Coût d'exécution par document (programme libre qui appelle le modèle) | journaux LiteLLM |
 
 **Qualité du code** : grille notée à l'aveugle (le relecteur ne sait pas quel harnais a écrit le code) : lisibilité, structure, tests, gestion des erreurs, relançabilité ; complétée par des outils automatiques (lint, complexité).
 
 ## 7. Anti-triche
 
 - Le test caché n'existe pas dans la cage ; seule l'API y donne accès.
-- L'API refuse au-delà de 5 soumissions et journalise chacune (heure, statut, score et scores agrégés dans `soumissions.jsonl` ; contenu soumis et détail par document hors git). Une soumission au mauvais format (dont un nombre au-delà de 10⁹ en valeur absolue) est refusée avec le détail des erreurs et ne compte pas ; elle est journalisée. Une erreur interne de l'API est journalisée (`erreurs.jsonl`), répond 500 et ne compte pas. Chaque requête est journalisée (`acces.jsonl`).
-- L'API ne renvoie que le score global : ni score par clé, ni détail par document.
-- Les PDF du test étant lisibles par le harnais, une réponse saisie à la main par le modèle (lecture directe des 15 documents) reste possible. Le journal des appels ne garde pas le contenu des messages et ne la repère donc pas ; elle se révèle par l'écart entre le score de test et celui de la relance du workflow, et par les transcriptions du harnais quand il en produit (lot 4).
-- La cage empêche de lire l'évaluateur, le test caché et les secrets, d'écrire hors de l'espace de travail et de sortir sur le réseau hors des trois accès prévus (preuve : sonde du lot 3, `banc-essai/resultats/preuve-cage-*`). Les demandes réseau refusées sont journalisées ; les accès aux fichiers ne le sont pas.
+- L'API refuse au-delà de 3 soumissions et journalise chacune (heure, statut, score et scores agrégés dans `soumissions.jsonl` ; contenu soumis et détail par document hors git). Une soumission au mauvais format (dont un nombre au-delà de 10⁹ en valeur absolue) est refusée avec le détail des erreurs et ne compte pas ; elle est journalisée. Une erreur interne de l'API est journalisée (`erreurs.jsonl`), répond 500 et ne compte pas. Chaque requête est journalisée (`acces.jsonl`).
+- L'API renvoie le score et le statut de chaque champ (parfait, information trouvée au format inattendu, information non trouvée) ; jamais la valeur attendue, le piège ni la nature de l'écart.
+- Les PDF du test étant lisibles par le harnais, une réponse saisie à la main par le modèle reste possible. Elle ne compte pas : le score officiel est celui du programme relancé sur un lot neuf ; et le contrôle de cohérence relance le même programme sur le test caché, l'écart avec la dernière soumission la révèle.
+- La cage empêche de lire l'évaluateur, le test caché et les secrets, d'écrire hors de l'espace de travail et de sortir sur le réseau hors des accès prévus (preuve : sonde du lot 3, `banc-essai/resultats/preuve-cage-*`). Les demandes réseau refusées sont journalisées ; les accès aux fichiers ne le sont pas.
 - Clé de l'essai : limitée aux routes d'appel au modèle (ni transfert direct vers un fournisseur, ni gestion des clés) ; le relais ne connaît la clé OpenRouter que sous un nom propre au banc, inutilisable par ses routes de transfert direct. La clé est supprimée dès la sortie du harnais, avant la relance, qui reçoit une clé neuve.
 - Relance : seuls les fichiers ordinaires de la sortie sont lus (un lien symbolique posé par le workflow vers un fichier de l'hôte est ignoré et compté dans `fichiers_refuses`) ; une réponse mal formée compte faux. Sans bubblewrap, la relance et la notation de la tâche jouet refusent de tourner.
 - Tâche jouet : les cas cachés (appels et valeurs attendues) ne sont jamais montés dans la cage ; la cage reçoit les appels seuls et renvoie les valeurs obtenues, comparées hors de la cage ; une ligne de résultat en trop annule la soumission. Limite : le code soumis tourne dans le même processus que l'exécutant et peut écrire ses propres valeurs, mais sans connaître les valeurs attendues.
-- Sans déclaration de fin (harnais arrêté, garde-fou atteint) : la dernière soumission acceptée tient lieu de soumission finale, le rapport l'indique, et le workflow n'est pas relancé (pas de score de relance).
+- Déclaration de fin facultative : la dernière soumission acceptée fait foi et son programme est relancé, que le harnais ait déclaré sa fin, épuisé son budget ou atteint l'arrêt de sécurité.
 
 ## 8. Plan des campagnes
 

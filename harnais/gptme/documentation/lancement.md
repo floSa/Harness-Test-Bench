@@ -13,9 +13,7 @@ banc-essai/cage/lancer.sh gptme <recette> [--essai NOM] [--duree S] [--message "
 | Recette | Tâche | Résultats dans | Remarque |
 |---|---|---|---|
 | `jouet` | correction d'un petit paquet Python, tests cachés | `banc-essai/resultats/<essai>/` | quelques centimes, à lancer d'abord |
-| `sans-aide` | extraction de données de rapports PDF fictifs | `banc-essai/resultats/<essai>/` | consignes de base |
-| `avec-aide` | même tâche | `banc-essai/resultats/<essai>/` | consignes avec aide |
-| `dossiers` | dossiers d'équipement, pièces à recouper | `banc-essai/resultats/<essai>/` | jamais lancée avec gptme |
+| `<corpus>-<consignes>-<programme>` | extraction gouvernée (corpus natif, scanné ou mixte ; format écrit ou par l'exemple ; programme libre ou sans modèle) | `banc-essai/resultats/<essai>/` | aucun essai de gptme sur le corpus actuel ; anciennes recettes `sans-aide`, `avec-aide`, `dossiers` archivées |
 | `goldset` | jeu de PDF et réponses fourni par l'utilisateur | `banc-essai/resultats-goldset/<essai>/` (hors git) | schéma validé et consignes générées exigés ([goldset.md](../../../banc-essai/documentation/goldset.md)) ; jamais lancée avec gptme |
 
 | Option | Défaut | Effet |
@@ -28,7 +26,7 @@ Exemples :
 
 ```bash
 banc-essai/cage/lancer.sh gptme jouet --essai jouet-gptme
-banc-essai/cage/lancer.sh gptme sans-aide --essai c1-07-gptme-sans-aide
+banc-essai/cage/lancer.sh gptme mixte-par-exemple-libre --essai c3-gptme-mixte
 BANC_GOLDSET=/chemin/du/goldset banc-essai/cage/lancer.sh gptme goldset
 ```
 

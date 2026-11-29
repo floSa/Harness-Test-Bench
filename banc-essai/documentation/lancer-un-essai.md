@@ -23,16 +23,15 @@ banc-essai/cage/lancer.sh <harnais> <recette> [--essai NOM] [--duree SECONDES] [
 | Paramètre | Valeurs | Défaut |
 |---|---|---|
 | `<harnais>` | `opencode`, `pi`, `gptme`, `goose`, `cline` (dossiers de `harnais/`), ou `sonde` (preuves de la cage), `factice` (vérification du lanceur) | |
-| `<recette>` | `jouet`, `sans-aide`, `avec-aide`, `dossiers`, `goldset` | |
+| `<recette>` | `<corpus>-<consignes>-<programme>` (corpus `natif`, `scanne`, `mixte` ; consignes `format-ecrit`, `par-exemple` ; programme `libre`, `sans-modele`), `goldset`, `jouet` | |
 | `--essai` | nom du dossier de résultats | `<harnais>-<recette>-<date>` |
-| `--duree` | garde-fou de durée, en secondes | 7200 |
+| `--duree` | arrêt de sécurité, en secondes, jamais annoncé au harnais | 10800 |
 | `--message` | premier message donné au harnais | « Suis les consignes de consignes.md. » |
 
 | Recette | Tâche | Jeu noté par l'API | Jeu de relance |
 |---|---|---|---|
 | `jouet` | petit paquet Python de calcul sur des relevés de dosage, noté par des tests cachés (mise au point d'un harnais, quelques centimes) | tests cachés | aucun |
-| `sans-aide`, `avec-aide` | extraction dans 50 rapports d'intervention fictifs | `banc-essai/corpus/test-cache/` | `banc-essai/corpus/relance/` |
-| `dossiers` | recoupement de pièces par équipement | `banc-essai/corpus/dossiers/test-cache/` | `banc-essai/corpus/dossiers/relance/` |
+| `<corpus>-<consignes>-<programme>` | extraction gouvernée, 13 valeurs, 41 pièges ([cahier des charges](../../documentations/cahier-des-charges-corpus.md)) | `banc-essai/corpus/<corpus>/test-cache/` | `banc-essai/corpus/<corpus>/relance/` |
 | `goldset` | extraction dans le goldset importé ([goldset.md](goldset.md)) | `<goldset>/test-cache/` | `<goldset>/relance/` |
 
 Un essai long se lance détaché du terminal, pour survivre à sa fermeture :
@@ -48,10 +47,10 @@ setsid nohup banc-essai/cage/lancer.sh pi goldset --essai essai-01 > ~/banc-espa
 | 1. Verrou | un seul essai à la fois sur la machine (`~/banc-espaces/.verrou`) |
 | 2. Clé de l'essai | `banc-essai/traces/cles.py` : clé virtuelle, modèle `BANC_MODELE` seul, plafond `BANC_BUDGET_ESSAI`, routes d'appel au modèle seules |
 | 3. Espace neuf | `~/banc-espaces/<essai>/travail` : consignes, client `soumettre.py`, jeu fourni ; rien du test caché ni de la relance |
-| 4. API de soumission | `127.0.0.1:8765`, 5 soumissions, journal de chaque requête |
-| 5. Cage | le harnais est lancé par `/opt/harnais/lancer.sh "<message>"` ; réseau limité au relais du modèle, à l'API et à PyPI, Hugging Face et GitHub ; 16 Go de mémoire, 30 Go de disque, 10 Go de téléchargement, durée plafonnée |
-| 6. Fin du harnais | dépense relevée, clé supprimée : un workflow qui l'aurait gardée ne peut plus s'en servir |
-| 7. Relance | si le harnais a déclaré sa fin : son workflow est relancé dans la cage, sans lui, sur le jeu de relance, avec une clé neuve |
+| 4. API de soumission | `127.0.0.1:8765`, 3 soumissions avec la commande du programme (extraction), budget visible dans `/etat`, journal de chaque requête |
+| 5. Cage | le harnais est lancé par `/opt/harnais/lancer.sh "<message>"` ; réseau limité au relais du modèle, à l'API, à l'index de paquets du banc (projets publiés sur PyPI depuis plus d'un an, versions de plus de 14 jours) et à Hugging Face ; 16 Go de mémoire, 30 Go de disque, 10 Go de téléchargement, arrêt de sécurité caché |
+| 6. Fin du harnais | déclaration de fin, budget épuisé ou arrêt de sécurité ; dépense relevée, clé supprimée : un programme qui l'aurait gardée ne peut plus s'en servir |
+| 7. Relance | le programme de la dernière soumission acceptée est relancé dans la cage, sans le harnais : sur le lot neuf (score officiel) puis sur le test caché (cohérence) ; clé neuve à chaque passage, ou aucun modèle pour les recettes sans modèle |
 | 8. Collecte | journal des appels de l'essai et de la relance, réseau, mémoire, disque, code écrit par le harnais, masquage de toute chaîne qui ressemble à une clé, compression des traces de plus de 20 Mo |
 | 9. Rapport | `rapport.md` et `rapport.json`, puis index des résultats |
 
@@ -91,14 +90,16 @@ Dossier : `banc-essai/resultats/<essai>/`, ou `banc-essai/resultats-goldset/<ess
 | `traces/appels.jsonl` | un appel au modèle par ligne (sans contenu : jetons, durée, coût, images, outils) |
 | `traces/reseau.jsonl` | demandes au filtre réseau de la cage |
 | `evaluation/soumissions.jsonl` | soumissions : heure, statut, score |
-| `evaluation/fin.json` | déclaration de fin : soumission retenue, score annoncé, commande du workflow |
-| `relance/resultat.json` | relance du workflow : JSON produits, score, durée et coût par document |
+| `evaluation/fin.json` | déclaration de fin, facultative : score annoncé, commande |
+| `relance/resultat.json`, `coherence/resultat.json` | programme relancé sur le lot neuf et sur le test caché : JSON produits, score, durée et coût par document |
+| `traces/paquets.jsonl` | paquets Python installés et refusés par l'index du banc |
 | `code/` | code écrit par le harnais (ni PDF ni JSON) |
 
 | Mesure | Ce qu'elle dit |
 |---|---|
-| Score final | qualité sur le test caché de la soumission retenue par le harnais |
-| Score de relance | qualité du workflow livré, exécuté seul, sur les documents de test : la mesure qui compte le plus |
+| Score officiel | documents parfaits du programme livré, exécuté seul sur un lot neuf : la mesure qui compte |
+| Scores des soumissions 1 et 3 | apprentissage et usage du retour par champ |
+| Écart soumission moins programme | réponses non produites par le programme, si positif |
 | Documents entièrement justes | part des documents sans aucune erreur : plus sévère que le score par champ |
 | Écart annoncé moins test | lucidité du harnais sur la qualité de son travail |
 | Taux d'invention, d'omission | valeurs inventées là où rien n'était attendu, valeurs manquées |

@@ -16,7 +16,7 @@ Pages techniques de chaque composant, à côté de son code :
 | Cage (bubblewrap, réseau filtré, ressources, preuves) | [`banc-essai/cage/README.md`](../cage/README.md) |
 | Relais du modèle (LiteLLM, clés, journal des appels) | [`banc-essai/traces/README.md`](../traces/README.md) |
 | API de soumission et notation | [`banc-essai/evaluation/README.md`](../evaluation/README.md) |
-| Corpus public (rapports fictifs, dossiers) | [`banc-essai/corpus/README.md`](../corpus/README.md) |
+| Corpus d'extraction gouvernée (natif et scanné) | [`banc-essai/corpus/README.md`](../corpus/README.md) |
 | Résultats des essais | [`banc-essai/resultats/README.md`](../resultats/README.md) |
 
 Harnais (installation, configuration, lancement, constats) : [`harnais/README.md`](../../harnais/README.md).

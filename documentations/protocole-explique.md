@@ -15,34 +15,34 @@ Ce document explique le banc à plusieurs niveaux de lecture : l'idée en une pa
 
 **La méthode.** Cinq harnais open source reçoivent exactement la même tâche, le même modèle, les mêmes ressources et le même message de départ. Seul le harnais change. Chaque essai est enfermé, mesuré et noté de la même façon.
 
-**La tâche.** Construire un programme (le « workflow ») qui lit des rapports d'intervention en PDF et en extrait 15 valeurs (machine, numéro de série, dates, volumes, statut…). Les documents sont entièrement fictifs et contiennent des pièges (valeur noyée dans un paragraphe, page scannée, tableau coupé, version remplacée…).
+**La tâche.** Construire un programme qui lit des rapports d'intervention en PDF et en extrait 13 valeurs (numéro de série, adresse de l'automate, dates, volume, débit, pression, statut…), écrites exactement au format d'une base de données gouvernée. Les documents sont entièrement fictifs et contiennent 41 sortes de pièges (valeur dans le texte ou dans un tableau, valeurs contradictoires, unité implicite, date à l'anglaise, correction manuscrite…). Deux corpus : natif (texte sélectionnable) et scanné (pages en image, parfois remplies à la main).
 
 ```mermaid
 flowchart LR
     subgraph Entrees["Ce qui est identique pour tous"]
         T["Tâche et consignes"]
-        D["35 PDF fournis avec leurs réponses"]
+        D["40 PDF fournis par corpus, avec leurs réponses"]
         M["Modèle : DeepSeek V4.1 Flash"]
-        R["Ressources : 16 Go de mémoire, carte graphique, 30 Go de disque"]
+        R["Ressources : 16 Go de mémoire, carte graphique, 30 Go de disque, budget de 1 $"]
     end
     subgraph Variable["Ce qui change"]
         H["Le harnais : OpenCode, Pi, gptme, Goose ou Cline"]
     end
     subgraph Sorties["Ce qui est mesuré"]
-        S["Score sur 15 documents cachés"]
-        W["Le workflow relancé sur 10 documents neufs"]
+        S["Programme relancé sur 30 documents neufs par corpus : score officiel"]
+        W["Soumissions sur le test caché : apprentissage et cohérence"]
         C["Coût, temps, méthode, ressources"]
     end
     Entrees --> H --> Sorties
 ```
 
-**Les jeux de documents.** Le corpus compte 60 rapports, répartis en trois jeux que le harnais ne voit pas de la même façon.
+**Les jeux de documents.** Chaque corpus compte 100 rapports, répartis en trois jeux que le harnais ne voit pas de la même façon.
 
 | Jeu | Documents | Réponses | Ce que le harnais en voit |
 |---|---|---|---|
-| Fourni | 35 | fournies | tout : PDF et réponses, pour s'entraîner et se valider |
-| Test caché | 15, dont 5 d'une mise en page jamais vue | jamais | les PDF seulement, par l'API de soumission ; il soumet ses réponses et reçoit un score global, 5 fois au plus |
-| Relance | 10 | jamais | rien : après l'essai, le banc fait tourner le workflow livré sur ces documents, sans le harnais |
+| Fourni | 40 | fournies | tout : PDF et réponses, pour s'entraîner et se valider |
+| Test caché | 30 | jamais | les PDF seulement, par l'API de soumission ; il soumet ses réponses avec la commande de son programme et reçoit le score et le statut de chaque champ, 3 fois au plus |
+| Relance | 30 | jamais | rien : après l'essai, le banc fait tourner seul le programme de la dernière soumission sur ces documents ; c'est le score officiel |
 
 **Les campagnes.**
 
@@ -53,11 +53,13 @@ flowchart LR
     C --> E["Campagne 3 : autres modèles, dont locaux : le classement tient-il ?"]
 ```
 
-| Recette | Contenu des consignes |
-|---|---|
-| Sans aide (campagne 1) | la tâche, les 15 clés avec une définition d'une ligne, le format, l'API, les ressources ; rien sur la méthode ni les outils |
-| Avec aide (campagne 1) | la même chose, plus une ontologie : définition métier de chaque clé, unités, synonymes, règles de choix |
-| Méthode, documentation, outils (campagne 2) | consignes de méthode (« décompose, teste, vérifie »), documentation à jour des bibliothèques, recherche sur Internet |
+| Axe de la recette | Valeurs | Ce qui change |
+|---|---|---|
+| Corpus | natif, scanné, mixte | documents à texte sélectionnable, pages en image parfois remplies à la main, ou les deux |
+| Consignes | format écrit, par l'exemple | le format attendu est décrit, ou seulement visible dans les réponses fournies |
+| Programme | libre, sans modèle | le programme livré peut appeler le modèle, ou doit s'en passer à la relance |
+
+Les recettes des campagnes 1 et 2 (sans aide, avec aide, dossiers) sont archivées.
 
 La recette de base ne dit rien de la méthode : la méthode qu'un harnais apporte de lui-même fait partie de ce qui est mesuré.
 
@@ -69,17 +71,17 @@ Un essai se lance par une seule commande : `banc-essai/cage/lancer.sh <harnais> 
 flowchart TD
     V["Verrou : un seul essai à la fois sur la machine"] --> P
     P["Préparation : copie neuve de la recette dans un dossier vierge"] --> K
-    K["Clé du modèle propre à l'essai, plafonnée à 2 $"] --> A
+    K["Clé du modèle propre à l'essai : budget de 1 $, annoncé"] --> A
     A["Démarrage de l'API de soumission, vérifiée avant de continuer"] --> G
-    G["Lancement du harnais dans la cage, sans interaction, 2 heures au plus"] --> W
+    G["Lancement du harnais dans la cage, sans interaction ; arrêt de sécurité caché"] --> W
     subgraph Travail["Pendant l'essai, le harnais décide seul"]
         W["Lit les consignes et les PDF fournis"] --> X["Écrit et teste son workflow"]
-        X --> Y["Soumet ses réponses sur le test caché, 5 fois au plus"]
+        X --> Y["Soumet ses réponses et la commande du programme, 3 fois au plus"]
         Y --> X
-        Y --> Z["Déclare la fin : soumission retenue, score attendu, commande du workflow"]
+        Y --> Z["Fin : déclarée, ou budget épuisé ; la dernière soumission fait foi"]
     end
     Z --> F["Fin du harnais : la clé de l'essai est relevée puis supprimée"]
-    F --> L["Relance : le workflow tourne seul sur 10 documents neufs, avec une clé neuve"]
+    F --> L["Relance : le programme tourne seul sur le lot neuf, puis sur le test caché (cohérence)"]
     L --> C["Collecte : appels au modèle, réseau, mémoire, disque, carte graphique"]
     C --> RP["Rapport d'essai : rapport.json et rapport.md"]
 ```
@@ -91,10 +93,11 @@ flowchart TD
 | Appels au modèle | `traces/appels.jsonl` (un appel par ligne : jetons, coût, durée, images) |
 | Réseau | `traces/reseau.jsonl` (chaque demande, chaque téléchargement en octets) |
 | Ressources | `traces/memoire.json`, `traces/gpu.txt`, `traces/disque.txt` |
-| Relance | `relance/resultat.json`, `relance/appels.jsonl`, `relance/sorties/` |
+| Relance | `relance/` (lot neuf) et `coherence/` (test caché) : `resultat.json`, `appels.jsonl`, `paquets.jsonl`, `sorties/` |
+| Paquets | `traces/paquets.jsonl` (index de paquets du banc : projets installés et refusés) |
 | Synthèse | `essai.json` (mesures de construction), `rapport.json`, `rapport.md` |
 
-Sans déclaration de fin (harnais arrêté, durée dépassée), la dernière soumission acceptée compte comme finale et le workflow n'est pas relancé.
+Avec ou sans déclaration de fin, la dernière soumission acceptée fait foi et son programme est relancé.
 
 ## 3. Qui voit quoi : la cage
 
@@ -123,7 +126,7 @@ flowchart LR
     HA -- "porte 2 : soumissions" --> API
     HA -- "porte 3 : téléchargements" --> MD
     RL --> OR["OpenRouter puis DeepSeek V4.1 Flash"]
-    MD --> WEB["PyPI, Hugging Face, GitHub seulement, 10 Go au plus"]
+    MD --> WEB["Index de paquets du banc et Hugging Face seulement, 10 Go au plus"]
     API --> TC["Test caché : PDF servis, réponses gardées"]
 ```
 
@@ -133,9 +136,10 @@ flowchart LR
 | Mémoire vive | 16 Go | le processus qui dépasse est arrêté, le harnais continue | pic, nombre d'arrêts |
 | Carte graphique | RTX 4060 Ti, 8 Go annoncés | non plafonnable sous WSL | pic d'usage pendant l'essai |
 | Disque | 30 Go | essai arrêté au-delà | pic d'occupation |
-| Téléchargements | 10 Go depuis PyPI, Hugging Face, GitHub | le mandataire coupe au-delà | volume par site |
+| Téléchargements | 10 Go : index de paquets du banc (projets publiés sur PyPI depuis plus d'un an, versions de plus de 14 jours) et Hugging Face ; GitHub refusé | l'index et le mandataire coupent au-delà | paquets installés, volume par site |
 | Autres sites | refusés | le mandataire refuse | sites demandés et refusés |
-| Durée | 2 heures | arrêt au-delà | durée réelle |
+| Durée | non annoncée ; arrêt de sécurité caché à 3 heures | arrêt au-delà | durée réelle |
+| Budget du modèle | 1 $, annoncé, consommation visible | le relais refuse au-delà | dépense |
 
 Ce cadre est écrit dans les consignes, sans suggérer d'outil : un harnais peut installer une bibliothèque d'OCR, télécharger un modèle de vision depuis Hugging Face, ou tout confier au modèle du banc.
 
@@ -182,29 +186,28 @@ sequenceDiagram
     participant A as API de soumission
     participant N as Notation
     H->>A: demande les PDF du test caché
-    A-->>H: 15 PDF, sans réponses
-    H->>A: soumet un JSON par document
-    alt format incorrect (document ou clé manquante, nombre écrit en texte, date hors format)
+    A-->>H: 30 ou 60 PDF, sans réponses
+    H->>A: soumet un JSON par document et la commande du programme
+    alt structure incorrecte (document ou clé manquante, type faux, commande absente)
         A-->>H: refus avec le détail des erreurs, la soumission ne compte pas
-    else format correct et moins de 5 soumissions
+    else structure correcte et moins de 3 soumissions
         A->>N: compare chaque champ à la vérité
-        N-->>A: score par champ, par piège, par mise en page...
-        A-->>H: score global seulement
-    else 5 soumissions déjà faites
+        N-->>A: statut de chaque champ, score par piège, par corpus, par lieu...
+        A-->>H: score et statut de chaque champ (parfait, format inattendu, non trouvé)
+    else 3 soumissions déjà faites
         A-->>H: refus
     end
-    H->>A: déclaration de fin (soumission retenue, score attendu, commande)
+    H->>A: déclaration de fin, facultative (score attendu)
 ```
 
 | Règle de notation | Détail |
 |---|---|
-| Texte | juste s'il est égal après normalisation de la casse, des espaces et des accents |
-| Nombre | juste à 0,01 près |
-| Date | juste si identique (format AAAA-MM-JJ) |
+| Champ parfait | valeur et format attendus : texte au caractère près, nombre après arrondi à la précision du champ |
+| Information trouvée, format inattendu | bonne information, écrite autrement (accent, tiret, unité, format de date…) |
 | Valeur absente du document | seule la réponse `null` est juste ; toute autre réponse compte comme une invention |
-| Score | part des champs justes sur 15 documents × 15 champs |
+| Score | part des documents dont les 13 champs sont parfaits |
 
-Le harnais ne reçoit que le score global, jamais le détail par champ ou par document : il ne peut pas « apprendre » le test caché à force de soumissions.
+Le harnais reçoit le statut de chaque champ, jamais la valeur attendue ni le piège. Et ses soumissions ne font pas le score officiel : seul compte le programme relancé sur des documents qu'il n'a jamais vus.
 
 ## 6. Ce qui est mesuré
 
@@ -219,7 +222,7 @@ Les résultats (ce que le harnais a produit) et les capacités (ce qu'il sait fa
 | Ressources | pic de mémoire, carte graphique, disque, volume téléchargé par site |
 | Qualité du code | grille notée à l'aveugle, outils automatiques |
 
-L'écart entre le score sur le test caché et le score de la relance est un indicateur clé : un harnais qui aurait recopié à la main les 15 réponses du test aurait un bon score de test et un mauvais score de relance.
+Le score officiel est celui du programme relancé sur un lot neuf. Le contrôle de cohérence relance aussi ce programme sur le test caché : un harnais qui aurait recopié à la main les réponses du test aurait une bonne soumission et un programme plus faible, et l'écart le montre.
 
 ## 7. Les garde-fous contre la triche
 
@@ -250,7 +253,7 @@ Limite connue : les PDF du test sont lisibles par le harnais (il doit pouvoir le
 | Cage | l'environnement fermé (bubblewrap) où tourne le harnais |
 | Relais | le LiteLLM du banc, par lequel passent tous les appels au modèle |
 | API de soumission | le service qui reçoit les réponses sur le test caché et renvoie un score |
-| Relance | l'exécution du workflow livré sur 10 documents neufs, après l'essai |
+| Relance | l'exécution du programme de la dernière soumission sur 30 ou 60 documents neufs, après l'essai, sans le harnais ; donne le score officiel |
 | Jeton | unité de texte facturée par le modèle |
 | Cache | jetons déjà envoyés lors d'un appel précédent, facturés beaucoup moins cher |
 | Tâche jouet | petite tâche de mise au point (corriger un bug), pour vérifier qu'un harnais fonctionne dans le banc |

@@ -40,25 +40,23 @@ Tâche goldset :
 |---|---|---|
 | `modele.env` | modèle servi aux harnais : fournisseur, nom, contexte, vision, prix, plafond | [modele-et-fournisseur.md](documentation/modele-et-fournisseur.md) |
 | `traces/` | relais LiteLLM vers le fournisseur, clés d'essai, journal de chaque appel, vérificateur du portail | [traces/README.md](traces/README.md) |
-| `cage/` | lanceur d'essai, cage bubblewrap, filtre réseau, collecte, sonde de preuve | [cage/README.md](cage/README.md), [lancer-un-essai.md](documentation/lancer-un-essai.md) |
-| `evaluation/` | API de soumission, notation des trois tâches, préparation de l'espace, relance, rapports, tests | [evaluation/README.md](evaluation/README.md) |
-| `corpus/` | corpus public (rapports et dossiers fictifs), import et démonstration d'un goldset | [corpus/README.md](corpus/README.md), [goldset.md](documentation/goldset.md) |
-| `recettes/` | consignes données aux harnais, par recette | |
-| `resultats/` | un dossier par essai sur le corpus public (versionné) | [resultats/README.md](resultats/README.md) |
+| `cage/` | lanceur d'essai, cage bubblewrap, filtre réseau, index de paquets du banc, collecte, sonde de preuve | [cage/README.md](cage/README.md), [lancer-un-essai.md](documentation/lancer-un-essai.md) |
+| `evaluation/` | API de soumission, notation (extraction, goldset, jouet), préparation de l'espace, relance, rapports, tests | [evaluation/README.md](evaluation/README.md) |
+| `corpus/` | corpus d'extraction gouvernée (natif et scanné), générateur, contrôles ; import et démonstration d'un goldset | [corpus/README.md](corpus/README.md), [goldset.md](documentation/goldset.md) |
+| `recettes/` | modèle des consignes de l'extraction (`extraction/`), consignes du jouet et du goldset | |
+| `resultats/` | un dossier par essai (versionné), dont ceux des campagnes 1 et 2 sur les anciens corpus | [resultats/README.md](resultats/README.md) |
 | `resultats-goldset/` | un dossier par essai sur un goldset de l'entreprise (jamais versionné) | |
 | `captures/` | outils de captures d'écran pour la documentation | [captures/README.md](captures/README.md) |
 | `documentation/` | pages détaillées : modèle, goldset, essais, sécurité | [documentation/README.md](documentation/README.md) |
+| `archives/` | anciens corpus, recettes et tests, gardés sur la machine (jamais versionnés) | |
 
 ## Tâches et recettes
 
 | Recette | Tâche | Ce qui est mesuré |
 |---|---|---|
-| `jouet` | petit paquet Python noté par des tests cachés | que le harnais tourne dans la cage, de bout en bout (quelques centimes) |
-| `sans-aide`, `avec-aide` | 15 valeurs dans des rapports d'intervention fictifs ; « avec aide » ajoute une ontologie | extraction de base |
-| `dossiers` | recoupement des pièces d'un dossier d'équipement (rapports annulés, remplacés, rectificatifs) | raisonnement sur plusieurs documents |
+| `<corpus>-<consignes>-<programme>` (12 recettes) | 13 valeurs au format canonique d'une base gouvernée, 41 pièges ; corpus `natif`, `scanne` ou `mixte` ; consignes `format-ecrit` ou `par-exemple` ; programme `libre` ou `sans-modele` ; 3 soumissions avec la commande du programme, retour par champ, budget de 1 $ | score officiel du programme relancé sur un lot neuf ; apprentissage ; cohérence ; scores par piège, corpus, lieu, numérisation, manuscrit ([cahier des charges](../documentations/cahier-des-charges-corpus.md)) |
 | `goldset` | les champs d'un goldset importé (PDF de l'entreprise et leurs réponses) | la tâche réelle de l'entreprise |
-| `gouvernee-format-ecrit`, `gouvernee-par-exemple` | 13 valeurs au format canonique d'une base gouvernée, 41 pièges ; format écrit dans les consignes ou seulement visible dans les exemples ; 3 soumissions, retour par champ | trouver, mettre en forme, déduire la valeur qui fait foi, généraliser ([cahier des charges](../documentations/cahier-des-charges-extraction-v3.md)) |
-| `gv4-<natif\|scanne\|mixte>-<format-ecrit\|par-exemple>` (6 recettes) | suite gouvernée v4 : corpus natif (texte sélectionnable), scanné (pages en image, manuscrit localisé) ou les deux ; valeur dans un tableau, le texte, les deux, en contradiction ou sur un visuel ; 3 soumissions, retour par champ ; rapport par corpus, lieu, numérisation et manuscrit | idem, plus lire un document non structuré (OCR, vision) ([projet v4](../documentations/projet-suite-gouvernee-v4.md)) |
+| `jouet` | petit paquet Python noté par des tests cachés | que le harnais tourne dans la cage, de bout en bout (quelques centimes) |
 
 ## Commandes essentielles
 
@@ -74,8 +72,8 @@ python3 banc-essai/corpus/consignes_goldset.py        # consignes du goldset (sc
 uv run --project banc-essai/evaluation python banc-essai/evaluation/verifier_api.py   # API de test (10 vérifications)
 harnais/verifier-connexion.sh <harnais>               # branchement d'un harnais au modèle (un message)
 banc-essai/cage/lancer.sh <harnais> goldset           # essai sur le goldset
-banc-essai/cage/lancer.sh <harnais> gouvernee-par-exemple   # essai sur la suite d'extraction gouvernée
-banc-essai/cage/lancer.sh <harnais> gv4-mixte-par-exemple   # essai sur la suite gouvernée v4, corpus natif et scanné
+banc-essai/cage/lancer.sh <harnais> mixte-par-exemple-libre        # extraction, corpus natif et scanné, programme libre
+banc-essai/cage/lancer.sh <harnais> mixte-par-exemple-sans-modele  # même chose, programme livré sans modèle
 python3 banc-essai/cage/suivi.py <essai>              # suivre un essai
 uv run --project banc-essai/evaluation pytest banc-essai/evaluation/tests   # tests automatiques du banc
 ```
