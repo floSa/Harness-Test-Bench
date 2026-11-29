@@ -289,3 +289,8 @@
 - API : tâche `gouvernee`, 3 soumissions, contrôle de structure seulement, retour par document et par champ en trois statuts (niveau 1, défaut) ou score seul (`--retour 0`). Préparation de l'espace (40 PDF, réponses, référentiels, jamais la vérité), relance et lanceur branchés ; rapport d'essai : scores aux soumissions 1 et 3, fond, forme, tableau des pièges (test et relance), leurres choisis.
 - Recettes `gouvernee-format-ecrit` et `gouvernee-par-exemple` (même texte, sauf le tableau des formats).
 - Tests : 9 nouveaux (statuts, API, préparation, solution de référence sur le jeu fourni) ; 56 tests réussis. Aucun essai de harnais lancé.
+
+## 2026-11-29 — Suite d'extraction gouvernée : écarts relevés, projet de version 4
+
+- Constat de l'utilisateur, vérifié par mesure : la version 3 a laissé de côté une partie des consignes du corpus. Documents de 2,3 pages et 296 mots en moyenne (premier corpus : 3,7 et 743) ; bonne valeur dans un tableau seulement pour 87 % des champs ; ni tableau à entrées multiples, ni grille d'entrée, ni schéma, ni cases à cocher ; manuscrit réservé à deux pièges ; aucun document qui ne soit qu'une image ; génération complète sans échantillon validé.
+- Projet rédigé, à valider : `documentations/projet-suite-gouvernee-v4.md`. Tableau des écarts, éléments conservés de la version 3, contenu (3 pages, 700 à 1 000 mots, répartition texte / tableau / les deux / contradiction / schéma fixée par le plan), mises en page reprises du premier corpus, trois états du même document (natif, scanné et OCRisé par un vrai moteur, scanné brut) et score par état, écriture manuscrite par polices avec variations et effet de scanner (Augraphy), ordre des travaux avec trois exemples à valider d'abord. Version 3 conservée, aucun code modifié.
