@@ -10,12 +10,12 @@ Un harnais d'agent exécute des commandes, écrit des fichiers et appelle un mod
 | Le harnais dépense sans limite | plafond par clé d'essai (`BANC_BUDGET_ESSAI`), clé supprimée dès la fin du harnais | `banc-essai/traces/cles.py` | dépense de la clé relevée dans `essai.json` |
 | Le harnais se sert d'une autre route du relais | la clé d'essai n'est permise que sur les routes d'appel au modèle | `cles.py` (`ROUTES`) | sonde : routes de gestion et de transfert direct refusées |
 | Le harnais lit le test caché ou le reste de la machine | cage bubblewrap : seul l'espace de l'essai est visible et inscriptible ; `/usr` et `/etc` en lecture seule | `banc-essai/cage/cage.sh` | sonde : lecture du dépôt et du test caché impossible |
-| Le harnais envoie des données sur Internet | aucun réseau dans la cage, sauf le relais du modèle, l'API de soumission et un filtre qui ne laisse passer que PyPI, Hugging Face et GitHub (en téléchargement, 10 Go au plus) | `banc-essai/cage/relais.py` | `traces/reseau.jsonl` de chaque essai ; sonde : autres sites refusés |
+| Le harnais envoie des données sur Internet | aucun réseau dans la cage, sauf le relais du modèle, l'API de soumission et un filtre qui ne laisse passer que les paquets Python : PyPI, ou le miroir de l'entreprise (en téléchargement, 10 Go au plus ; liste réglable par `BANC_DOMAINES`, sans Hugging Face ni GitHub par défaut) | `banc-essai/cage/relais.py` | `traces/reseau.jsonl` de chaque essai ; sonde : autres sites refusés |
 | Le harnais épuise la machine | mémoire (16 Go), disque (30 Go), durée (2 h) plafonnés | `cage.sh`, `lancer.sh` | `traces/memoire.json`, `traces/disque.txt` |
 | Une clé apparaît dans une trace | toute chaîne qui ressemble à une clé est masquée dans les résultats | `banc-essai/cage/masquer.py` | |
 | Les documents de l'entreprise partent sur GitHub | goldset, import et résultats goldset hors git ; garde-fou de commit ; push refusé sur un poste d'entreprise | `.gitignore`, `outils/git/` | section 2 |
 
-Le détail des preuves de la cage (42 vérifications) est dans [`banc-essai/cage/README.md`](../cage/README.md).
+Le détail des preuves de la cage (sonde) est dans [`banc-essai/cage/README.md`](../cage/README.md).
 
 ## 2. Les données de l'entreprise ne quittent pas le poste
 
@@ -55,6 +55,6 @@ git status --ignored --short | grep -E 'goldset|resultats-goldset|\.env'   # doi
 | Limite | Conséquence | Parade |
 |---|---|---|
 | Le contenu des documents part au portail du modèle | c'est le principe même de l'extraction par un modèle | n'utiliser qu'un portail autorisé pour ces documents |
-| Les paquets téléchargés depuis PyPI, Hugging Face ou GitHub ne sont pas inspectés | un paquet piégé s'exécute dans la cage | la cage borne ce qu'il peut atteindre ; garder les essais sur un poste sans autre donnée sensible accessible |
+| Les paquets téléchargés depuis PyPI ou le miroir ne sont pas inspectés | un paquet piégé s'exécute dans la cage | la cage borne ce qu'il peut atteindre ; garder les essais sur un poste sans autre donnée sensible accessible |
 | `/etc` du poste est visible en lecture dans la cage | la configuration système est lisible (pas les dossiers personnels) | ne pas laisser de secret dans `/etc` |
 | `git commit --no-verify` contourne le garde-fou de commit | un fichier interdit peut être commité volontairement | la consigne d'amorçage interdit `--no-verify` ; le garde-fou de push reste actif |

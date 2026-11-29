@@ -30,7 +30,7 @@ Tâche jouet : `--recette jouet` à l'étape 1, `--tache jouet --jeu $E/taches/j
 | `rapport.py` | `rapport.json` et `rapport.md` (scores agrégés et par champ, aucun détail par document) |
 | `index_resultats.py` | index des essais d'un dossier de résultats, régénéré à la fin de chaque essai |
 | `taches/jouet/` | cas cachés de la tâche jouet, jamais montés dans la cage |
-| `tests/` | tests automatiques : `uv run --project banc-essai/evaluation pytest` |
+| `tests/` | tests automatiques : `uv run --project banc-essai/evaluation pytest banc-essai/evaluation/tests` (depuis la racine du dépôt) |
 
 ## Journaux d'un essai
 

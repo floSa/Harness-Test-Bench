@@ -62,7 +62,7 @@ Sans `BANC_MODELE_URL` ou `BANC_MODELE`, le script s'arrête (code 1) avec `BANC
 | `BANC_CLE_MODELE` | gptme, au lancement (`api_key_env`) | clé virtuelle de l'essai | `/run/banc/cle.env`, chargé par [`interieur.sh`](../../../banc-essai/cage/interieur.sh) |
 | `GPTME_TIKTOKEN_TIMEOUT=0` | gptme | ne télécharge pas le découpeur tiktoken ; compte approché à environ 4 caractères par jeton | posée par `lancer.sh` ; effet dans `gptme/util/tokens.py` |
 | `GPTME_NO_LOCAL_DISCOVERY=1` | gptme | pas de recherche de serveurs locaux (Ollama `127.0.0.1:11434`, LM Studio `127.0.0.1:1234`) | posée par `lancer.sh` ; effet dans `gptme/llm/local_discovery.py` |
-| `HTTPS_PROXY`, `NO_PROXY` | bibliothèques HTTP de gptme et de l'agent | filtre de la cage pour PyPI, Hugging Face, GitHub ; le relais (`127.0.0.1`) est joint sans mandataire | `cage.sh` |
+| `HTTPS_PROXY`, `NO_PROXY` | bibliothèques HTTP de gptme et de l'agent | filtre de la cage pour les paquets Python ; le relais (`127.0.0.1`) est joint sans mandataire | `cage.sh` |
 | `BANC_CONTEXTE` | `lancer.sh` | exporté en `GPTME_CONTEXT_LENGTH` seulement s'il est inférieur à 128 000 jetons (modèle plus petit que la fenêtre supposée par gptme) ; à 128 000 ou au-delà, rien n'est exporté (valeur par défaut de `modele.env` : 128 000) ; voir section 4 | `banc-essai/modele.env` |
 | `BANC_SORTIE_MAX`, `BANC_VISION`, `BANC_PRIX_*` | personne | transmises par la cage mais ignorées par le harnais gptme | `banc-essai/modele.env` |
 
@@ -121,4 +121,4 @@ Constaté lors des essais de mise au point du banc : les seules demandes au filt
 | `config.toml` de la conversation | non | section `[env]` vide (constaté dans `gptme-jouet-1`) |
 | Trace `stdout.log`, `stderr.log` | possible si l'agent affiche son environnement | `banc-essai/cage/masquer.py` remplace toute chaîne `sk-…` de 20 caractères ou plus par `sk-***` avant le rapport ; aucune clé trouvée dans les sorties des essais de mise au point du banc |
 
-La clé du portail n'entre jamais dans la cage : c'est l'une des vérifications de la sonde de la cage (42 vérifications, 41 si `BANC_VISION=0`), à lancer après le branchement du portail : `banc-essai/cage/lancer.sh sonde jouet --essai sonde-portail` ([modele-et-fournisseur.md](../../../banc-essai/documentation/modele-et-fournisseur.md), section 3, étape 6).
+La clé du portail n'entre jamais dans la cage : c'est l'une des vérifications de la sonde de la cage (toutes les vérifications conformes), à lancer après le branchement du portail : `banc-essai/cage/lancer.sh sonde jouet --essai sonde-portail` ([modele-et-fournisseur.md](../../../banc-essai/documentation/modele-et-fournisseur.md), section 3, étape 6).

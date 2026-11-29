@@ -67,6 +67,8 @@ Au fonctionnement, gptme peut contacter d'autres hôtes ; le banc les coupe (voi
 | Miroir interne de PyPI | `UV_DEFAULT_INDEX` (remplace `UV_INDEX_URL`, dépréciée) | `export UV_DEFAULT_INDEX=https://miroir.interne/simple` | référence des variables de uv |
 | Connexion lente | `UV_HTTP_TIMEOUT` (30 s par défaut) | `export UV_HTTP_TIMEOUT=120` | référence des variables de uv |
 
+`BANC_MIROIR_PYPI`, `BANC_MANDATAIRE`, `BANC_SANS_MANDATAIRE` et `BANC_CERTIFICAT` du `.env` sont traduits en ces variables par `. outils/env-mandataire.sh`.
+
 Exemple complet :
 
 ```bash

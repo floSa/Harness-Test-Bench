@@ -12,7 +12,7 @@ Linux sans interface graphique, dans un bac à sable. Python : `python3` (pas de
 | Mémoire vive | 16 Go ; au-delà, le processus qui dépasse est arrêté |
 | Carte graphique | celle du poste si elle existe (CUDA), sinon aucune |
 | Disque | 30 Go pour ce dossier, le dossier personnel et `/tmp` ; au-delà, l'essai est arrêté |
-| Réseau | le modèle, l'API de soumission, et en téléchargement : PyPI, Hugging Face et GitHub, 10 Go au total ; tout autre site est refusé |
+| Réseau | le modèle, l'API de soumission, et en téléchargement : les paquets Python (PyPI, ou le miroir de l'entreprise, déjà réglé pour `uv` et `pip`), 10 Go au total ; tout autre site est refusé, dont Hugging Face et GitHub : aucun modèle ni outil à télécharger |
 | Durée | 2 heures au plus |
 
 ## Bug signalé

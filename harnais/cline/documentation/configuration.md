@@ -88,7 +88,7 @@ Le harnais ne connaît que le relais du banc. Le modèle est servi par le portai
 2. `banc-essai/traces/demarrer.sh` (le relais relit sa configuration).
 3. Lancer l'essai : `configurer.sh` reprend `BANC_MODELE`, avec une clé neuve.
 
-L'adresse et la clé du portail n'entrent jamais dans la cage : la sonde de la cage le contrôle (`banc-essai/cage/lancer.sh sonde jouet` ; 42 vérifications, 41 si `BANC_VISION=0`, dont l'absence de `PORTAIL_CLE` dans l'environnement du harnais). Lors des essais de mise au point, Cline a été essayé par le relais branché sur un autre fournisseur, pas sur un portail ; le chemin harnais-relais, seul vu par Cline, est le même dans les deux cas.
+L'adresse et la clé du portail n'entrent jamais dans la cage : la sonde de la cage le contrôle (`banc-essai/cage/lancer.sh sonde jouet` ; toutes les vérifications conformes, dont l'absence de `PORTAIL_CLE` dans l'environnement du harnais). Lors des essais de mise au point, Cline a été essayé par le relais branché sur un autre fournisseur, pas sur un portail ; le chemin harnais-relais, seul vu par Cline, est le même dans les deux cas.
 
 ## 5. Autonomie, télémétrie, mise à jour automatique et réseau
 

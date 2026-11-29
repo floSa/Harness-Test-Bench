@@ -47,7 +47,7 @@ setsid nohup banc-essai/cage/lancer.sh pi goldset --essai essai-01 > ~/banc-espa
 | 2. Clé de l'essai | `banc-essai/traces/cles.py` : clé virtuelle, modèle `BANC_MODELE` seul, plafond `BANC_BUDGET_ESSAI`, routes d'appel au modèle seules |
 | 3. Espace neuf | `~/banc-espaces/<essai>/travail` : consignes, client `soumettre.py`, jeu fourni ; rien du test caché ni de la relance |
 | 4. API de soumission | `127.0.0.1:8765`, 5 soumissions, journal de chaque requête |
-| 5. Cage | le harnais est lancé par `/opt/harnais/lancer.sh "<message>"` ; réseau limité au relais du modèle, à l'API et à PyPI, Hugging Face et GitHub ; 16 Go de mémoire, 30 Go de disque, 10 Go de téléchargement, durée plafonnée |
+| 5. Cage | le harnais est lancé par `/opt/harnais/lancer.sh "<message>"` ; réseau limité au relais du modèle, à l'API et aux paquets Python (PyPI, ou le miroir de l'entreprise) ; 16 Go de mémoire, 30 Go de disque, 10 Go de téléchargement, durée plafonnée |
 | 6. Fin du harnais | dépense relevée, clé supprimée : un workflow qui l'aurait gardée ne peut plus s'en servir |
 | 7. Relance | si le harnais a déclaré sa fin : son workflow est relancé dans la cage, sans lui, sur le jeu de relance, avec une clé neuve |
 | 8. Collecte | journal des appels de l'essai et de la relance, réseau, mémoire, disque, code écrit par le harnais, masquage de toute chaîne qui ressemble à une clé, compression des traces de plus de 20 Mo |

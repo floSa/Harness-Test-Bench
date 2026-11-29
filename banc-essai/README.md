@@ -60,7 +60,7 @@ Depuis la racine du dépôt :
 ```bash
 banc-essai/traces/demarrer.sh                         # démarrer le relais du modèle
 python3 banc-essai/traces/verifier_portail.py         # vérifier le portail
-banc-essai/cage/lancer.sh sonde jouet                 # prouver la cage (42 vérifications)
+banc-essai/cage/lancer.sh sonde jouet                 # prouver la cage (toutes les vérifications conformes)
 banc-essai/cage/lancer.sh <harnais> jouet             # premier essai d'un harnais
 python3 banc-essai/corpus/importer_goldset.py         # importer un goldset
 python3 banc-essai/corpus/consignes_goldset.py        # consignes du goldset (schéma validé)
@@ -68,7 +68,7 @@ uv run --project banc-essai/evaluation python banc-essai/evaluation/verifier_api
 harnais/verifier-connexion.sh <harnais>               # branchement d'un harnais au portail
 banc-essai/cage/lancer.sh <harnais> goldset           # essai sur le goldset
 python3 banc-essai/cage/suivi.py <essai>              # suivre un essai
-uv run --project banc-essai/evaluation pytest         # tests automatiques du banc
+uv run --project banc-essai/evaluation pytest banc-essai/evaluation/tests   # tests automatiques du banc
 ```
 
 ## Règles du banc

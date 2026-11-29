@@ -157,7 +157,7 @@ L'autonomie complète est voulue : la cage (espace de travail seul inscriptible,
 | Recherche web par l'agent | aucun réglage nécessaire | l'outil `websearch` n'existe qu'avec le fournisseur OpenCode ou les variables `OPENCODE_ENABLE_EXA`, `OPENCODE_ENABLE_PARALLEL` ([tools.mdx](https://github.com/anomalyco/opencode/blob/v1.19.6/packages/web/src/content/docs/tools.mdx), consulté le 27/11/2026) ; absent de la liste des outils de l'agent `build` (`opencode debug agent build`) |
 | Catalogue des modèles (`models.opencode.ai`) | non coupé par la configuration | demandé à chaque démarrage, refusé par la cage, sans effet. La variable `OPENCODE_DISABLE_MODELS_FETCH` existe ([cli.mdx](https://github.com/anomalyco/opencode/blob/v1.19.6/packages/web/src/content/docs/cli.mdx), section Environment variables) mais `lancer.sh` ne la pose pas |
 | Paquet `@opencode-ai/plugin` (`registry.npmjs.org`) | non coupé | demandé, refusé, sans effet ; `OPENCODE_DISABLE_DEFAULT_PLUGINS` existe (même source), effet sur cette demande non vérifié sur le banc |
-| Télémétrie | aucune option documentée | la documentation de la version 1.19.6 ne mentionne pas de télémétrie (recherche des mots « telemetry » et « analytics » dans les pages du tag) ; dans la cage, toute sortie autre que PyPI, Hugging Face et GitHub est refusée et journalisée |
+| Télémétrie | aucune option documentée | la documentation de la version 1.19.6 ne mentionne pas de télémétrie (recherche des mots « telemetry » et « analytics » dans les pages du tag) ; dans la cage, toute sortie autre que les paquets Python est refusée et journalisée |
 
 ## 7. Où est la clé, et où elle n'est pas
 

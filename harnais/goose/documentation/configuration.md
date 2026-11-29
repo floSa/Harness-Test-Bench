@@ -98,14 +98,14 @@ Le nom exposé doit être accepté par le relais tel quel ; Goose l'envoie sans 
 | environnement du harnais | oui : `interieur.sh` charge `cle.env`, puis `lancer.sh` la recopie dans `OPENAI_API_KEY` | [`banc-essai/cage/interieur.sh`](../../../banc-essai/cage/interieur.sh), [`lancer.sh`](../lancer.sh) |
 | `config.yaml` | non : Goose ignore une clé placée dans ce fichier | [fichiers de configuration](https://goose-docs.ai/docs/guides/config-files), consulté le 27/11/2026 ; en-tête de [`configurer.sh`](../configurer.sh) |
 | trousseau système, `secrets.yaml` | non : trousseau désactivé, aucun `goose configure` | [`lancer.sh`](../lancer.sh) |
-| clé du portail (`PORTAIL_CLE`) | jamais dans la cage | vérifié par la sonde de la cage (`banc-essai/cage/sonde/`, 42 vérifications, 41 si `BANC_VISION=0`), dont l'absence de cette clé dans l'environnement du harnais |
+| clé du portail (`PORTAIL_CLE`) | jamais dans la cage | vérifié par la sonde de la cage (`banc-essai/cage/sonde/`, toutes les vérifications conformes), dont l'absence de cette clé dans l'environnement du harnais |
 | résultats de l'essai | masquée : toute chaîne qui ressemble à une clé est remplacée par `banc-essai/cage/masquer.py` | [`banc-essai/cage/lancer.sh`](../../../banc-essai/cage/lancer.sh) |
 
 Dans la documentation officielle, la variable d'environnement du fournisseur (`OPENAI_API_KEY`) l'emporte sur les secrets enregistrés ([fichiers de configuration](https://goose-docs.ai/docs/guides/config-files)).
 
 ## 5. Autonomie
 
-`GOOSE_MODE: auto` correspond au mode « Completely Autonomous » : Goose modifie, crée et supprime des fichiers et lance des commandes sans demander d'approbation. C'est le mode par défaut ([modes de permission](https://goose-docs.ai/docs/guides/managing-tools/goose-permissions), consulté le 27/11/2026). Sur le banc, la cage borne ce que Goose peut toucher : écriture seulement dans `/travail`, `/home/banc`, `/tmp` ; réseau limité au relais, à l'API de soumission et au filtre PyPI, Hugging Face, GitHub ([`banc-essai/cage/README.md`](../../../banc-essai/cage/README.md)).
+`GOOSE_MODE: auto` correspond au mode « Completely Autonomous » : Goose modifie, crée et supprime des fichiers et lance des commandes sans demander d'approbation. C'est le mode par défaut ([modes de permission](https://goose-docs.ai/docs/guides/managing-tools/goose-permissions), consulté le 27/11/2026). Sur le banc, la cage borne ce que Goose peut toucher : écriture seulement dans `/travail`, `/home/banc`, `/tmp` ; réseau limité au relais, à l'API de soumission et au filtre des paquets Python ([`banc-essai/cage/README.md`](../../../banc-essai/cage/README.md)).
 
 | Mode | Comportement documenté | Usage sur le banc |
 |---|---|---|

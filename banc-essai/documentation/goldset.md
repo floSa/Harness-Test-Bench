@@ -142,7 +142,7 @@ Le lanceur refuse de partir si le schéma n'est pas validé ou si les consignes 
 | format de date non reconnu | ajouter une ligne à `FORMATS_DATE` |
 | arborescence différente (pas de `split/`) | `lire_source()` |
 
-Après toute adaptation : relancer les tests (`uv run --project banc-essai/evaluation pytest`), en ajoutant un cas à `banc-essai/evaluation/tests/test_goldset.py` (fonction `goldset()`, paramètre `forme`), puis relancer l'import.
+Après toute adaptation : relancer les tests (`uv run --project banc-essai/evaluation pytest banc-essai/evaluation/tests`), en ajoutant un cas à `banc-essai/evaluation/tests/test_goldset.py` (fonction `goldset()`, paramètre `forme`), puis relancer l'import.
 
 ## 8. Goldset de démonstration
 

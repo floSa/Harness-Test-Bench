@@ -60,6 +60,8 @@ Emplacement : `harnais/pi/installe/` est exclu de git par la règle `harnais/*/i
 | `nodejs.org` | 443 | curl (`installer-node.sh`) | `SHASUMS256.txt` et l'archive de Node.js v26.13.1 (34 093 052 octets, en-tête `content-length` relevé le 27/11/2026) |
 | `registry.npmjs.org` | 443 | npm | métadonnées et archives de Pi et de ses dépendances : les 123 adresses `resolved` du `package-lock.json` pointent toutes vers cet hôte |
 
+Hôtes bloqués : `BANC_MIROIR_NODE` (copie interne de `https://nodejs.org/dist`, lue par `installer-node.sh`) et `BANC_MIROIR_NPM` (devient `npm_config_registry`) dans `.env`, exportés par `. outils/env-mandataire.sh` ; empreintes toujours vérifiées.
+
 Aucun autre hôte n'est appelé par les scripts. Après l'installation, Pi ne contacte aucun site dans le banc : il est lancé hors ligne et n'appelle que le relais local (voir [configuration](configuration.md), section 5).
 
 ## 4. Derrière un mandataire et un certificat d'entreprise

@@ -62,18 +62,18 @@ Lire d'abord, dans cet ordre : `README.md`, `banc-essai/README.md`, `banc-essai/
    | uv, Python 3.12 | `uv --version`, `uv python find 3.12` | trouvés (sinon `uv python install 3.12`) |
    | outils | `curl --version`, `git --version`, `ss -V`, `flock --version`, `python3 --version` | présents |
    | mandataire et certificat | `env \| grep -i _proxy` (noms seulement) ; autorité interne dans `/etc/ssl/certs/` | relevés, à reporter au niveau 1 |
-   | sites d'installation | `curl -sI` sur `https://pypi.org`, `https://github.com`, `https://registry.npmjs.org`, `https://nodejs.org`, `https://ghcr.io` (après `. outils/env-mandataire.sh` s'il y a un mandataire) | réponse HTTP de chacun ; liste des sites bloqués à faire ouvrir |
+   | sites d'installation | `curl -sI` sur `https://pypi.org/simple/pip/`, `https://files.pythonhosted.org/`, `https://registry.npmjs.org`, `https://nodejs.org/dist/`, `https://github.com`, `https://release-assets.githubusercontent.com`, `https://ghcr.io` (après `. outils/env-mandataire.sh` s'il y a un mandataire) | réponse HTTP de chacun ; pour chaque site bloqué, le miroir interne qui le remplace (`BANC_MIROIR_PYPI`, `_NPM`, `_NODE`, `_GITHUB`) : adresse demandée à l'utilisateur, jamais un autre site public |
 
 4. Pour chaque KO : décrire la correction à l'utilisateur ; celles qui demandent des droits d'administration ou un réglage Windows sont à sa main.
 
-**Décisions réservées :** toute installation système ou tout réglage Windows ; repartir d'un dépôt git neuf.
-**Fin du niveau 0 :** garde-fous et identité du poste en place, aucune autre identité dans `git log` ; diagnostic complet ; tous les éléments indispensables (systemd, bubblewrap, Docker et images, uv, PyPI et GitHub joignables) à OK.
+**Décisions réservées :** toute installation système ou tout réglage Windows ; repartir d'un dépôt git neuf ; l'adresse de chaque miroir interne ; s'il n'existe aucun miroir PyPI et que `files.pythonhosted.org` est bloqué, s'arrêter : sans paquets Python, ni les tests du banc, ni gptme, ni les workflows des harnais ne peuvent s'installer.
+**Fin du niveau 0 :** garde-fous et identité du poste en place, aucune autre identité dans `git log` ; diagnostic complet ; tous les éléments indispensables (systemd, bubblewrap, Docker et images, uv, paquets Python joignables directement ou par un miroir) à OK ; sites bloqués et miroirs de remplacement listés.
 
 ## Niveau 1. Portail IAG et modèle Gemini 3.7 Flash
 
 À lire : `banc-essai/documentation/modele-et-fournisseur.md` en entier.
 
-1. `cp .env.exemple .env && chmod 600 .env` ; l'utilisateur y écrit `PORTAIL_URL` (adresse de base, avec le `/v1` final) et `PORTAIL_CLE`, et si besoin `BANC_MANDATAIRE` et `BANC_CERTIFICAT` (relevés au niveau 0).
+1. `cp .env.exemple .env && chmod 600 .env` ; l'utilisateur y écrit `PORTAIL_URL` (adresse de base, avec le `/v1` final) et `PORTAIL_CLE`, et si besoin `BANC_MANDATAIRE`, `BANC_CERTIFICAT`, `BANC_SANS_MANDATAIRE` et les miroirs `BANC_MIROIR_*` (relevés au niveau 0). La cage n'autorise que les paquets Python (PyPI, ou l'hôte de `BANC_MIROIR_PYPI`) : ni Hugging Face ni GitHub. Ne pas les ajouter à `BANC_DOMAINES` sans accord de l'utilisateur.
 2. Vérification directe du portail, avec le modèle Gemini 3.7 Flash. Son nom exact chez le portail n'est pas connu d'avance : la première vérification affiche la liste des modèles du portail ; y repérer celui de Gemini 3.7 Flash et relancer avec ce nom.
 
    ```bash
@@ -91,13 +91,13 @@ Lire d'abord, dans cet ordre : `README.md`, `banc-essai/README.md`, `banc-essai/
    grep bilan banc-essai/resultats/sonde-portail/harnais/stdout.log
    ```
 
-**Décisions réservées :** confirmation du modèle retenu ; prix et plafond par essai.
-**Fin du niveau 1 :** vérificateur sans KO indispensable ; sonde « 42/42 vérifications conformes » (41/41 si le modèle n'a pas de vision) ; aucune clé dans les résultats de la sonde.
+**Décisions réservées :** confirmation du modèle retenu ; prix et plafond par essai ; tout site ajouté à `BANC_DOMAINES`.
+**Fin du niveau 1 :** vérificateur sans KO indispensable ; sonde « N/N vérifications conformes » (42 avec les réglages par défaut ; une de moins sans vision, une de moins avec un miroir PyPI), dont Hugging Face, `github.com` et `raw.githubusercontent.com` refusés par la cage (403) ; aucune clé dans les résultats de la sonde.
 
 ## Niveau 2. Tests automatiques du banc
 
 ```bash
-uv run --project banc-essai/evaluation pytest
+uv run --project banc-essai/evaluation pytest banc-essai/evaluation/tests
 ```
 
 **Fin du niveau 2 :** tous les tests réussis.
@@ -163,6 +163,8 @@ Pour chaque harnais (`pi`, `opencode`, `goose`, `gptme`, `cline`) :
    ```
 
    Conforme : au moins un appel au modèle, aucun en échec, code de retour 0. La ligne affiche aussi les sites refusés au démarrage (sans effet sur le banc, à noter).
+
+   OpenCode : `installer.sh` pose aussi ripgrep (`installe/rg`), dont ses outils `glob` et `grep` ont besoin ; GitHub étant refusé dans la cage, vérifier `harnais/opencode/installe/rg --version` (15.1.0).
 
 Un harnais qui échoue après deux corrections raisonnables est noté KO avec sa cause : il ne bloque pas les autres.
 
