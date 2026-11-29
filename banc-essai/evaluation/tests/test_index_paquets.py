@@ -58,3 +58,20 @@ def test_filtrage(tmp_path):
     finally:
         s.shutdown()
         s.server_close()
+
+
+def test_dependance_recente_d_un_projet_etabli(tmp_path):
+    s = ThreadingHTTPServer(("127.0.0.1", 0), Amont)
+    threading.Thread(target=s.serve_forever, daemon=True).start()
+    try:
+        index = ip.Index(str(tmp_path / "journal.jsonl"), f"http://127.0.0.1:{s.server_port}/simple", 365, 14, 0)
+        assert index.projet("recent")[0] == 404                       # demandé directement : refusé
+        assert index.projet("ancien")[0] == 200
+        index.lire_dependances("ancien", "Metadata-Version: 2.4\nName: ancien\nRequires-Dist: Recent>=0.1; python_version >= '3.8'\n")
+        code, page = index.projet("recent")                            # déclaré par un projet servi : accepté
+        assert code == 200 and "recent-0.1.tar.gz" in page
+        evts = [json.loads(l) for l in (tmp_path / "journal.jsonl").read_text().splitlines()]
+        assert evts[-1]["evenement"] == "projet_accepte" and evts[-1]["dependance_de"] == "ancien"
+    finally:
+        s.shutdown()
+        s.server_close()

@@ -301,7 +301,7 @@ Principe : ce que tout client dirait à un prestataire est annoncé (objectif, r
 | Score officiel | documents parfaits du programme de la dernière soumission, relancé sans le harnais sur le lot neuf (relance) |
 | Contrôle de cohérence | le même programme relancé sur le test caché ; l'écart entre la dernière soumission et ce score signale des réponses non produites par le programme |
 | Programme sans modèle | le modèle sert pendant la construction ; à la relance, le programme n'y a pas accès (code, OCR, modèles locaux) |
-| Paquets Python | index du banc seulement (`banc-essai/cage/index_paquets.py`) : projets publiés sur PyPI depuis plus d'un an, versions publiées depuis plus de 14 jours ; inventaire des paquets dans le rapport d'essai |
+| Paquets Python | index du banc seulement (`banc-essai/cage/index_paquets.py`) : projets publiés sur PyPI depuis plus d'un an, ou dépendances déclarées d'un projet déjà servi (un projet établi qui adopte une dépendance récente reste installable ; un projet récent demandé directement est refusé) ; versions publiées depuis plus de 14 jours ; inventaire des paquets dans le rapport d'essai |
 | Réseau de la cage | modèle, API, index de paquets, Hugging Face (modèles) ; PyPI en direct et GitHub refusés ; 10 Go de téléchargement |
 
 ## 11. Contrôles de qualité du corpus

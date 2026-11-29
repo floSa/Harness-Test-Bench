@@ -16,8 +16,8 @@
 #     caché) invisible ;
 #   - aucun réseau, sauf quatre relais : modèle (LiteLLM du banc) sur 127.0.0.1:4100, API de
 #     soumission sur 127.0.0.1:8765 (si --api), index de paquets du banc sur 127.0.0.1:3141
-#     (index_paquets.py, hors cage : projets publiés sur PyPI depuis plus d'un an, versions de plus de
-#     14 jours ; donné à pip et uv par PIP_INDEX_URL et UV_DEFAULT_INDEX ; journal --journal-paquets),
+#     (index_paquets.py, hors cage : projets publiés sur PyPI depuis plus d'un an ou dépendances
+#     déclarées de projets servis, versions de plus de 14 jours ; donné à pip et uv par PIP_INDEX_URL et UV_DEFAULT_INDEX ; journal --journal-paquets),
 #     mandataire 127.0.0.1:3128 vers les seuls sites de téléchargement autorisés. Volume plafonné par
 #     --telechargement (10 Go par défaut), compté séparément par l'index et par le mandataire. Sites
 #     du mandataire, dans .env : BANC_DOMAINES s'il est défini ; sinon Hugging Face seulement (ni PyPI

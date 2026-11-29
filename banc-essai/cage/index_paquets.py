@@ -5,7 +5,9 @@
 
 Index simple (PEP 503) servi aux outils de la cage (pip, uv) par un relais, à la place de PyPI :
 - un projet n'est listé que s'il est publié sur PyPI depuis plus de --age-projet jours (365 par
-  défaut) : date du plus ancien fichier ;
+  défaut, date du plus ancien fichier), ou s'il est une dépendance déclarée (Requires-Dist) d'un
+  projet déjà servi : un projet établi qui adopte une dépendance récente reste installable, un projet
+  récent demandé directement est refusé ;
 - un fichier n'est listé que s'il a été publié depuis plus de --age-version jours (14 par défaut) :
   protège aussi d'une version piégée toute fraîche ;
 - les fichiers et leurs métadonnées (PEP 658) passent par l'index, qui ne sert que ceux qu'il a
@@ -44,6 +46,7 @@ class Index:
         self.age_projet, self.age_version, self.quota = age_projet, age_version, quota
         self.verrou = threading.Lock()
         self.permis = {}          # chemin relatif d'un fichier listé -> projet
+        self.dependances = {}     # projet déclaré comme dépendance -> projet servi qui le déclare
         self.octets = 0
         m = os.environ.get("BANC_MANDATAIRE")
         self.ouvreur = urllib.request.build_opener(*([urllib.request.ProxyHandler({"https": m, "http": m})] if m else []))
@@ -67,10 +70,13 @@ class Index:
             self.noter(evenement="projet_refuse", projet=nom, raison="dates de publication inconnues")
             return 404, "dates de publication inconnues"
         premier = min(dt.datetime.fromisoformat(d.replace("Z", "+00:00")) for d in dates)
+        parent = None
         if maintenant() - premier < dt.timedelta(days=self.age_projet):
-            self.noter(evenement="projet_refuse", projet=nom, raison=f"publié depuis moins de {self.age_projet} jours",
-                       premiere_publication=premier.date().isoformat())
-            return 404, f"projet publié depuis moins de {self.age_projet} jours"
+            parent = self.dependances.get(nom)
+            if parent is None:
+                self.noter(evenement="projet_refuse", projet=nom, raison=f"publié depuis moins de {self.age_projet} jours",
+                           premiere_publication=premier.date().isoformat())
+                return 404, f"projet publié depuis moins de {self.age_projet} jours"
         limite = maintenant() - dt.timedelta(days=self.age_version)
         liens = []
         for f in donnees["files"]:
@@ -94,8 +100,18 @@ class Index:
                     self.permis[chemin + ".metadata"] = nom
             liens.append(f'<a href="/fichiers/{html.escape(chemin)}{ancre}"{attrs}>{html.escape(f["filename"])}</a><br/>')
         self.noter(evenement="projet_accepte", projet=nom, premiere_publication=premier.date().isoformat(),
-                   fichiers=len(liens))
+                   fichiers=len(liens), **({"dependance_de": parent} if parent else {}))
         return 200, f"<!DOCTYPE html><html><body><h1>{html.escape(nom)}</h1>\n" + "\n".join(liens) + "\n</body></html>\n"
+
+
+    def lire_dependances(self, projet, metadonnees):
+        """Note les dépendances déclarées (Requires-Dist) d'un projet servi."""
+        for ligne in metadonnees.splitlines():
+            if ligne.lower().startswith("requires-dist:"):
+                m = re.match(r"\s*([A-Za-z0-9][A-Za-z0-9._-]*)", ligne.split(":", 1)[1])
+                if m:
+                    with self.verrou:
+                        self.dependances.setdefault(normaliser(m.group(1)), projet)
 
 
 def gestionnaire(index):
@@ -150,12 +166,17 @@ def gestionnaire(index):
             if taille:
                 self.send_header("Content-Length", str(taille))
             self.end_headers()
+            meta = [] if rel.endswith(".metadata") else None
             while True:
                 bloc = r.read(1 << 16)
                 if not bloc:
                     break
                 self.wfile.write(bloc)
+                if meta is not None:
+                    meta.append(bloc)
             r.close()
+            if meta is not None:
+                index.lire_dependances(projet, b"".join(meta).decode("utf-8", "replace"))
             if not rel.endswith(".metadata"):
                 index.noter(evenement="fichier", projet=projet, fichier=rel.rsplit("/", 1)[-1], octets=taille)
 
