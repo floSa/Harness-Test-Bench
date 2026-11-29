@@ -282,3 +282,10 @@
 - Contrôles : 1 300 valeurs, 0 écart ; écritures en texte toutes présentes dans la couche texte, images posées, aucun leurre égal à la valeur, étanchéité du jeu fourni, solution de référence à 100 % sur les trois jeux. Génération reproductible (deux générations identiques octet pour octet), 9 s.
 - Essai de la notation (sans harnais) : réponses justes 100 % ; réponses naïves recopiées du document 0 document parfait, 25 % de champs parfaits au test, 83 % de fond juste.
 - Cahier ajusté : `ligature` vue sur `technicien` seulement ; espaces spéciales sans U+00A0.
+
+## 2026-11-29 — Suite d'extraction gouvernée : notation, API, recettes
+
+- Notation `banc-essai/evaluation/notation_gouvernee.py` : statut de chaque champ (parfait, format inattendu, leurre choisi avec sa nature, faux, inventé, oublié), comparaison de fond par type (identifiant, adresse, personne, code et équivalents du référentiel, date sous toutes ses lectures, nombre dans toutes les unités de sa grandeur) ; note principale : documents parfaits ; mesures : champs parfaits, fond, forme, invention, oubli, leurres par nature, score par piège et par étiquette.
+- API : tâche `gouvernee`, 3 soumissions, contrôle de structure seulement, retour par document et par champ en trois statuts (niveau 1, défaut) ou score seul (`--retour 0`). Préparation de l'espace (40 PDF, réponses, référentiels, jamais la vérité), relance et lanceur branchés ; rapport d'essai : scores aux soumissions 1 et 3, fond, forme, tableau des pièges (test et relance), leurres choisis.
+- Recettes `gouvernee-format-ecrit` et `gouvernee-par-exemple` (même texte, sauf le tableau des formats).
+- Tests : 9 nouveaux (statuts, API, préparation, solution de référence sur le jeu fourni) ; 56 tests réussis. Aucun essai de harnais lancé.

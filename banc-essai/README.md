@@ -57,6 +57,7 @@ Tâche goldset :
 | `sans-aide`, `avec-aide` | 15 valeurs dans des rapports d'intervention fictifs ; « avec aide » ajoute une ontologie | extraction de base |
 | `dossiers` | recoupement des pièces d'un dossier d'équipement (rapports annulés, remplacés, rectificatifs) | raisonnement sur plusieurs documents |
 | `goldset` | les champs d'un goldset importé (PDF de l'entreprise et leurs réponses) | la tâche réelle de l'entreprise |
+| `gouvernee-format-ecrit`, `gouvernee-par-exemple` | 13 valeurs au format canonique d'une base gouvernée, 41 pièges ; format écrit dans les consignes ou seulement visible dans les exemples ; 3 soumissions, retour par champ | trouver, mettre en forme, déduire la valeur qui fait foi, généraliser ([cahier des charges](../documentations/cahier-des-charges-extraction-v3.md)) |
 
 ## Commandes essentielles
 
@@ -72,6 +73,7 @@ python3 banc-essai/corpus/consignes_goldset.py        # consignes du goldset (sc
 uv run --project banc-essai/evaluation python banc-essai/evaluation/verifier_api.py   # API de test (10 vérifications)
 harnais/verifier-connexion.sh <harnais>               # branchement d'un harnais au modèle (un message)
 banc-essai/cage/lancer.sh <harnais> goldset           # essai sur le goldset
+banc-essai/cage/lancer.sh <harnais> gouvernee-par-exemple   # essai sur la suite d'extraction gouvernée
 python3 banc-essai/cage/suivi.py <essai>              # suivre un essai
 uv run --project banc-essai/evaluation pytest banc-essai/evaluation/tests   # tests automatiques du banc
 ```

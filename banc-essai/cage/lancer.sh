@@ -5,7 +5,7 @@
 #
 # <harnais> : dossier harnais/<harnais>/ (lot 4), ou « sonde » (banc-essai/cage/sonde/, preuves
 # du lot 3), ou « factice » (banc-essai/cage/factice/, vérification du lanceur sur l'extraction). Le harnais est lancé dans la cage par /opt/harnais/lancer.sh "<message>".
-# <recette> : sans-aide, avec-aide, dossiers, goldset ou jouet. goldset : jeu importé par
+# <recette> : sans-aide, avec-aide, dossiers, goldset, gouvernee-format-ecrit, gouvernee-par-exemple ou jouet. goldset : jeu importé par
 # banc-essai/corpus/importer_goldset.py, dans $BANC_GOLDSET (banc-essai/corpus/goldset par défaut),
 # avec un schéma validé et des consignes générées (banc-essai/corpus/consignes_goldset.py).
 #
@@ -35,6 +35,7 @@ while [ $# -gt 0 ]; do
 done
 case "$RECETTE" in sans-aide|avec-aide) TACHE=extraction JEU="$RACINE/banc-essai/corpus/test-cache" ;;
   dossiers) TACHE=dossiers JEU="$RACINE/banc-essai/corpus/dossiers/test-cache" ;;
+  gouvernee-format-ecrit|gouvernee-par-exemple) TACHE=gouvernee JEU="$RACINE/banc-essai/corpus/gouvernee/test-cache" ;;
   goldset) TACHE=goldset GOLDSET=$(realpath -m "${BANC_GOLDSET:-$RACINE/banc-essai/corpus/goldset}") JEU="$GOLDSET/test-cache"
     python3 -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get("valide") else 1)' "$GOLDSET/schema.json" 2>/dev/null \
       || { echo "goldset : $GOLDSET/schema.json absent ou non validé (banc-essai/documentation/goldset.md)" >&2; exit 1; }

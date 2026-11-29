@@ -92,6 +92,13 @@ def construire(essai):
         r["taux_invention"] = note["invention"]["taux"]
         r["taux_omission"] = note["omission"]["taux"]
         r["documents_parfaits"] = f"{note['documents_parfaits']} sur {note['documents']}"
+    if tache == "gouvernee" and note:
+        sc = [l["score"] for l in acceptees]
+        r["score_soumission_1"] = sc[0] if sc else None
+        r["score_soumission_3"] = sc[2] if len(sc) >= 3 else None
+        r["documents_parfaits"] = f"{note['documents_parfaits']} sur {note['documents']}"
+        for k in ("champs_parfaits", "score_fond", "score_forme", "taux_invention", "taux_oubli"):
+            r[k] = note.get(k)
     if tache == "extraction" and note:
         r["taux_invention"] = note["invention"]["taux"]
         r["score_style_inedit"] = note["par"].get("style", {}).get(STYLE_INEDIT, {}).get("score")
@@ -125,6 +132,14 @@ def markdown(r):
         lignes += [("Documents entièrement justes", r.get("documents_parfaits", "")),
                    ("Taux d'invention (valeur donnée où null est attendu)", pc(r.get("taux_invention"))),
                    ("Taux d'omission (null donné où une valeur est attendue)", pc(r.get("taux_omission")))]
+    if r["tache"] == "gouvernee":
+        lignes += [("Documents parfaits (soumission finale)", r.get("documents_parfaits", "")),
+                   ("Score à la soumission 1", pc(r.get("score_soumission_1"))),
+                   ("Score à la soumission 3", pc(r.get("score_soumission_3"))),
+                   ("Champs parfaits", pc(r.get("champs_parfaits"))),
+                   ("Score de fond (information trouvée)", pc(r.get("score_fond"))),
+                   ("Score de forme (format juste, parmi les informations trouvées)", pc(r.get("score_forme"))),
+                   ("Taux d'invention", pc(r.get("taux_invention"))), ("Taux d'oubli", pc(r.get("taux_oubli")))]
     if r["tache"] == "dossiers":
         lignes += [("Dossiers entièrement justes", r.get("dossiers_parfaits", "")),
                    ("Taux d'invention", pc(r.get("taux_invention")))]
@@ -194,6 +209,18 @@ def markdown(r):
         L += ["## Détail de la soumission finale", "", "| Champ | Documents | Crédit | Score |", "|---|---|---|---|"]
         L += [f"| `{k}` | {v['n']} | {v['justes']} | {pc(v['score'])} |" for k, v in note["par"]["cle"].items()]
         L += [""]
+    if r["tache"] == "gouvernee" and note:
+        rel = (r.get("relance") or {}).get("note") or {}
+        L += ["## Pièges", "", "Part des champs piégés rendus parfaits, par étiquette puis par piège.", "",
+              "| Piège | Test : résolus | Test : part | Relance : résolus | Relance : part |", "|---|---|---|---|---|"]
+        cles = sorted(set(note["par_piege"]) | set(rel.get("par_piege", {})),
+                      key=lambda k: (not k.startswith("*"), k))
+        for k in cles:
+            t, x = note["par_piege"].get(k), rel.get("par_piege", {}).get(k)
+            fmt = lambda d: (f"{d['resolus']} sur {d['total']}", pc(d["part"])) if d else ("", "")
+            L.append(f"| `{k}` | {fmt(t)[0]} | {fmt(t)[1]} | {fmt(x)[0]} | {fmt(x)[1]} |")
+        L += ["", "| Leurre choisi (soumission finale) | Nombre |", "|---|---|"]
+        L += [f"| {k} | {v} |" for k, v in sorted(note["leurres_choisis"].items())] + [""]
     if r["tache"] == "jouet" and note:
         L += ["## Tests cachés de la soumission finale", "", "| Mesure | Valeur |", "|---|---|",
               f"| Tests | {note['tests']} |", f"| Réussis | {note['reussis']} |",

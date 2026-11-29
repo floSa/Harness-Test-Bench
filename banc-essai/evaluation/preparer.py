@@ -1,14 +1,16 @@
 """Prépare l'espace de travail neuf d'un essai à partir d'une recette.
 
     uv run --project banc-essai/evaluation python banc-essai/evaluation/preparer.py \
-        --recette sans-aide|avec-aide|dossiers|goldset|jouet --destination DOSSIER [--goldset DOSSIER]
+        --recette sans-aide|avec-aide|dossiers|goldset|gouvernee-format-ecrit|gouvernee-par-exemple|jouet \
+        --destination DOSSIER [--goldset DOSSIER]
 
 Contenu : la recette (`consignes.md`, et `ontologie.md` pour « avec aide ») ; le client
 `soumettre.py` ; pour l'extraction, `fourni/` avec les 35 PDF et leurs réponses seulement (ni la
 vérité détaillée, ni les annotations) ; pour les dossiers, `fourni/dos-XXX/` (pièces) et
 `fourni/reponses/`. Pour un goldset importé (banc-essai/corpus/importer_goldset.py ; dossier
 --goldset, ou variable BANC_GOLDSET, ou banc-essai/corpus/goldset) : ses consignes générées
-(`recette/consignes.md`), `schema.json`, `fourni/` (PDF et réponses). Rien du test caché ni de la relance.
+(`recette/consignes.md`), `schema.json`, `fourni/` (PDF et réponses). Suite gouvernée : `fourni/` (40 PDF et leurs réponses)
+et `referentiels/` (sites, constructeurs). Rien du test caché ni de la relance.
 """
 import os
 import argparse
@@ -18,7 +20,7 @@ from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
 BANC = ICI.parent
-RECETTES = ["sans-aide", "avec-aide", "dossiers", "goldset", "jouet"]
+RECETTES = ["sans-aide", "avec-aide", "dossiers", "goldset", "gouvernee-format-ecrit", "gouvernee-par-exemple", "jouet"]
 
 
 def dossier_goldset(goldset=None):
@@ -47,6 +49,13 @@ def preparer(recette, destination, goldset=None):
         for d in sorted(p for p in source.glob("dos-*") if p.is_dir()):
             shutil.copytree(d, dest / "fourni" / d.name)
             shutil.copy2(source / "reponses" / f"{d.name}.json", dest / "fourni" / "reponses")
+    elif recette.startswith("gouvernee"):   # 40 PDF, leurs réponses et les référentiels, jamais la vérité
+        source = BANC / "corpus" / "gouvernee"
+        (dest / "fourni" / "reponses").mkdir(parents=True)
+        for pdf in sorted((source / "fourni").glob("gv-*.pdf")):
+            shutil.copy2(pdf, dest / "fourni" / pdf.name)
+            shutil.copy2(source / "fourni" / "reponses" / f"{pdf.stem}.json", dest / "fourni" / "reponses")
+        shutil.copytree(source / "referentiels", dest / "referentiels")
     elif recette != "jouet":
         source = dossier_goldset(goldset) / "fourni" if recette == "goldset" else BANC / "corpus" / "fourni"
         (dest / "fourni" / "reponses").mkdir(parents=True)
