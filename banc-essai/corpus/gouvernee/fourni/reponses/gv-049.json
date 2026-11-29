@@ -1,0 +1,15 @@
+{
+  "numero_serie": "LOR-3838-0",
+  "adresse_automate": "192.168.013.036",
+  "reference_rapport": "VER-2026-5726",
+  "site": "SAV-01",
+  "constructeur": "LOREQUIN",
+  "modele": "JUVZOR 250",
+  "technicien": "L'HOSTIS Margot",
+  "date_intervention": "2026-09-17",
+  "date_validation": "2026-09-20",
+  "volume_dose_l": 0.335,
+  "debit_l_h": 4500,
+  "pression_bar": 2.1,
+  "statut": "A_REVOIR"
+}

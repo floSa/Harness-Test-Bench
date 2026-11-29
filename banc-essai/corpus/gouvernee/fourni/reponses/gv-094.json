@@ -1,0 +1,15 @@
+{
+  "numero_serie": "ZEN-5679-6",
+  "adresse_automate": "192.168.016.083",
+  "reference_rapport": "REG-2026-5640",
+  "site": "KDE-01",
+  "constructeur": "ZENINLOR",
+  "modele": "JUVNIS 600",
+  "technicien": "N'DIAYE Manon",
+  "date_intervention": "2026-06-05",
+  "date_validation": "2026-06-17",
+  "volume_dose_l": 1.256,
+  "debit_l_h": 3540,
+  "pression_bar": 2.32,
+  "statut": "CONFORME"
+}

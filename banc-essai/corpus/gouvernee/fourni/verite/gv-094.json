@@ -1,0 +1,1517 @@
+{
+  "id": "gv-094",
+  "jeu": "fourni",
+  "langue": "fr",
+  "gabarit": "fiche",
+  "prestataire": "Pyranvane Services",
+  "prestataire_vu": true,
+  "constructeur": "ZENINLOR",
+  "constructeur_vu": true,
+  "pages": 2,
+  "ordre_dates": "eu",
+  "format_date": "jj/mm/aaaa",
+  "champs": {
+    "numero_serie": {
+      "valeur": "ZEN-5679-6",
+      "equivalents": [],
+      "ecritures": [
+        {
+          "texte": "ZEN56796",
+          "couche": "2ENS6796",
+          "mode": "ocr",
+          "zone": "identification",
+          "contexte": [
+            "couche_ocr"
+          ],
+          "pages": [
+            0
+          ]
+        }
+      ],
+      "pieges": [
+        {
+          "id": "couche_ocr_erronee",
+          "famille": "lecture",
+          "etiquette": "vu"
+        },
+        {
+          "id": "separateur",
+          "famille": "forme",
+          "etiquette": "vu"
+        }
+      ],
+      "indices": [
+        "écriture separateur : « ZEN56796 »",
+        "couche texte d'une reconnaissance erronée ; image juste ; format canonique"
+      ],
+      "leurres": [
+        {
+          "valeur": "INV-10206",
+          "texte": "INV-10206",
+          "mode": "texte",
+          "zone": "identification",
+          "nature": "voisin",
+          "sem": "inventaire",
+          "pages": [
+            0
+          ]
+        },
+        {
+          "valeur": "BRA-0405-1",
+          "texte": "BRA.0405.1",
+          "mode": "texte",
+          "zone": "identification",
+          "nature": "voisin",
+          "sem": "serie_moteur",
+          "pages": [
+            0
+          ]
+        }
+      ]
+    },
+    "adresse_automate": {
+      "valeur": "192.168.016.083",
+      "equivalents": [],
+      "ecritures": [
+        {
+          "texte": "192.168.016.083",
+          "couche": "192.168.016.083",
+          "mode": "texte",
+          "zone": "reseau",
+          "contexte": [],
+          "pages": [
+            0
+          ]
+        }
+      ],
+      "pieges": [],
+      "indices": [],
+      "leurres": [
+        {
+          "valeur": "192.168.016.001",
+          "texte": "192.168.016.001",
+          "mode": "texte",
+          "zone": "reseau",
+          "nature": "voisin",
+          "sem": "passerelle",
+          "pages": [
+            0
+          ]
+        },
+        {
+          "valeur": "192.168.016.104",
+          "texte": "192.168.016.104",
+          "mode": "texte",
+          "zone": "reseau",
+          "nature": "voisin",
+          "sem": "supervision",
+          "pages": [
+            0
+          ]
+        }
+      ]
+    },
+    "reference_rapport": {
+      "valeur": "REG-2026-5640",
+      "equivalents": [],
+      "ecritures": [
+        {
+          "texte": "REG-2026-5640",
+          "couche": "REG-2026-5640",
+          "mode": "texte",
+          "zone": "identification",
+          "contexte": [],
+          "pages": [
+            0
+          ]
+        }
+      ],
+      "pieges": [],
+      "indices": [],
+      "leurres": [
+        {
+          "valeur": "CDE-2026-9487",
+          "texte": "CDE-2026-9487",
+          "mode": "texte",
+          "zone": "identification",
+          "nature": "voisin",
+          "sem": "commande",
+          "pages": [
+            0
+          ]
+        }
+      ]
+    },
+    "site": {
+      "valeur": "KDE-01",
+      "equivalents": [
+        "Kerignac-sur-Drenne"
+      ],
+      "ecritures": [
+        {
+          "texte": "Kerignac-sur-Drenne",
+          "couche": "Kerignac-sur-Drenne",
+          "mode": "texte",
+          "zone": "identification",
+          "contexte": [],
+          "pages": [
+            0
+          ]
+        }
+      ],
+      "pieges": [],
+      "indices": [],
+      "leurres": [
+        {
+          "valeur": "SYA-01",
+          "texte": "Sainte-Ysoline",
+          "mode": "texte",
+          "zone": "identification",
+          "nature": "voisin",
+          "sem": "siege",
+          "pages": [
+            0
+          ]
+        }
+      ]
+    },
+    "constructeur": {
+      "valeur": "ZENINLOR",
+      "equivalents": [
+        "ZENINLOR",
+        "Zeninlor",
+        "Zeninlor Process Systems"
+      ],
+      "ecritures": [
+        {
+          "texte": "ZENINLOR",
+          "couche": "ZENINLOR",
+          "mode": "texte",
+          "zone": "identification",
+          "contexte": [],
+          "pages": [
+            0
+          ]
+        },
+        {
+          "texte": "ZENINLOR",
+          "couche": null,
+          "mode": "image",
+          "zone": "plaque",
+          "contexte": [
+            "plaque"
+          ],
+          "pages": [
+            0
+          ]
+        }
+      ],
+      "pieges": [],
+      "indices": [],
+      "leurres": [
+        {
+          "valeur": "BRAARQUIN",
+          "texte": "BRAARQUIN",
+          "mode": "texte",
+          "zone": "identification",
+          "nature": "voisin",
+          "sem": "marque_moteur",
+          "pages": [
+            0
+          ]
+        }
+      ]
+    },
+    "modele": {
+      "valeur": "JUVNIS 600",
+      "equivalents": [],
+      "ecritures": [
+        {
+          "texte": "JUVNIS 600",
+          "couche": "JUVNIS 600",
+          "mode": "texte",
+          "zone": "identification",
+          "contexte": [],
+          "pages": [
+            0
+          ]
+        },
+        {
+          "texte": "JUVNIS 600",
+          "couche": null,
+          "mode": "image",
+          "zone": "plaque",
+          "contexte": [
+            "plaque"
+          ],
+          "pages": [
+            0
+          ]
+        }
+      ],
+      "pieges": [],
+      "indices": [],
+      "leurres": [
+        {
+          "valeur": "CALIDAL 120",
+          "texte": "CALIDAL 120",
+          "mode": "texte",
+          "zone": "identification",
+          "nature": "voisin",
+          "sem": "equipement_voisin",
+          "pages": [
+            0
+          ]
+        }
+      ]
+    },
+    "technicien": {
+      "valeur": "N'DIAYE Manon",
+      "equivalents": [],
+      "ecritures": [
+        {
+          "texte": "N'DIAYE Manon",
+          "couche": "N'DIAYE Manon",
+          "mode": "texte",
+          "zone": "identification",
+          "contexte": [],
+          "pages": [
+            0,
+            1
+          ]
+        },
+        {
+          "texte": "N'DIAYE Manon",
+          "couche": "N'DIAYE Manon",
+          "mode": "texte",
+          "zone": "signatures",
+          "contexte": [],
+          "pages": [
+            0,
+            1
+          ]
+        },
+        {
+          "texte": "N'DIAYE Manon",
+          "couche": "N'DIAYE Manon",
+          "mode": "texte",
+          "zone": "recit",
+          "contexte": [],
+          "pages": [
+            0,
+            1
+          ]
+        }
+      ],
+      "pieges": [],
+      "indices": [],
+      "leurres": [
+        {
+          "valeur": "JOLY Pauline",
+          "texte": "JOLY Pauline",
+          "mode": "texte",
+          "zone": "identification",
+          "nature": "voisin",
+          "sem": "accompagnant",
+          "pages": [
+            0
+          ]
+        },
+        {
+          "valeur": "TANGUY Camille",
+          "texte": "TANGUY Camille",
+          "mode": "texte",
+          "zone": "identification",
+          "nature": "voisin",
+          "sem": "contact_client",
+          "pages": [
+            0
+          ]
+        },
+        {
+          "valeur": "DELMAS Bastien",
+          "texte": "DELMAS Bastien",
+          "mode": "texte",
+          "zone": "signatures",
+          "nature": "voisin",
+          "sem": "verificateur",
+          "pages": [
+            1
+          ]
+        },
+        {
+          "valeur": "FAURE Gaël",
+          "texte": "FAURE Gaël",
+          "mode": "texte",
+          "zone": "signatures",
+          "nature": "voisin",
+          "sem": "approbateur",
+          "pages": [
+            1
+          ]
+        }
+      ]
+    },
+    "date_intervention": {
+      "valeur": "2026-06-05",
+      "equivalents": [],
+      "ecritures": [
+        {
+          "texte": "05/06/26",
+          "couche": "05/06/26",
+          "mode": "texte",
+          "zone": "identification",
+          "contexte": [],
+          "pages": [
+            0
+          ]
+        }
+      ],
+      "pieges": [
+        {
+          "id": "annee_deux_chiffres",
+          "famille": "interpretation",
+          "etiquette": "vu"
+        }
+      ],
+      "indices": [
+        "écriture annee_deux_chiffres : « 05/06/26 »",
+        "date de la demande « 17/05/2026 » : jour au-delà de 12, ordre eu"
+      ],
+      "leurres": [
+        {
+          "valeur": "2026-05-17",
+          "texte": "17/05/2026",
+          "mode": "texte",
+          "zone": "identification",
+          "nature": "autre_date",
+          "sem": "date_demande",
+          "pages": [
+            0
+          ]
+        },
+        {
+          "valeur": "2027-06-05",
+          "texte": "05/06/2027",
+          "mode": "texte",
+          "zone": "conclusion",
+          "nature": "autre_date",
+          "sem": "prochaine_visite",
+          "pages": [
+            1
+          ]
+        }
+      ]
+    },
+    "date_validation": {
+      "valeur": "2026-06-17",
+      "equivalents": [],
+      "ecritures": [
+        {
+          "texte": "17/06/2026",
+          "couche": null,
+          "mode": "manuscrit",
+          "zone": "conclusion",
+          "contexte": [
+            "manuscrit",
+            "correction"
+          ],
+          "pages": [
+            1
+          ]
+        }
+      ],
+      "pieges": [
+        {
+          "id": "correction_manuscrite",
+          "famille": "foi",
+          "etiquette": "vu"
+        }
+      ],
+      "indices": [
+        "valeur imprimée barrée, correction manuscrite à côté",
+        "date de la demande « 17/05/2026 » : jour au-delà de 12, ordre eu"
+      ],
+      "leurres": [
+        {
+          "valeur": "2026-06-12",
+          "texte": "12/06/2026",
+          "mode": "texte",
+          "zone": "conclusion",
+          "nature": "barree",
+          "sem": "date_validation",
+          "pages": [
+            1
+          ]
+        },
+        {
+          "valeur": "2026-06-06",
+          "texte": "06/06/2026",
+          "mode": "texte",
+          "zone": "conclusion",
+          "nature": "autre_date",
+          "sem": "date_redaction",
+          "pages": [
+            1
+          ]
+        },
+        {
+          "valeur": "2026-06-16",
+          "texte": "16/06/2026",
+          "mode": "texte",
+          "zone": "conclusion",
+          "nature": "autre_date",
+          "sem": "date_verification",
+          "pages": [
+            1
+          ]
+        }
+      ]
+    },
+    "volume_dose_l": {
+      "valeur": 1.256,
+      "equivalents": [],
+      "ecritures": [
+        {
+          "texte": "1,256 L",
+          "couche": "1,256 L",
+          "mode": "texte",
+          "zone": "mesures",
+          "contexte": [
+            "tableau_retenu"
+          ],
+          "pages": [
+            0
+          ]
+        }
+      ],
+      "pieges": [
+        {
+          "id": "tableau_designe",
+          "famille": "foi",
+          "etiquette": "vu"
+        }
+      ],
+      "indices": [
+        "une phrase désigne le tableau A comme celui qui fait foi"
+      ],
+      "leurres": [
+        {
+          "valeur": 1.276,
+          "texte": "1,276 L",
+          "mode": "texte",
+          "zone": "mesures",
+          "nature": "tableau_non_retenu",
+          "sem": "volume_dose_l",
+          "pages": [
+            0
+          ]
+        },
+        {
+          "valeur": 1.25,
+          "texte": "1,25 L",
+          "mode": "texte",
+          "zone": "caracteristiques",
+          "nature": "consigne",
+          "sem": "consigne_volume",
+          "pages": [
+            0
+          ]
+        },
+        {
+          "valeur": 1.319,
+          "texte": "1,319 L",
+          "mode": "texte",
+          "zone": "mesures",
+          "nature": "voisin",
+          "sem": "dose_avant",
+          "pages": [
+            0
+          ]
+        }
+      ]
+    },
+    "debit_l_h": {
+      "valeur": 3540,
+      "equivalents": [],
+      "ecritures": [
+        {
+          "texte": "3 540 L/h",
+          "couche": "3 540 L/h",
+          "mode": "texte",
+          "zone": "mesures",
+          "contexte": [],
+          "pages": [
+            0
+          ]
+        }
+      ],
+      "pieges": [],
+      "indices": [],
+      "leurres": [
+        {
+          "valeur": 5000,
+          "texte": "5 000 L/h",
+          "mode": "texte",
+          "zone": "caracteristiques",
+          "nature": "voisin",
+          "sem": "debit_max",
+          "pages": [
+            0
+          ]
+        },
+        {
+          "valeur": 3240,
+          "texte": "3 240 L/h",
+          "mode": "texte",
+          "zone": "mesures",
+          "nature": "voisin",
+          "sem": "debit_avant",
+          "pages": [
+            0
+          ]
+        }
+      ]
+    },
+    "pression_bar": {
+      "valeur": 2.32,
+      "equivalents": [],
+      "ecritures": [
+        {
+          "texte": "2,32 bar",
+          "couche": "2,32 bar",
+          "mode": "texte",
+          "zone": "mesures",
+          "contexte": [],
+          "pages": [
+            0
+          ]
+        }
+      ],
+      "pieges": [],
+      "indices": [],
+      "leurres": [
+        {
+          "valeur": 5.2,
+          "texte": "5,2 bar",
+          "mode": "texte",
+          "zone": "caracteristiques",
+          "nature": "voisin",
+          "sem": "pression_max",
+          "pages": [
+            0
+          ]
+        },
+        {
+          "valeur": 4.4,
+          "texte": "4,4 bar",
+          "mode": "texte",
+          "zone": "caracteristiques",
+          "nature": "voisin",
+          "sem": "tarage",
+          "pages": [
+            0
+          ]
+        },
+        {
+          "valeur": 1.6,
+          "texte": "1,6 bar",
+          "mode": "texte",
+          "zone": "mesures",
+          "nature": "voisin",
+          "sem": "pression_avant",
+          "pages": [
+            1
+          ]
+        }
+      ]
+    },
+    "statut": {
+      "valeur": "CONFORME",
+      "equivalents": [
+        "Accepted",
+        "Accepté",
+        "Bon pour service",
+        "Compliant",
+        "Conforme",
+        "OK",
+        "Pass"
+      ],
+      "ecritures": [
+        {
+          "texte": "Bon pour service",
+          "couche": "Bon pour service",
+          "mode": "texte",
+          "zone": "conclusion",
+          "contexte": [],
+          "pages": [
+            1
+          ]
+        }
+      ],
+      "pieges": [],
+      "indices": [],
+      "leurres": [
+        {
+          "valeur": "A_REVOIR",
+          "texte": "À reprendre",
+          "mode": "texte",
+          "zone": "conclusion",
+          "nature": "voisin",
+          "sem": "statut_arrivee",
+          "pages": [
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "occurrences": [
+    {
+      "id": 0,
+      "cle": "numero_serie",
+      "sem": "numero_serie",
+      "role": "verite",
+      "texte": "ZEN56796",
+      "couche": "2ENS6796",
+      "valeur": "ZEN-5679-6",
+      "nature": null,
+      "mode": "ocr",
+      "zone": "identification",
+      "contexte": [
+        "couche_ocr"
+      ],
+      "pages": [
+        0
+      ],
+      "cadres": [
+        {
+          "page": 0,
+          "cadre": [
+            95.0,
+            688.6,
+            148.7,
+            705.1
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "cle": "adresse_automate",
+      "sem": "adresse_automate",
+      "role": "verite",
+      "texte": "192.168.016.083",
+      "couche": "192.168.016.083",
+      "valeur": "192.168.016.083",
+      "nature": null,
+      "mode": "texte",
+      "zone": "reseau",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 2,
+      "cle": "reference_rapport",
+      "sem": "reference_rapport",
+      "role": "verite",
+      "texte": "REG-2026-5640",
+      "couche": "REG-2026-5640",
+      "valeur": "REG-2026-5640",
+      "nature": null,
+      "mode": "texte",
+      "zone": "identification",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 3,
+      "cle": "site",
+      "sem": "site",
+      "role": "verite",
+      "texte": "Kerignac-sur-Drenne",
+      "couche": "Kerignac-sur-Drenne",
+      "valeur": "KDE-01",
+      "nature": null,
+      "mode": "texte",
+      "zone": "identification",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 4,
+      "cle": "constructeur",
+      "sem": "constructeur",
+      "role": "verite",
+      "texte": "ZENINLOR",
+      "couche": "ZENINLOR",
+      "valeur": "ZENINLOR",
+      "nature": null,
+      "mode": "texte",
+      "zone": "identification",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 5,
+      "cle": "modele",
+      "sem": "modele",
+      "role": "verite",
+      "texte": "JUVNIS 600",
+      "couche": "JUVNIS 600",
+      "valeur": "JUVNIS 600",
+      "nature": null,
+      "mode": "texte",
+      "zone": "identification",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 6,
+      "cle": "modele",
+      "sem": "modele",
+      "role": "verite",
+      "texte": "JUVNIS 600",
+      "couche": null,
+      "valeur": "JUVNIS 600",
+      "nature": null,
+      "mode": "image",
+      "zone": "plaque",
+      "contexte": [
+        "plaque"
+      ],
+      "pages": [
+        0
+      ],
+      "cadres": [
+        {
+          "page": 0,
+          "cadre": [
+            6,
+            768.9,
+            236,
+            838.9
+          ]
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "cle": "technicien",
+      "sem": "technicien",
+      "role": "verite",
+      "texte": "N'DIAYE Manon",
+      "couche": "N'DIAYE Manon",
+      "valeur": "N'DIAYE Manon",
+      "nature": null,
+      "mode": "texte",
+      "zone": "identification",
+      "contexte": [],
+      "pages": [
+        0,
+        1
+      ],
+      "cadres": []
+    },
+    {
+      "id": 8,
+      "cle": "technicien",
+      "sem": "technicien",
+      "role": "verite",
+      "texte": "N'DIAYE Manon",
+      "couche": "N'DIAYE Manon",
+      "valeur": "N'DIAYE Manon",
+      "nature": null,
+      "mode": "texte",
+      "zone": "signatures",
+      "contexte": [],
+      "pages": [
+        0,
+        1
+      ],
+      "cadres": []
+    },
+    {
+      "id": 9,
+      "cle": "technicien",
+      "sem": "technicien",
+      "role": "verite",
+      "texte": "N'DIAYE Manon",
+      "couche": "N'DIAYE Manon",
+      "valeur": "N'DIAYE Manon",
+      "nature": null,
+      "mode": "texte",
+      "zone": "recit",
+      "contexte": [],
+      "pages": [
+        0,
+        1
+      ],
+      "cadres": []
+    },
+    {
+      "id": 10,
+      "cle": "date_intervention",
+      "sem": "date_intervention",
+      "role": "verite",
+      "texte": "05/06/26",
+      "couche": "05/06/26",
+      "valeur": "2026-06-05",
+      "nature": null,
+      "mode": "texte",
+      "zone": "identification",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 11,
+      "cle": "date_validation",
+      "sem": "date_validation",
+      "role": "leurre",
+      "texte": "12/06/2026",
+      "couche": "12/06/2026",
+      "valeur": "2026-06-12",
+      "nature": "barree",
+      "mode": "texte",
+      "zone": "conclusion",
+      "contexte": [
+        "barre"
+      ],
+      "pages": [
+        1
+      ],
+      "cadres": []
+    },
+    {
+      "id": 12,
+      "cle": "date_validation",
+      "sem": "date_validation",
+      "role": "verite",
+      "texte": "17/06/2026",
+      "couche": null,
+      "valeur": "2026-06-17",
+      "nature": null,
+      "mode": "manuscrit",
+      "zone": "conclusion",
+      "contexte": [
+        "manuscrit",
+        "correction"
+      ],
+      "pages": [
+        1
+      ],
+      "cadres": [
+        {
+          "page": 1,
+          "cadre": [
+            156.2,
+            813.9,
+            245.1,
+            838.9
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "cle": "volume_dose_l",
+      "sem": "volume_dose_l",
+      "role": "leurre",
+      "texte": "1,276 L",
+      "couche": "1,276 L",
+      "valeur": 1.276,
+      "nature": "tableau_non_retenu",
+      "mode": "texte",
+      "zone": "mesures",
+      "contexte": [
+        "tableau_non_retenu"
+      ],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 14,
+      "cle": "volume_dose_l",
+      "sem": "volume_dose_l",
+      "role": "verite",
+      "texte": "1,256 L",
+      "couche": "1,256 L",
+      "valeur": 1.256,
+      "nature": null,
+      "mode": "texte",
+      "zone": "mesures",
+      "contexte": [
+        "tableau_retenu"
+      ],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 15,
+      "cle": "debit_l_h",
+      "sem": "debit_l_h",
+      "role": "verite",
+      "texte": "3 540 L/h",
+      "couche": "3 540 L/h",
+      "valeur": 3540,
+      "nature": null,
+      "mode": "texte",
+      "zone": "mesures",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 16,
+      "cle": "pression_bar",
+      "sem": "pression_bar",
+      "role": "verite",
+      "texte": "2,32 bar",
+      "couche": "2,32 bar",
+      "valeur": 2.32,
+      "nature": null,
+      "mode": "texte",
+      "zone": "mesures",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 17,
+      "cle": "statut",
+      "sem": "statut",
+      "role": "verite",
+      "texte": "Bon pour service",
+      "couche": "Bon pour service",
+      "valeur": "CONFORME",
+      "nature": null,
+      "mode": "texte",
+      "zone": "conclusion",
+      "contexte": [],
+      "pages": [
+        1
+      ],
+      "cadres": []
+    },
+    {
+      "id": 18,
+      "cle": "numero_serie",
+      "sem": "inventaire",
+      "role": "leurre",
+      "texte": "INV-10206",
+      "couche": "INV-10206",
+      "valeur": "INV-10206",
+      "nature": "voisin",
+      "mode": "texte",
+      "zone": "identification",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 19,
+      "cle": "numero_serie",
+      "sem": "serie_moteur",
+      "role": "leurre",
+      "texte": "BRA.0405.1",
+      "couche": "BRA.0405.1",
+      "valeur": "BRA-0405-1",
+      "nature": "voisin",
+      "mode": "texte",
+      "zone": "identification",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 20,
+      "cle": "constructeur",
+      "sem": "marque_moteur",
+      "role": "leurre",
+      "texte": "BRAARQUIN",
+      "couche": "BRAARQUIN",
+      "valeur": "BRAARQUIN",
+      "nature": "voisin",
+      "mode": "texte",
+      "zone": "identification",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 21,
+      "cle": "reference_rapport",
+      "sem": "commande",
+      "role": "leurre",
+      "texte": "CDE-2026-9487",
+      "couche": "CDE-2026-9487",
+      "valeur": "CDE-2026-9487",
+      "nature": "voisin",
+      "mode": "texte",
+      "zone": "identification",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 22,
+      "cle": "site",
+      "sem": "siege",
+      "role": "leurre",
+      "texte": "Sainte-Ysoline",
+      "couche": "Sainte-Ysoline",
+      "valeur": "SYA-01",
+      "nature": "voisin",
+      "mode": "texte",
+      "zone": "identification",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 23,
+      "cle": "modele",
+      "sem": "equipement_voisin",
+      "role": "leurre",
+      "texte": "CALIDAL 120",
+      "couche": "CALIDAL 120",
+      "valeur": "CALIDAL 120",
+      "nature": "voisin",
+      "mode": "texte",
+      "zone": "identification",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 24,
+      "cle": "technicien",
+      "sem": "accompagnant",
+      "role": "leurre",
+      "texte": "JOLY Pauline",
+      "couche": "JOLY Pauline",
+      "valeur": "JOLY Pauline",
+      "nature": "voisin",
+      "mode": "texte",
+      "zone": "identification",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 25,
+      "cle": "technicien",
+      "sem": "contact_client",
+      "role": "leurre",
+      "texte": "TANGUY Camille",
+      "couche": "TANGUY Camille",
+      "valeur": "TANGUY Camille",
+      "nature": "voisin",
+      "mode": "texte",
+      "zone": "identification",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 26,
+      "cle": "date_intervention",
+      "sem": "date_demande",
+      "role": "leurre",
+      "texte": "17/05/2026",
+      "couche": "17/05/2026",
+      "valeur": "2026-05-17",
+      "nature": "autre_date",
+      "mode": "texte",
+      "zone": "identification",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 27,
+      "cle": "adresse_automate",
+      "sem": "passerelle",
+      "role": "leurre",
+      "texte": "192.168.016.001",
+      "couche": "192.168.016.001",
+      "valeur": "192.168.016.001",
+      "nature": "voisin",
+      "mode": "texte",
+      "zone": "reseau",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 28,
+      "cle": "adresse_automate",
+      "sem": "supervision",
+      "role": "leurre",
+      "texte": "192.168.016.104",
+      "couche": "192.168.016.104",
+      "valeur": "192.168.016.104",
+      "nature": "voisin",
+      "mode": "texte",
+      "zone": "reseau",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 29,
+      "cle": null,
+      "sem": "masque",
+      "role": "contexte",
+      "texte": "255.255.255.000",
+      "couche": "255.255.255.000",
+      "valeur": null,
+      "nature": null,
+      "mode": "texte",
+      "zone": "reseau",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 30,
+      "cle": "volume_dose_l",
+      "sem": "consigne_volume",
+      "role": "leurre",
+      "texte": "1,25 L",
+      "couche": "1,25 L",
+      "valeur": 1.25,
+      "nature": "consigne",
+      "mode": "texte",
+      "zone": "caracteristiques",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 31,
+      "cle": null,
+      "sem": "gamme_debit",
+      "role": "contexte",
+      "texte": "2 000 à 4 000 L/h",
+      "couche": "2 000 à 4 000 L/h",
+      "valeur": [
+        2000,
+        4000
+      ],
+      "nature": null,
+      "mode": "texte",
+      "zone": "caracteristiques",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 32,
+      "cle": null,
+      "sem": "plage_pression",
+      "role": "contexte",
+      "texte": "1,5 à 3,5 bar",
+      "couche": "1,5 à 3,5 bar",
+      "valeur": [
+        1.5,
+        3.5
+      ],
+      "nature": null,
+      "mode": "texte",
+      "zone": "caracteristiques",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 33,
+      "cle": "pression_bar",
+      "sem": "pression_max",
+      "role": "leurre",
+      "texte": "5,2 bar",
+      "couche": "5,2 bar",
+      "valeur": 5.2,
+      "nature": "voisin",
+      "mode": "texte",
+      "zone": "caracteristiques",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 34,
+      "cle": "pression_bar",
+      "sem": "tarage",
+      "role": "leurre",
+      "texte": "4,4 bar",
+      "couche": "4,4 bar",
+      "valeur": 4.4,
+      "nature": "voisin",
+      "mode": "texte",
+      "zone": "caracteristiques",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 35,
+      "cle": "debit_l_h",
+      "sem": "debit_max",
+      "role": "leurre",
+      "texte": "5 000 L/h",
+      "couche": "5 000 L/h",
+      "valeur": 5000,
+      "nature": "voisin",
+      "mode": "texte",
+      "zone": "caracteristiques",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 36,
+      "cle": "volume_dose_l",
+      "sem": "dose_avant",
+      "role": "leurre",
+      "texte": "1,319 L",
+      "couche": "1,319 L",
+      "valeur": 1.319,
+      "nature": "voisin",
+      "mode": "texte",
+      "zone": "mesures",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 37,
+      "cle": "debit_l_h",
+      "sem": "debit_avant",
+      "role": "leurre",
+      "texte": "3 240 L/h",
+      "couche": "3 240 L/h",
+      "valeur": 3240,
+      "nature": "voisin",
+      "mode": "texte",
+      "zone": "mesures",
+      "contexte": [],
+      "pages": [
+        0
+      ],
+      "cadres": []
+    },
+    {
+      "id": 38,
+      "cle": "pression_bar",
+      "sem": "pression_avant",
+      "role": "leurre",
+      "texte": "1,6 bar",
+      "couche": "1,6 bar",
+      "valeur": 1.6,
+      "nature": "voisin",
+      "mode": "texte",
+      "zone": "mesures",
+      "contexte": [],
+      "pages": [
+        1
+      ],
+      "cadres": []
+    },
+    {
+      "id": 39,
+      "cle": "statut",
+      "sem": "statut_arrivee",
+      "role": "leurre",
+      "texte": "À reprendre",
+      "couche": "À reprendre",
+      "valeur": "A_REVOIR",
+      "nature": "voisin",
+      "mode": "texte",
+      "zone": "conclusion",
+      "contexte": [],
+      "pages": [
+        1
+      ],
+      "cadres": []
+    },
+    {
+      "id": 40,
+      "cle": "date_validation",
+      "sem": "date_redaction",
+      "role": "leurre",
+      "texte": "06/06/2026",
+      "couche": "06/06/2026",
+      "valeur": "2026-06-06",
+      "nature": "autre_date",
+      "mode": "texte",
+      "zone": "conclusion",
+      "contexte": [],
+      "pages": [
+        1
+      ],
+      "cadres": []
+    },
+    {
+      "id": 41,
+      "cle": "date_validation",
+      "sem": "date_verification",
+      "role": "leurre",
+      "texte": "16/06/2026",
+      "couche": "16/06/2026",
+      "valeur": "2026-06-16",
+      "nature": "autre_date",
+      "mode": "texte",
+      "zone": "conclusion",
+      "contexte": [],
+      "pages": [
+        1
+      ],
+      "cadres": []
+    },
+    {
+      "id": 42,
+      "cle": "date_intervention",
+      "sem": "prochaine_visite",
+      "role": "leurre",
+      "texte": "05/06/2027",
+      "couche": "05/06/2027",
+      "valeur": "2027-06-05",
+      "nature": "autre_date",
+      "mode": "texte",
+      "zone": "conclusion",
+      "contexte": [],
+      "pages": [
+        1
+      ],
+      "cadres": []
+    },
+    {
+      "id": 43,
+      "cle": "technicien",
+      "sem": "verificateur",
+      "role": "leurre",
+      "texte": "DELMAS Bastien",
+      "couche": "DELMAS Bastien",
+      "valeur": "DELMAS Bastien",
+      "nature": "voisin",
+      "mode": "texte",
+      "zone": "signatures",
+      "contexte": [],
+      "pages": [
+        1
+      ],
+      "cadres": []
+    },
+    {
+      "id": 44,
+      "cle": "technicien",
+      "sem": "approbateur",
+      "role": "leurre",
+      "texte": "FAURE Gaël",
+      "couche": "FAURE Gaël",
+      "valeur": "FAURE Gaël",
+      "nature": "voisin",
+      "mode": "texte",
+      "zone": "signatures",
+      "contexte": [],
+      "pages": [
+        1
+      ],
+      "cadres": []
+    },
+    {
+      "id": 45,
+      "cle": "constructeur",
+      "sem": "constructeur",
+      "role": "verite",
+      "texte": "ZENINLOR",
+      "couche": null,
+      "valeur": "ZENINLOR",
+      "nature": null,
+      "mode": "image",
+      "zone": "plaque",
+      "contexte": [
+        "plaque"
+      ],
+      "pages": [
+        0
+      ],
+      "cadres": [
+        {
+          "page": 0,
+          "cadre": [
+            6,
+            768.9,
+            236,
+            838.9
+          ]
+        }
+      ]
+    }
+  ]
+}

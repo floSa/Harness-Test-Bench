@@ -1,0 +1,15 @@
+{
+  "numero_serie": "BRA-4398-4",
+  "adresse_automate": "172.016.021.052",
+  "reference_rapport": "QUA-2026-0229",
+  "site": "SOB-01",
+  "constructeur": "BRAARQUIN",
+  "modele": "CORVEX 450",
+  "technicien": "ROBIN Thomas",
+  "date_intervention": "2026-03-28",
+  "date_validation": "2026-04-12",
+  "volume_dose_l": 0.492,
+  "debit_l_h": 2460,
+  "pression_bar": 3.25,
+  "statut": "CONFORME"
+}

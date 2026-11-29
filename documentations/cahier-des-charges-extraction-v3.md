@@ -75,7 +75,7 @@ Chaque piège est **résoluble** : un indice dans le document, dans les exemples
 | `accents` | `ÉTA`, `GUÉRIN` | `reference_rapport` | `technicien` | réponses des exemples |
 | `casse` | `kal-0012-5`, `vexlor 250` | `numero_serie`, `modele` | `reference_rapport`, `constructeur` | réponses des exemples |
 | `tiret_long` | `ÉTA–2026` (U+2013, U+2014, U+2212) | `reference_rapport` | `numero_serie` | réponses des exemples |
-| `espaces_speciaux` | espace fine insécable, espace double | `modele` | `technicien` | réponses des exemples |
+| `espaces_speciaux` | espace fine insécable, espace fine, espace de chiffre | `modele` | `technicien` | réponses des exemples |
 | `zeros_tete` | `KAL-12-5`, `10.4.21.7` | `numero_serie`, `reference_rapport` | `adresse_automate` | réponses des exemples |
 | `separateur` | `KAL/0012/5`, `10,4,21,7` | `numero_serie`, `adresse_automate` | `reference_rapport` | réponses des exemples |
 | `prefixe_manquant` | `0012-5` | `numero_serie` | | plaque de l'équipement, référentiel des constructeurs |
@@ -83,7 +83,7 @@ Chaque piège est **résoluble** : un indice dans le document, dans les exemples
 | `ordre_nom` | `Élodie Guérin` | `technicien` | | réponses des exemples |
 | `initiale` | `É. Guérin` | `technicien` | | nom complet dans le bloc des signatures |
 | `caracteres_invisibles` | espace de largeur nulle, trait d'union conditionnel dans la couche texte | `reference_rapport` | `numero_serie`, `adresse_automate` | la chaîne visible |
-| `ligature` | `Griﬀon` (U+FB00) | `constructeur` | `technicien` | la chaîne visible, le référentiel |
+| `ligature` | `Joﬀrey` (U+FB00) | `technicien` | | la chaîne visible |
 | `homoglyphe` | `К` cyrillique dans un préfixe | | `numero_serie`, `reference_rapport`, `modele` | règle « lettres latines » des exemples |
 | `apostrophe_typographique` | `D’Almeida` | | `technicien` | réponses des exemples |
 

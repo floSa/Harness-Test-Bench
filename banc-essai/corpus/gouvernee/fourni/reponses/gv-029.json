@@ -1,0 +1,15 @@
+{
+  "numero_serie": "CAL-6957-5",
+  "adresse_automate": "010.009.044.076",
+  "reference_rapport": "REP-2026-6919",
+  "site": "BEL-01",
+  "constructeur": "CALAETIS",
+  "modele": "HELOMOS 160",
+  "technicien": "VAN DYKE Rhys",
+  "date_intervention": "2026-04-04",
+  "date_validation": "2026-04-20",
+  "volume_dose_l": 1.266,
+  "debit_l_h": 3360,
+  "pression_bar": 2.0,
+  "statut": "NON_CONFORME"
+}

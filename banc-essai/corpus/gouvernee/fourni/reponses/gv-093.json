@@ -1,0 +1,15 @@
+{
+  "numero_serie": "OST-0686-6",
+  "adresse_automate": "192.168.026.059",
+  "reference_rapport": "REG-2026-4242",
+  "site": "GRA-01",
+  "constructeur": "OSTNET",
+  "modele": "NERNET 250",
+  "technicien": "L'HOSTIS Pauline",
+  "date_intervention": "2026-07-07",
+  "date_validation": "2026-07-11",
+  "volume_dose_l": 1.225,
+  "debit_l_h": 1440,
+  "pression_bar": 3.5,
+  "statut": "NON_CONFORME"
+}

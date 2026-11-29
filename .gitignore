@@ -10,6 +10,8 @@ banc-essai/corpus/test-cache/
 banc-essai/corpus/relance/
 banc-essai/corpus/dossiers/test-cache/
 banc-essai/corpus/dossiers/relance/
+banc-essai/corpus/gouvernee/test-cache/
+banc-essai/corpus/gouvernee/relance/
 # Environnements
 .venv/
 __pycache__/

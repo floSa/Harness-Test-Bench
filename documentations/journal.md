@@ -274,3 +274,11 @@
 
 - Validé par l'utilisateur ; ses cas particuliers sont tracés dans une section dédiée du cahier (section 2). Ajouts : champ `adresse_automate` au format gouverné `NNN.NNN.NNN.NNN` ; unité canonique du volume en litres (1 200 sans unité, impossible en litres, vaut 1,2 L).
 - Fixé : 13 champs et leur format canonique ; référentiels des sites et des constructeurs fournis ; 41 pièges, chacun avec ses champs vus et ses champs inédits, dont 6 pièges absents du jeu fourni ; 40 / 30 / 30 documents ; 5 pièges par document fourni (chaque piège vu 6 fois), 8 au test (vus 50 %, champ inédit 30 %, inédits 20 %) et à la relance (40 / 30 / 30) ; 2 pièges par champ au plus ; nombres comparés à la précision du champ ; solution de référence qui ne lit jamais la valeur attendue.
+
+## 2026-11-29 — Suite d'extraction gouvernée : générateur du corpus
+
+- Générateur `banc-essai/corpus/gv_*.py` : plan (41 pièges, effectifs exacts : 210 pièges au jeu fourni, 240 au test, 240 à la relance), valeurs, écritures piégées, leurres de même sens (barrée, brouillon, préremplie, rectifiée par erratum, tableau non retenu, faute de saisie, date impossible) et voisins, rendu PDF en quatre gabarits (polices DejaVu de matplotlib, couche texte invisible pour la reconnaissance erronée), vérité, annotations, référentiels.
+- Corrections en cours de route : U+FEFF dessiné par DejaVu (retiré des caractères invisibles) ; espace insécable U+00A0 perdue dans la couche texte (glyphe de l'espace, retirée des pièges) ; espaces fines remplacées par des espaces ordinaires dans les paragraphes de reportlab (découpage des mots corrigé) ; tirages de dates et de personnes qui pouvaient boucler.
+- Contrôles : 1 300 valeurs, 0 écart ; écritures en texte toutes présentes dans la couche texte, images posées, aucun leurre égal à la valeur, étanchéité du jeu fourni, solution de référence à 100 % sur les trois jeux. Génération reproductible (deux générations identiques octet pour octet), 9 s.
+- Essai de la notation (sans harnais) : réponses justes 100 % ; réponses naïves recopiées du document 0 document parfait, 25 % de champs parfaits au test, 83 % de fond juste.
+- Cahier ajusté : `ligature` vue sur `technicien` seulement ; espaces spéciales sans U+00A0.

@@ -1,0 +1,15 @@
+{
+  "numero_serie": "NEV-5992-3",
+  "adresse_automate": "010.027.011.082",
+  "reference_rapport": "REP-2026-3398",
+  "site": "VDA-01",
+  "constructeur": "NEVOTIK",
+  "modele": "MABINRA 300",
+  "technicien": "ROYER Gaël",
+  "date_intervention": "2026-09-30",
+  "date_validation": "2026-10-10",
+  "volume_dose_l": 0.986,
+  "debit_l_h": 3780,
+  "pression_bar": 1.7,
+  "statut": "NON_CONFORME"
+}

@@ -1,0 +1,15 @@
+{
+  "numero_serie": "TOR-6206-7",
+  "adresse_automate": "172.016.002.012",
+  "reference_rapport": "VER-2026-8331",
+  "site": "SAB-02",
+  "constructeur": "TOREPAX",
+  "modele": "FENORIX 85",
+  "technicien": "MARCHAL Loïc",
+  "date_intervention": "2026-03-01",
+  "date_validation": "2026-03-03",
+  "volume_dose_l": 5.025,
+  "debit_l_h": 4560,
+  "pression_bar": 2.18,
+  "statut": "NON_CONFORME"
+}

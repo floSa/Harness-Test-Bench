@@ -18,7 +18,7 @@ while IFS= read -r -d '' f; do
   case "$f" in
     *.pdf|*.PDF)
       case "$f" in
-        banc-essai/corpus/fourni/*|banc-essai/corpus/exemples/*|banc-essai/corpus/dossiers/fourni/*) ;;
+        banc-essai/corpus/fourni/*|banc-essai/corpus/exemples/*|banc-essai/corpus/dossiers/fourni/*|banc-essai/corpus/gouvernee/fourni/*) ;;
         *) refus+=("$f : PDF hors du corpus public") ;;
       esac ;;
   esac

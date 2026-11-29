@@ -8,6 +8,7 @@ dependencies = [
     "pymupdf",
     "pillow",
     "numpy",
+    "matplotlib>=3.11.2",
 ]
 
 [tool.uv]

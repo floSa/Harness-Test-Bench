@@ -49,3 +49,37 @@ Depuis `banc-essai/corpus/` :
 | `dossiers/<jeu>/reponses/dos-NNN.json` | réponse attendue : équipement, interventions retenues, statut actuel |
 | `dossiers/<jeu>/verite/dos-NNN.json` | nature de chaque pièce (rapport retenu, version remplacée, équipement jumeau, rapport annulé, avis d'annulation, rectificatif) |
 | `dossiers/<jeu>/verite/dos-NNN/piece-NN.json` | vérité détaillée de chaque rapport (format de la tâche 1) |
+
+## Suite d'extraction gouvernée (version 3)
+
+Cahier des charges : [documentations/cahier-des-charges-extraction-v3.md](../../documentations/cahier-des-charges-extraction-v3.md). 100 rapports (40 fournis, 30 au test caché, 30 à la relance), 13 champs au format canonique de la gouvernance des données, 41 pièges étiquetés `vu`, `champ_inedit` ou `inedit`.
+
+| Commande (depuis `banc-essai/corpus/`) | Effet |
+|---|---|
+| `uv run python gv_plan.py` | tire le plan et écrit `gouvernee/plan-equilibre.md` (agrégats) |
+| `uv run python gv_generer.py` | génère `gouvernee/fourni/`, `gouvernee/test-cache/`, `gouvernee/relance/` et les référentiels |
+| `uv run python gv_controler.py` | contrôles de qualité, dont la solution de référence à 100 % |
+| `uv run python gv_resoudre.py` | solution de référence seule |
+| `cd gouvernee && sha256sum -c empreintes.sha256` | vérifie que les fichiers générés n'ont pas changé |
+
+| Module | Rôle |
+|---|---|
+| `gv_canon.py` | champs, formats canoniques, unités, chiffre de contrôle, nombres et dates en toutes lettres |
+| `gv_univers.py` | référentiels des sites et des constructeurs, prestataires, personnes |
+| `gv_plan.py` | catalogue des pièges (champs vus et inédits) et plan des 100 documents |
+| `gv_document.py` | tirage des valeurs et écritures piégées |
+| `gv_contenu.py` | occurrences (valeurs, leurres de même sens, voisins, indices) et zones d'un document |
+| `gv_rendu.py` | rendu PDF, quatre gabarits, polices DejaVu |
+| `gv_generer.py` | vérité, réponses, annotations, référentiels, schéma |
+| `gv_resoudre.py` | solution de référence, qui ne lit jamais la valeur attendue |
+| `gv_controler.py` | contrôles de qualité |
+
+| Fichier d'un jeu | Contenu |
+|---|---|
+| `gv-NNN.pdf` | le rapport |
+| `reponses/gv-NNN.json` | les 13 valeurs canoniques |
+| `verite/gv-NNN.json` | par champ : valeur, équivalents, écritures, pièges et étiquettes, indices, leurres ; toutes les occurrences |
+| `annotations/gv-NNN.pdf` | rapport annoté (vert : valeur juste ; rouge : leurre ; bleu : marqueur d'absence) et page de synthèse |
+| `schema.json`, `verite.csv` | types et formats des champs ; une ligne par document et par champ |
+
+`gouvernee/referentiels/` (sites, constructeurs) est donné au harnais avec le jeu fourni. `gouvernee/test-cache/` et `gouvernee/relance/` ne sont jamais versionnés.

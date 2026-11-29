@@ -1,0 +1,15 @@
+{
+  "numero_serie": "BRA-4557-5",
+  "adresse_automate": "192.168.010.042",
+  "reference_rapport": "QUA-2026-5299",
+  "site": "SRA-01",
+  "constructeur": "BRAARQUIN",
+  "modele": "DRAREL 450",
+  "technicien": "D'ALMEIDA Loïc",
+  "date_intervention": "2026-08-09",
+  "date_validation": "2026-08-26",
+  "volume_dose_l": 1.26,
+  "debit_l_h": 3720,
+  "pression_bar": 2.5,
+  "statut": "NON_CONFORME"
+}

@@ -1,0 +1,15 @@
+{
+  "numero_serie": "OST-1280-7",
+  "adresse_automate": "010.032.014.060",
+  "reference_rapport": "DEP-2026-5008",
+  "site": "SGM-01",
+  "constructeur": "OSTNET",
+  "modele": "NERNET 40",
+  "technicien": "ROBIN Manon",
+  "date_intervention": "2026-06-07",
+  "date_validation": "2026-06-24",
+  "volume_dose_l": 0.743,
+  "debit_l_h": 3120,
+  "pression_bar": 2.4,
+  "statut": "CONFORME"
+}

@@ -1,0 +1,15 @@
+{
+  "numero_serie": "PYR-5806-5",
+  "adresse_automate": "172.016.006.048",
+  "reference_rapport": "REP-2026-2575",
+  "site": "SVD-01",
+  "constructeur": "PYRDOR",
+  "modele": "KALIOVAN 250",
+  "technicien": "DELMAS Julien",
+  "date_intervention": "2026-05-24",
+  "date_validation": "2026-05-28",
+  "volume_dose_l": 1.258,
+  "debit_l_h": 900,
+  "pression_bar": 2.31,
+  "statut": "CONFORME"
+}

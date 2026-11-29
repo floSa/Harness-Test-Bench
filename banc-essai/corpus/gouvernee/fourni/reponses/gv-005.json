@@ -1,0 +1,15 @@
+{
+  "numero_serie": "OST-0692-4",
+  "adresse_automate": "172.016.018.014",
+  "reference_rapport": "VER-2026-9694",
+  "site": "SYB-01",
+  "constructeur": "OSTNET",
+  "modele": "LORARTIS 250",
+  "technicien": "ROBIN Joffrey",
+  "date_intervention": "2026-08-21",
+  "date_validation": "2026-09-10",
+  "volume_dose_l": 2.022,
+  "debit_l_h": 3000,
+  "pression_bar": 4.4,
+  "statut": "CONFORME"
+}

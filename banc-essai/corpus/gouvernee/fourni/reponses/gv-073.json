@@ -1,0 +1,15 @@
+{
+  "numero_serie": "NEV-0983-7",
+  "adresse_automate": "172.016.042.074",
+  "reference_rapport": "VER-2026-8299",
+  "site": "SEN-01",
+  "constructeur": "NEVOTIK",
+  "modele": "MABINRA 40",
+  "technicien": "MERCIER Delfine",
+  "date_intervention": "2026-03-05",
+  "date_validation": "2026-03-14",
+  "volume_dose_l": 0.986,
+  "debit_l_h": 1140,
+  "pression_bar": 2.82,
+  "statut": "CONFORME"
+}

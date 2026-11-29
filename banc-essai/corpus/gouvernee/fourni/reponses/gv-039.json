@@ -1,0 +1,15 @@
+{
+  "numero_serie": "OST-5415-5",
+  "adresse_automate": "172.016.051.056",
+  "reference_rapport": "QUA-2026-0244",
+  "site": "VAA-01",
+  "constructeur": "OSTNET",
+  "modele": "LORARTIS 85",
+  "technicien": "DOYLE Grace",
+  "date_intervention": "2026-06-16",
+  "date_validation": "2026-07-02",
+  "volume_dose_l": 0.326,
+  "debit_l_h": 2640,
+  "pression_bar": 2.4,
+  "statut": "CONFORME"
+}

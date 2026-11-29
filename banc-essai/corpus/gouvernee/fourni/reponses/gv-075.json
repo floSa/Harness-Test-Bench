@@ -1,0 +1,15 @@
+{
+  "numero_serie": "PYR-4197-0",
+  "adresse_automate": null,
+  "reference_rapport": "QUA-2026-8723",
+  "site": "QAU-01",
+  "constructeur": "PYRDOR",
+  "modele": "GALINIS 600",
+  "technicien": "D'SOUZA James",
+  "date_intervention": "2026-04-03",
+  "date_validation": "2026-04-15",
+  "volume_dose_l": 0.254,
+  "debit_l_h": 1680,
+  "pression_bar": 1.96,
+  "statut": "CONFORME"
+}

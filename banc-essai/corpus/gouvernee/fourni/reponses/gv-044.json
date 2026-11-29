@@ -1,0 +1,15 @@
+{
+  "numero_serie": "CAL-3939-6",
+  "adresse_automate": "172.016.057.044",
+  "reference_rapport": "DEP-2026-3336",
+  "site": "SGD-01",
+  "constructeur": "CALAETIS",
+  "modele": "VARANGEN 250",
+  "technicien": "PERRIN Hélène",
+  "date_intervention": "2026-03-02",
+  "date_validation": "2026-03-19",
+  "volume_dose_l": 0.247,
+  "debit_l_h": 1320,
+  "pression_bar": 2.78,
+  "statut": "A_REVOIR"
+}

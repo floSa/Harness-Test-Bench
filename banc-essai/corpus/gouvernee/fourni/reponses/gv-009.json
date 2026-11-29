@@ -1,0 +1,15 @@
+{
+  "numero_serie": "ZEN-4744-9",
+  "adresse_automate": "192.168.020.026",
+  "reference_rapport": "QUA-2026-3581",
+  "site": "SAM-01",
+  "constructeur": "ZENINLOR",
+  "modele": "SARAELOR 600",
+  "technicien": "PRYCE Daniel",
+  "date_intervention": "2026-07-22",
+  "date_validation": "2026-07-29",
+  "volume_dose_l": 0.334,
+  "debit_l_h": 3420,
+  "pression_bar": 1.93,
+  "statut": "CONFORME"
+}

@@ -1,0 +1,15 @@
+{
+  "numero_serie": "TOR-7793-3",
+  "adresse_automate": "010.003.052.059",
+  "reference_rapport": "REG-2026-0311",
+  "site": "VIL-01",
+  "constructeur": "TOREPAX",
+  "modele": "FENORIX 160",
+  "technicien": "LE ROUX Jérôme",
+  "date_intervention": "2026-07-05",
+  "date_validation": "2026-07-10",
+  "volume_dose_l": 0.335,
+  "debit_l_h": 4980,
+  "pression_bar": 5.3,
+  "statut": "NON_CONFORME"
+}
