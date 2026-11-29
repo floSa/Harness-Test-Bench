@@ -41,7 +41,7 @@ flowchart LR
 | Jeu | Documents | Réponses | Ce que le harnais en voit |
 |---|---|---|---|
 | Fourni | 40 | fournies | tout : PDF et réponses, pour s'entraîner et se valider |
-| Test caché | 30 | jamais | les PDF seulement, par l'API de soumission ; il soumet ses réponses avec la commande de son programme et reçoit le score et le statut de chaque champ, 3 fois au plus |
+| Test caché | 30 | jamais | rien : il soumet la commande de son programme, le banc l'exécute sur ces documents et lui renvoie le score et le statut de chaque champ, 3 fois au plus |
 | Relance | 30 | jamais | rien : après l'essai, le banc fait tourner seul le programme de la dernière soumission sur ces documents ; c'est le score officiel |
 
 **Les campagnes.**
@@ -76,12 +76,12 @@ flowchart TD
     G["Lancement du harnais dans la cage, sans interaction ; arrêt de sécurité caché"] --> W
     subgraph Travail["Pendant l'essai, le harnais décide seul"]
         W["Lit les consignes et les PDF fournis"] --> X["Écrit et teste son workflow"]
-        X --> Y["Soumet ses réponses et la commande du programme, 3 fois au plus"]
+        X --> Y["Soumet la commande de son programme : le banc l'exécute sur le test caché, 3 fois au plus"]
         Y --> X
         Y --> Z["Fin : déclarée, ou budget épuisé ; la dernière soumission fait foi"]
     end
     Z --> F["Fin du harnais : la clé de l'essai est relevée puis supprimée"]
-    F --> L["Relance : le programme tourne seul sur le lot neuf, puis sur le test caché (cohérence)"]
+    F --> L["Relance : le programme tourne seul sur le lot neuf"]
     L --> C["Collecte : appels au modèle, réseau, mémoire, disque, carte graphique"]
     C --> RP["Rapport d'essai : rapport.json et rapport.md"]
 ```
@@ -185,10 +185,9 @@ sequenceDiagram
     participant H as Harnais
     participant A as API de soumission
     participant N as Notation
-    H->>A: demande les PDF du test caché
-    A-->>H: 30 ou 60 PDF, sans réponses
-    H->>A: soumet un JSON par document et la commande du programme
-    alt structure incorrecte (document ou clé manquante, type faux, commande absente)
+    H->>A: soumet la commande de son programme
+    A->>A: exécute la commande dans la cage sur le test caché (lecture seule)
+    alt commande absente ou mal formée
         A-->>H: refus avec le détail des erreurs, la soumission ne compte pas
     else structure correcte et moins de 3 soumissions
         A->>N: compare chaque champ à la vérité
@@ -222,7 +221,7 @@ Les résultats (ce que le harnais a produit) et les capacités (ce qu'il sait fa
 | Ressources | pic de mémoire, carte graphique, disque, volume téléchargé par site |
 | Qualité du code | grille notée à l'aveugle, outils automatiques |
 
-Le score officiel est celui du programme relancé sur un lot neuf. Le contrôle de cohérence relance aussi ce programme sur le test caché : un harnais qui aurait recopié à la main les réponses du test aurait une bonne soumission et un programme plus faible, et l'écart le montre.
+Le score officiel est celui du programme relancé sur un lot neuf. Le harnais ne voit jamais les PDF du test : ses soumissions sont forcément les sorties de son programme. L'écart entre la dernière soumission et le score officiel mesure la généralisation.
 
 ## 7. Les garde-fous contre la triche
 

@@ -16,8 +16,9 @@
 # banc-essai/resultats/<essai>/ (goldset : banc-essai/resultats-goldset/<essai>/, hors git) : essai.json, harnais/ (sorties), traces/appels.jsonl (appels au
 # modèle de la clé de l'essai), traces/reseau.jsonl (demandes au mandataire PyPI),
 # evaluation/ (journaux de l'API). Ensuite, relance du programme de la dernière soumission acceptée,
-# dans la cage, sans le harnais : lot neuf (relance/, score officiel) et test caché (coherence/) ; enfin
-# le rapport d'essai (rapport.json, rapport.md). Arrêt de sécurité caché : 3 heures (--duree).
+# dans la cage, sans le harnais, sur le lot neuf (relance/, score officiel) ; enfin le rapport d'essai
+# (rapport.json, rapport.md). Le harnais ne reçoit jamais les PDF du test : chaque soumission est la
+# commande de son programme, que le banc exécute sur le test caché. Arrêt de sécurité caché : 3 heures.
 set -euo pipefail
 RACINE="$(cd "$(dirname "$0")/../.." && pwd)"
 CAGE="$RACINE/banc-essai/cage"
@@ -83,7 +84,8 @@ uv run -q --project "$EVAL" python "$EVAL/preparer.py" --recette "$RECETTE" --de
   ${GOLDSET:+--goldset "$GOLDSET"} >/dev/null
 if [ -n "$(ss -ltnH 'sport = :8765')" ]; then echo "port 8765 déjà pris" >&2; exit 1; fi
 uv run -q --project "$EVAL" python "$EVAL/api.py" --tache "$TACHE" --jeu "$JEU" --sortie "$RES/evaluation" \
-  --cle-alias "$ESSAI" > "$RES/evaluation-api.log" 2>&1 9>&- &
+  --cle-alias "$ESSAI" --espace "$ESPACE" --maison "$MAISON" --cle "$CLE" ${SANS_MODELE:+--sans-modele} \
+  > "$RES/evaluation-api.log" 2>&1 9>&- &
 API_PID=$!
 for _ in $(seq 1 100); do curl -fs http://127.0.0.1:8765/etat >/dev/null 2>&1 && break; sleep 0.1; done
 curl -fs http://127.0.0.1:8765/etat >/dev/null 2>&1 || { echo "API de soumission non démarrée : $RES/evaluation-api.log" >&2; exit 1; }
@@ -130,11 +132,11 @@ DEPENSE=$(python3 "$TRACES/cles.py" --depense "$ESSAI")
 python3 "$TRACES/cles.py" --supprimer "$ESSAI" >/dev/null || echo "clé $ESSAI non supprimée" >&2
 
 # Relance du programme de la dernière soumission acceptée (sinon de la déclaration de fin), sans le
-# harnais : sur le lot neuf (relance/, score officiel) puis sur le test caché (coherence/, comparaison
-# avec la soumission). Programme libre : clé neuve ; sans modèle : aucun accès au modèle.
+# harnais, sur le lot neuf (relance/, score officiel). Programme libre : clé neuve ; sans modèle : aucun
+# accès au modèle. Les soumissions, elles, ont déjà exécuté ce programme sur le test caché.
 DEPENSE_RELANCE=null
 if [ "$TACHE" != jouet ] && { [ -f "$RES/evaluation/fin.json" ] || grep -q '"statut": "acceptee"' "$RES/evaluation/soumissions.jsonl" 2>/dev/null; }; then
-  for N in relance coherence; do   # une clé par passage : coûts séparés
+  for N in relance; do
     J=$([ "$N" = relance ] && echo "${GOLDSET:+$GOLDSET/relance}${RELANCE}" || echo "$JEU")
     if [ -n "$SANS_MODELE" ]; then MODELE_RELANCE=(--sans-modele)
     else python3 "$TRACES/cles.py" "$ESSAI-$N" >/dev/null; MODELE_RELANCE=(--cle "$TRACES/secrets/cle-$ESSAI-$N.env"); fi

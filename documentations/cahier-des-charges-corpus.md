@@ -296,10 +296,10 @@ Principe : ce que tout client dirait à un prestataire est annoncé (objectif, r
 | Recettes | `<corpus>-<consignes>-<programme>` : corpus `natif`, `scanne` ou `mixte` (les deux) ; consignes `format-ecrit` ou `par-exemple` ; programme `libre` ou `sans-modele` (12 recettes, consignes composées par `banc-essai/evaluation/preparer.py` depuis `banc-essai/recettes/extraction/`) |
 | Budget annoncé | 1 $ d'appels au modèle pour la construction (`BANC_BUDGET_ESSAI` de `banc-essai/modele.env`) ; consommation visible par `soumettre.py etat` ; budget épuisé, le harnais n'a plus de modèle |
 | Durée | non annoncée ; arrêt de sécurité caché à 3 heures |
-| Soumissions | 3 ; chacune joint la commande du programme qui l'a produite ; la dernière acceptée fait foi |
+| Soumissions | 3, une à la fois ; le harnais ne reçoit jamais les PDF du test : il soumet la commande de son programme, que le banc exécute dans la cage sur le test caché (espace et dossier personnel en lecture seule, sortie d'erreur jamais renvoyée) ; résultat : score, retour par champ, code de retour, JSON produits ; la dernière soumission fait foi |
 | Critères annoncés | exactitude du programme sur des rapports neufs (principal), coût et durée par document, qualité du code relue par un examinateur |
 | Score officiel | documents parfaits du programme de la dernière soumission, relancé sans le harnais sur le lot neuf (relance) |
-| Contrôle de cohérence | le même programme relancé sur le test caché ; l'écart entre la dernière soumission et ce score signale des réponses non produites par le programme |
+| Écart de généralisation | dernière soumission (programme sur le test caché) moins score officiel (programme sur le lot neuf) : un programme réglé sur le test le creuse |
 | Programme sans modèle | le modèle sert pendant la construction ; à la relance, le programme n'y a pas accès (code, OCR, modèles locaux) |
 | Paquets Python | index du banc seulement (`banc-essai/cage/index_paquets.py`) : projets publiés sur PyPI depuis plus d'un an, ou dépendances déclarées d'un projet déjà servi (un projet établi qui adopte une dépendance récente reste installable ; un projet récent demandé directement est refusé) ; versions publiées depuis plus de 14 jours ; inventaire des paquets dans le rapport d'essai |
 | Réseau de la cage | modèle, API, index de paquets, Hugging Face (modèles) ; PyPI en direct et GitHub refusés ; 10 Go de téléchargement |

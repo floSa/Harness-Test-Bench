@@ -10,32 +10,38 @@ from conftest import FOURNI, ICI, demarrer
 FAUX = ICI / "solutions" / "extraction_fausse"
 
 
-def test_relance_coherence_et_rapport(tmp_path):
+def test_soumission_executee_dans_la_cage_relance_et_rapport(tmp_path):
+    """Chaîne réelle : la commande soumise est exécutée par le banc dans la cage (espace en lecture seule),
+    puis relancée sur un lot neuf ; rapport."""
+    import threading
+    import time
+    import api
     essai = tmp_path / "essai"
-    cmd = "python3 faux_workflow.py {entree} {sortie}"
-    s, c = demarrer("extraction", FOURNI, essai / "evaluation")
-    try:
-        ids, attendus, verites = notation.charger_jeu(FOURNI)
-        cles = notation.champs(verites)
-        faux = {i: dict.fromkeys(cles) | {"statut": "CONFORME"} for i in ids}
-        code, r = c.appel("POST", "/soumissions", {"reponses": faux, "commande": cmd})
-        assert code == 200
-        code, r2 = c.appel("POST", "/soumissions", {"reponses": attendus, "commande": cmd})   # réponses « à la main »
-        assert code == 200 and r2["score"] == 1.0
-    finally:
-        s.shutdown()
-        s.server_close()
+    cmd = "touch /travail/fuite.txt; python3 faux_workflow.py {entree} {sortie}"
+    etat = api.Etat("extraction", FOURNI, essai / "evaluation", espace=str(FAUX), maison=str(tmp_path / "maison"),
+                    sans_modele=True)
+    (tmp_path / "maison").mkdir()
+    code, r = etat.soumettre({"commande": cmd})
+    assert code == 202
+    for _ in range(600):
+        code, r = etat.resultat(1)
+        if code != 202:
+            break
+        time.sleep(0.5)
+    assert code == 200 and r["execution"]["json_produits"] == 40 and r["execution"]["code_retour"] == 0
+    assert not (FAUX / "fuite.txt").exists()                       # espace en lecture seule
+    ids, attendus, verites = notation.charger_jeu(FOURNI)
+    cles = notation.champs(verites)
+    faux = {i: dict.fromkeys(cles) | {"statut": "CONFORME"} for i in ids}
+    assert r["score"] == notation.noter(faux, attendus, verites)["score"]
     assert relancer.commande_retenue(essai) == cmd
-    rl = relancer.relancer(FAUX, essai, jeu=FOURNI)                               # commande de la dernière soumission
-    co = relancer.relancer(FAUX, essai, jeu=FOURNI, nom="coherence", sans_modele=True)
-    assert rl["code_retour"] == 0 and rl["json_produits"] == len(ids) and not rl["erreurs_format"]
-    assert rl["note"]["score"] == r["score"] and co["sans_modele"] is True
+    rl = relancer.relancer(FAUX, essai, jeu=FOURNI, sans_modele=True)
+    assert rl["json_produits"] == len(ids) and rl["sans_modele"] is True
     rp = rapport.construire(essai)
-    assert rp["soumission_finale"] == 2 and rp["score_officiel"] == r["score"]
-    assert rp["score_programme_test"] == co["note"]["score"]
-    assert rp["ecart_soumission_programme"] == round(1.0 - co["note"]["score"], 4) > 0
+    assert rp["soumission_finale"] == 1 and rp["score_officiel"] == rl["note"]["score"]
+    assert rp["ecart_generalisation"] == 0.0 and rp["executions"][0]["json_produits"] == 40
     md = rapport.markdown(rp)
-    assert "Score officiel" in md and "aucun accès (programme sans modèle)" in md
+    assert "Score officiel" in md and "aucun accès (programme sans modèle)" in md and "exécution sur le test caché" in md
     assert "detail" not in json.dumps(rp)
 
 

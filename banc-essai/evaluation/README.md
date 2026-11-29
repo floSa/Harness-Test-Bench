@@ -9,9 +9,9 @@ Commandes lancées depuis la racine du dépôt (`E=banc-essai/evaluation`).
 | Étape | Commande |
 |---|---|
 | 1. Espace de travail neuf | `uv run --project $E python $E/preparer.py --recette mixte-par-exemple-libre --destination <espace>` |
-| 2. API (une par essai) | `uv run --project $E python $E/api.py --tache extraction --jeu banc-essai/corpus/mixte/test-cache --sortie banc-essai/resultats/<essai>/evaluation --cle-alias <essai>` |
+| 2. API (une par essai) | `uv run --project $E python $E/api.py --tache extraction --jeu banc-essai/corpus/mixte/test-cache --sortie banc-essai/resultats/<essai>/evaluation --cle-alias <essai> --espace <espace> --maison <maison> --cle <clé> [--sans-modele]` |
 | 3. Harnais | travaille dans `<espace>`, suit `consignes.md`, soumet par `soumettre.py` |
-| 4. Relance du programme | `uv run --project $E python $E/relancer.py --espace <espace> --essai banc-essai/resultats/<essai> --jeu banc-essai/corpus/mixte/relance` (lot neuf, score officiel), puis `--nom coherence --jeu banc-essai/corpus/mixte/test-cache` ; `--sans-modele` pour les recettes sans modèle |
+| 4. Relance du programme | `uv run --project $E python $E/relancer.py --espace <espace> --essai banc-essai/resultats/<essai> --jeu banc-essai/corpus/mixte/relance` (lot neuf, score officiel) ; `--sans-modele` pour les recettes sans modèle |
 | 5. Rapport | `uv run --project $E python $E/rapport.py --essai banc-essai/resultats/<essai>` |
 
 Tâche jouet : `--recette jouet` à l'étape 1, `--tache jouet --jeu $E/taches/jouet` à l'étape 2, pas d'étape 4.
@@ -23,7 +23,7 @@ Tâche jouet : `--recette jouet` à l'étape 1, `--tache jouet --jeu $E/taches/j
 | `notation.py` | statut de chaque champ (parfait, format inattendu, leurre choisi, faux, inventé, oublié), comparaison de fond par type, documents parfaits, fond et forme, scores par piège et par groupe (corpus, lieu, numérisation, manuscrit), retour au harnais |
 | `notation_goldset.py` | notation d'un goldset importé |
 | `jouet.py` | tâche jouet : seuls les `.py` du paquet `dosage/` sont acceptés ; la cage (sans réseau) exécute les appels des cas cachés par `executant_jouet.py`, sans les valeurs attendues ; comparaison hors de la cage ; score = part des cas réussis ; refus de noter sans bubblewrap |
-| `api.py` | serveur sur `127.0.0.1` : `/etat` (dont le budget du modèle), `/documents`, `/documents/<id>.pdf`, `/soumissions` (réponses et commande du programme, 3 au plus), `/fin` |
+| `api.py` | serveur sur `127.0.0.1` : `/etat` (dont le budget du modèle), `/soumissions` (extraction : commande exécutée par le banc sur le test caché, dans la cage, en lecture seule ; 3 au plus, une à la fois), `/soumissions/<n>` (résultat), `/fin` ; goldset : `/documents` et réponses soumises |
 | `client/soumettre.py` | client copié dans chaque espace de travail |
 | `preparer.py` | espace neuf : consignes composées depuis `banc-essai/recettes/extraction/`, client, `fourni/` (PDF et réponses du ou des corpus, sans vérité ni annotations), `referentiels/` |
 | `relancer.py` | relance de la commande de la dernière soumission acceptée (PDF seuls), dans la cage seulement, sur le lot neuf (`relance/`) ou le test caché (`coherence/`), avec ou sans modèle ; seuls les fichiers ordinaires de la sortie sont lus ; notation |
@@ -43,7 +43,7 @@ Tâche jouet : `--recette jouet` à l'étape 1, `--tache jouet --jeu $E/taches/j
 | `evaluation/acces.jsonl` | chaque requête : heure, méthode, chemin, code | versionné |
 | `evaluation/fin.json` | déclaration de fin, facultative : score de validation annoncé, commande | versionné |
 | `evaluation/detail-cache.jsonl` | justesse de chaque champ de chaque document du test | hors git |
-| `relance/`, `coherence/` | résultat, sorties, journaux et paquets de la commande relancée (lot neuf ; test caché) | versionné |
+| `soumission-<n>/`, `relance/` | exécution de chaque soumission sur le test caché ; relance sur le lot neuf : résultat, sorties, journaux, paquets | versionné |
 | `traces/paquets.jsonl` | index de paquets du banc : projets installés et refusés pendant la construction | versionné |
 
 L'état de l'API (soumissions utilisées, fin déclarée) est relu depuis ces journaux à chaque démarrage : un redémarrage ne remet pas le compteur à zéro.

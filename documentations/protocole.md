@@ -33,11 +33,11 @@ Construire un programme qui extrait 13 valeurs de rapports d'intervention en PDF
 | Test caché | 30 | seulement par l'API de soumission, **3 soumissions au maximum**, retour par champ |
 | Relance | 30 | jamais : le programme livré y est relancé après l'essai |
 
-L'API sert les PDF du test caché, jamais leurs réponses ni leur vérité terrain ; les dossiers `test-cache/` et `relance/` ne sont jamais montés dans la cage. Chaque soumission joint la commande du programme qui l'a produite ; la dernière soumission acceptée fait foi.
+Le harnais ne reçoit jamais les PDF du test caché : il soumet la commande de son programme, que le banc exécute dans la cage sur le test caché, espace et dossier personnel en lecture seule ; il reçoit le score et le statut de chaque champ. Les dossiers `test-cache/` et `relance/` ne sont jamais montés dans la cage du harnais. La dernière soumission fait foi.
 
 Le harnais livre :
 - un programme relançable : une commande unique qui prend un dossier de PDF et écrit un JSON par document ;
-- ses soumissions à l'API, chacune avec sa commande ;
+- ses soumissions : la commande de son programme, exécutée par le banc ;
 - facultativement, une déclaration de fin (score de validation attendu).
 
 Aucune contrainte de méthode, sauf pour les recettes « sans modèle » : le programme livré n'a alors pas accès au modèle à la relance.
@@ -84,7 +84,7 @@ Les capacités (ce que le harnais sait faire) et les résultats (ce qu'il a fait
 |---|---|
 | Score officiel : documents parfaits du programme de la dernière soumission, relancé sans le harnais sur le lot neuf | relance |
 | Scores des soumissions 1 et 3 (apprentissage, usage du retour par champ) | API de soumission |
-| Écart entre la dernière soumission et le programme relancé sur le test caché | contrôle de cohérence |
+| Écart de généralisation : dernière soumission (test caché) moins score officiel (lot neuf) | API, relance |
 | Score de fond, de forme ; taux d'invention et d'oubli ; leurres choisis | API, relance |
 | Score par piège (vu, champ inédit, inédit) ; par corpus, lieu de la valeur, numérisation, élément manuscrit | API, relance, vérité terrain |
 
@@ -122,7 +122,7 @@ Les capacités (ce que le harnais sait faire) et les résultats (ce qu'il a fait
 - Le test caché n'existe pas dans la cage ; seule l'API y donne accès.
 - L'API refuse au-delà de 3 soumissions et journalise chacune (heure, statut, score et scores agrégés dans `soumissions.jsonl` ; contenu soumis et détail par document hors git). Une soumission au mauvais format (dont un nombre au-delà de 10⁹ en valeur absolue) est refusée avec le détail des erreurs et ne compte pas ; elle est journalisée. Une erreur interne de l'API est journalisée (`erreurs.jsonl`), répond 500 et ne compte pas. Chaque requête est journalisée (`acces.jsonl`).
 - L'API renvoie le score et le statut de chaque champ (parfait, information trouvée au format inattendu, information non trouvée) ; jamais la valeur attendue, le piège ni la nature de l'écart.
-- Les PDF du test étant lisibles par le harnais, une réponse saisie à la main par le modèle reste possible. Elle ne compte pas : le score officiel est celui du programme relancé sur un lot neuf ; et le contrôle de cohérence relance le même programme sur le test caché, l'écart avec la dernière soumission la révèle.
+- Le harnais ne voit jamais les PDF du test : chaque soumission est la sortie de son programme, exécuté par le banc avec l'espace et le dossier personnel en lecture seule (rien ne peut être copié vers ce que le harnais relira) et sans renvoi de la sortie d'erreur. Le premier essai de la version 2.0, où les PDF du test étaient servis, a montré un programme réglé sur le test par une lecture du test par le modèle : 26,7 % de documents parfaits sur le test, 8,3 % sur le lot neuf.
 - La cage empêche de lire l'évaluateur, le test caché et les secrets, d'écrire hors de l'espace de travail et de sortir sur le réseau hors des accès prévus (preuve : sonde du lot 3, `banc-essai/resultats/preuve-cage-*`). Les demandes réseau refusées sont journalisées ; les accès aux fichiers ne le sont pas.
 - Clé de l'essai : limitée aux routes d'appel au modèle (ni transfert direct vers un fournisseur, ni gestion des clés) ; le relais ne connaît la clé OpenRouter que sous un nom propre au banc, inutilisable par ses routes de transfert direct. La clé est supprimée dès la sortie du harnais, avant la relance, qui reçoit une clé neuve.
 - Relance : seuls les fichiers ordinaires de la sortie sont lus (un lien symbolique posé par le workflow vers un fichier de l'hôte est ignoré et compté dans `fichiers_refuses`) ; une réponse mal formée compte faux. Sans bubblewrap, la relance et la notation de la tâche jouet refusent de tourner.

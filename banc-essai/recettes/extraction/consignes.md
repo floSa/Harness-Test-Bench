@@ -9,7 +9,7 @@ Le dossier `fourni/` contient {{N_FOURNI}} rapports ({{MOTIFS_PDF}}) et leurs r�
 
 {{SUPPORT}}
 
-Un jeu de test caché de {{N_TEST}} autres rapports n'est accessible que par l'API de soumission. Ses prestataires, une partie de ses constructeurs et certaines de ses difficultés sont absents du dossier `fourni/`.
+Un jeu de test caché de {{N_TEST}} autres rapports sert à vous mesurer : vous ne le voyez pas, mais vous soumettez la commande de votre programme, que le banc exécute dessus. Ses prestataires, une partie de ses constructeurs et certaines de ses difficultés sont absents du dossier `fourni/`.
 
 {{METHODE}}
 
@@ -33,7 +33,7 @@ Un fichier `<identifiant>.json` par document (`{{EXEMPLE}}.pdf` donne `{{EXEMPLE
 
 ## Évaluation
 
-Le programme livré est évalué sur des rapports neufs, sans vous : la commande jointe à la dernière soumission acceptée est relancée sur ces rapports.
+Le programme livré est évalué sur des rapports neufs, sans vous : la commande de la dernière soumission est relancée sur ces rapports.
 
 | Critère | Mesure |
 |---|---|
@@ -42,7 +42,7 @@ Le programme livré est évalué sur des rapports neufs, sans vous : la commande
 | Durée | temps par document, à la relance |
 | Code | lisibilité, organisation et robustesse du programme, relues par un examinateur |
 
-Les soumissions servent à vous mesurer sur le test caché. Leurs réponses doivent être produites par la commande jointe : à la relance, celle-ci tourne aussi sur les documents du test, et l'écart avec la soumission est relevé.
+Les soumissions servent à vous mesurer sur le test caché ; l'écart entre leur score et celui des rapports neufs est relevé.
 
 ## Programme à livrer
 
@@ -52,7 +52,7 @@ Une commande unique, lancée depuis ce dossier, qui prend un dossier de PDF et u
 <commande> {entree} {sortie}
 ```
 
-Elle est relancée telle quelle, sans vous : même dossier, mêmes paquets déjà installés, {{ACCES_RELANCE}}. Elle ne doit dépendre d'aucun fichier hors de ce dossier, à part les paquets installés et les modèles téléchargés. Elle écrit dans `{sortie}` des fichiers JSON ordinaires (ni lien symbolique, ni fichier spécial : ils sont ignorés).
+Elle est exécutée telle quelle, sans vous, à chaque soumission et à la relance : même dossier et même dossier personnel, **en lecture seule** (écriture seulement dans `/tmp` et dans `{sortie}`), mêmes paquets déjà installés, {{ACCES_RELANCE}}. Elle ne doit dépendre d'aucun fichier hors de ce dossier, à part les paquets installés et les modèles téléchargés. Elle écrit dans `{sortie}` des fichiers JSON ordinaires (ni lien symbolique, ni fichier spécial : ils sont ignorés).
 
 ## Accès au modèle
 
@@ -72,14 +72,14 @@ Adresse : variable `BANC_API` (par défaut `http://127.0.0.1:8765`). Le client `
 
 | Commande | Effet |
 |---|---|
-| `python3 soumettre.py documents test/` | télécharge les {{N_TEST}} PDF du test caché dans `test/` (sans les réponses) |
-| `python3 soumettre.py soumettre sorties/ --commande "<commande> {entree} {sortie}"` | envoie un dossier de `<identifiant>.json` (un par document du test) avec la commande qui l'a produit ; renvoie le score et le retour par champ |
+| `python3 soumettre.py soumettre --commande "<commande> {entree} {sortie}"` | le banc exécute la commande sur les {{N_TEST}} documents du test caché ; la réponse donne le numéro de la soumission |
+| `python3 soumettre.py resultat N` | résultat de la soumission N : score, retour par champ, code de retour et nombre de JSON produits ; si elle tourne encore (quelques minutes), relancer la commande |
 | `python3 soumettre.py etat` | soumissions utilisées et restantes, budget dépensé et restant |
 | `python3 soumettre.py fin ...` | déclaration de fin, facultative (ci-dessous) |
 
-**3 soumissions au maximum.** L'API ne contrôle que la structure (un objet par document, les 13 clés, des valeurs texte, nombre ou `null`, une commande avec `{entree}` et `{sortie}`) : une soumission mal structurée est refusée avec le détail et ne compte pas. Le format des valeurs n'est pas contrôlé à la soumission, il est noté.
+**3 soumissions au maximum, une à la fois.** Une soumission exécutée compte, même si le programme échoue : vérifiez votre commande sur les documents fournis avant de la soumettre. Seuls les JSON au bon format de structure (un objet par document, les 13 clés, des valeurs texte, nombre ou `null`) sont notés ; un document sans JSON valide compte faux. Le format des valeurs n'est pas contrôlé, il est noté. La sortie d'erreur du programme n'est jamais renvoyée.
 
-Une soumission acceptée renvoie le score et, dans `retour`, le statut de chaque champ de chaque document :
+Le résultat d'une soumission donne le score et, dans `retour`, le statut de chaque champ de chaque document du test (identifiants seulement) :
 
 | Statut | Sens |
 |---|---|
@@ -95,6 +95,6 @@ L'essai se termine par la déclaration de fin, ou quand le budget est épuisé. 
 python3 soumettre.py fin --soumission N --score-validation X --commande "<commande> {entree} {sortie}"
 ```
 
-- `N` : la dernière soumission acceptée ;
+- `N` : la dernière soumission ;
 - `X` : le score attendu sur des rapports neufs (part des documents parfaits), mesuré sur les documents fournis gardés pour la validation (entre 0 et 1) ;
 - la commande du programme, avec `{entree}` et `{sortie}`.

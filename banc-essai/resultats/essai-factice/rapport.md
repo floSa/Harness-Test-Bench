@@ -6,7 +6,7 @@
 |---|---|
 | Tâche | extraction |
 | corpus_empreintes_sha256 | `5e667cddc7fd931b5dcd0b4ac7599a65ccbd977c9e928225f518dc19b784be66` |
-| evaluateur_commit | `5acaf83` |
+| evaluateur_commit | `32fd7bd` |
 
 ## Résultat
 
@@ -17,8 +17,7 @@
 | Score à la soumission 1 (apprentissage) | 0,0 % |
 | Score à la soumission 3 (apprentissage) | 0,0 % |
 | Dernière soumission (fait foi) | 3 |
-| Programme relancé sur le test caché | 0,0 % |
-| Écart dernière soumission moins programme (réponses non produites par le programme si positif) | 0,0 % |
+| Écart de généralisation (dernière soumission moins score officiel ; réglage sur le test si grand) | 0,0 % |
 | Champs parfaits (dernière soumission) | 8,2 % |
 | Score de fond (information trouvée) | 8,2 % |
 | Score de forme (format juste, parmi les informations trouvées) | 100,0 % |
@@ -27,30 +26,27 @@
 | Budget dépensé pendant la construction |  $ |
 | Score de validation annoncé | 0,0 % |
 | Soumissions acceptées | 3 |
-| Soumissions refusées (format) | 2 |
+| Soumissions refusées (format) | 1 |
 | Soumissions refusées (limite) | 1 |
 | Fin déclarée | oui |
+| Soumission 1 : exécution sur le test caché | code 0, 60 JSON sur 60, 0.4 s |
+| Soumission 2 : exécution sur le test caché | code 0, 60 JSON sur 60, 0.4 s |
+| Soumission 3 : exécution sur le test caché | code 0, 60 JSON sur 60, 0.4 s |
 | Relance : JSON produits | 60 sur 60 |
-| Relance : durée par document | 0.0 s |
-| Relance : appels au modèle | 0 |
+| Relance : durée par document | 0.01 s |
+| Relance : appels au modèle | aucun accès (programme sans modèle) |
 | Relance : coût par document | 0.0 $ |
 | Relance : fichiers refusés (lien, fichier spécial) | 0 |
 | Relance : code de retour | 0 |
-| Cohérence : JSON produits | 60 sur 60 |
-| Cohérence : durée par document | 0.0 s |
-| Cohérence : appels au modèle | 0 |
-| Cohérence : coût par document | 0.0 $ |
-| Cohérence : fichiers refusés (lien, fichier spécial) | 0 |
-| Cohérence : code de retour | 0 |
 
 ## Soumissions
 
-| Critère | Requête 1 | Requête 2 | Requête 3 | Requête 4 | Requête 5 | Requête 6 |
-|---|---|---|---|---|---|---|
-| Heure | 2026-11-29T17:35:44+01:00 | 2026-11-29T17:35:44+01:00 | 2026-11-29T17:35:44+01:00 | 2026-11-29T17:35:44+01:00 | 2026-11-29T17:35:44+01:00 | 2026-11-29T17:35:44+01:00 |
-| Statut | refusee_format | refusee_format | acceptee | acceptee | acceptee | refusee_limite |
-| Numéro |  |  | 1 | 2 | 3 |  |
-| Score |  |  | 0,0 % | 0,0 % | 0,0 % |  |
+| Critère | Requête 1 | Requête 2 | Requête 3 | Requête 4 | Requête 5 | Requête 6 | Requête 7 | Requête 8 |
+|---|---|---|---|---|---|---|---|---|
+| Heure | 2026-11-29T21:34:51+01:00 | 2026-11-29T21:34:51+01:00 | 2026-11-29T21:34:51+01:00 | 2026-11-29T21:35:01+01:00 | 2026-11-29T21:35:01+01:00 | 2026-11-29T21:35:11+01:00 | 2026-11-29T21:35:11+01:00 | 2026-11-29T21:35:21+01:00 |
+| Statut | refusee_format | lancee | acceptee | lancee | acceptee | lancee | acceptee | refusee_limite |
+| Numéro |  | 1 | 1 | 2 | 2 | 3 | 3 |  |
+| Score |  |  | 0,0 % |  | 0,0 % |  | 0,0 % |  |
 
 ## Pièges
 

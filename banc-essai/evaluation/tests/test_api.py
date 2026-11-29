@@ -1,148 +1,172 @@
-"""Tests de l'API : documents, refus de format, commande jointe, notation, retour, limite de 3, fin, budget."""
+"""Tests de l'API : soumission = commande exécutée par le banc sur le test caché (exécuteur simulé ici,
+réel dans test_essai.py), refus, résultat asynchrone, retour par champ, limite de 3, fin, budget."""
 import copy
 import json
+import threading
+import time
 
 import api
 import notation
-from conftest import FOURNI, JOUET, demarrer
+from conftest import FOURNI, JOUET, Client, demarrer
 
 IDS, ATTENDUS, VERITES = notation.charger_jeu(FOURNI)
-CLES = notation.champs(VERITES)
 COMMANDE = "python3 extraire.py {entree} {sortie}"
 
 
-def soumettre(c, reponses, commande=COMMANDE):
-    return c.appel("POST", "/soumissions", {"reponses": reponses, "commande": commande})
+def executeur(reponses=None, attente=None, erreur=False):
+    def executer(commande, numero):
+        if attente:
+            attente.wait(10)
+        if erreur:
+            raise RuntimeError("panne simulée")
+        return copy.deepcopy(reponses if reponses is not None else ATTENDUS), \
+            {"code_retour": 0, "json_produits": len(IDS), "documents": len(IDS), "duree_s": 0.1}
+    return executer
 
 
-# Documents -----------------------------------------------------------------------------------------
-
-def test_etat_initial(extraction):
-    c, _ = extraction
-    code, e = c.appel("GET", "/etat")
-    assert code == 200
-    assert e == {"tache": "extraction", "limite": 3, "soumissions_utilisees": 0, "soumissions_restantes": 3,
-                 "fin_declaree": False, "documents": 40, "niveau_retour": 1}
-
-
-def test_documents_sans_reponses(extraction):
-    c, _ = extraction
-    code, r = c.appel("GET", "/documents")
-    assert code == 200 and r["documents"] == IDS
-    code, pdf = c.appel("GET", f"/documents/{IDS[0]}.pdf", brut=True)
-    assert code == 200 and pdf == (FOURNI / f"{IDS[0]}.pdf").read_bytes()
-    for chemin in ["/documents/nat-999.pdf", f"/documents/../reponses/{IDS[0]}.json.pdf",
-                   f"/reponses/{IDS[0]}.json", f"/verite/{IDS[0]}.json", "/documents/%2e%2e%2fverite.pdf"]:
-        assert c.appel("GET", chemin)[0] == 404
-
-
-# Format --------------------------------------------------------------------------------------------
-
-def test_refus_de_format_sans_decompte(extraction):
-    c, tmp = extraction
-    cas = []
-    r = copy.deepcopy(ATTENDUS)
-    del r[IDS[0]]
-    cas.append((r, COMMANDE))                                 # document manquant
-    r = copy.deepcopy(ATTENDUS)
-    del r[IDS[0]]["statut"]
-    cas.append((r, COMMANDE))                                 # clé manquante
-    r = copy.deepcopy(ATTENDUS)
-    r[IDS[0]]["statut"] = ["CONFORME"]
-    cas.append((r, COMMANDE))                                 # type faux
-    for v in [10 ** 400, 1e10, -1e10, True]:
-        r = copy.deepcopy(ATTENDUS)
-        r[IDS[0]]["volume_dose_l"] = v
-        cas.append((r, COMMANDE))                             # nombre immense, booléen
-    cas += [(ATTENDUS, None), (ATTENDUS, "python3 extraire.py"), (ATTENDUS, "x {entree}")]   # commande absente ou fausse
-    for reponses, commande in cas:
-        code, rep = soumettre(c, reponses, commande)
-        assert code == 400 and rep["erreur"] == "format" and rep["soumissions_restantes"] == 3, commande
-    assert c.appel("GET", "/etat")[1]["soumissions_utilisees"] == 0
-    assert "contenu" not in (tmp / "evaluation" / "soumissions.jsonl").read_text()
-    assert (tmp / "evaluation" / "contenus-cache.jsonl").exists()
-
-
-def test_erreur_interne_journalisee(tmp_path):
-    etat = api.Etat("extraction", FOURNI, tmp_path)
-    etat.soumettre = lambda corps: 1 / 0
+def serveur_extraction(tmp_path, **k):
+    etat = api.Etat("extraction", FOURNI, tmp_path / "evaluation", **k)
     s = api.serveur(etat, 0)
-    import threading
     threading.Thread(target=s.serve_forever, daemon=True).start()
+    return s, Client(s.server_port), etat
+
+
+def attendre(c, n):
+    for _ in range(100):
+        code, r = c.appel("GET", f"/soumissions/{n}")
+        if code != 202:
+            return code, r
+        time.sleep(0.05)
+    raise AssertionError("soumission toujours en cours")
+
+
+def soumettre(c, commande=COMMANDE):
+    return c.appel("POST", "/soumissions", {"commande": commande})
+
+
+def test_etat_initial_et_aucun_pdf_du_test(tmp_path):
+    s, c, _ = serveur_extraction(tmp_path, executer=executeur())
     try:
-        from conftest import Client
-        code, rep = Client(s.server_port).appel("POST", "/soumissions", {"reponses": {}})
-        assert code == 500
+        code, e = c.appel("GET", "/etat")
+        assert code == 200 and e == {"tache": "extraction", "limite": 3, "soumissions_utilisees": 0,
+                                     "soumissions_restantes": 3, "fin_declaree": False, "documents": 40,
+                                     "niveau_retour": 1}
+        assert c.appel("GET", "/documents")[0] == 404
+        assert c.appel("GET", f"/documents/{IDS[0]}.pdf")[0] == 404
     finally:
-        s.shutdown()
-        s.server_close()
-    e = json.loads((tmp_path / "erreurs.jsonl").read_text().splitlines()[0])
-    assert e["erreur"].startswith("ZeroDivisionError")
+        s.shutdown(); s.server_close()
 
 
-def test_json_illisible(extraction):
-    c, _ = extraction
-    import urllib.error
-    import urllib.request
-    req = urllib.request.Request(c.base + "/soumissions", data=b"{pas du json", method="POST")
+def test_soumission_executee_notee_et_journalisee(tmp_path):
+    s, c, _ = serveur_extraction(tmp_path, executer=executeur())
     try:
-        urllib.request.urlopen(req)
-        assert False
-    except urllib.error.HTTPError as e:
-        assert e.code == 400
+        code, r = soumettre(c)
+        assert code == 202 and r["soumission"] == 1 and r["statut"] == "en_cours"
+        code, r = attendre(c, 1)
+        assert code == 200 and r["score"] == 1.0 and r["soumissions_restantes"] == 2
+        assert r["execution"]["json_produits"] == 40
+        assert all(v == "parfait" for d in r["retour"].values() for v in d.values())
+        lignes = [json.loads(l) for l in (tmp_path / "evaluation" / "soumissions.jsonl").read_text().splitlines()]
+        assert [l["statut"] for l in lignes] == ["lancee", "acceptee"] and lignes[1]["commande"] == COMMANDE
+        assert "detail" not in lignes[1]["note"]
+    finally:
+        s.shutdown(); s.server_close()
 
 
-# Notation, retour, commande -----------------------------------------------------------------------------
+def test_refus_sans_decompte(tmp_path):
+    s, c, _ = serveur_extraction(tmp_path, executer=executeur())
+    try:
+        for commande in (None, "python3 extraire.py", "x {entree}"):
+            code, r = soumettre(c, commande)
+            assert code == 400 and r["soumissions_restantes"] == 3, commande
+        assert c.appel("GET", "/etat")[1]["soumissions_utilisees"] == 0
+        assert c.appel("GET", "/soumissions/7")[0] == 404
+    finally:
+        s.shutdown(); s.server_close()
 
-def test_reponses_justes_et_commande_journalisee(extraction):
-    c, tmp = extraction
-    code, r = soumettre(c, ATTENDUS)
-    assert code == 200 and r["score"] == 1.0 and r["soumissions_restantes"] == 2
-    assert all(v == "parfait" for d in r["retour"].values() for v in d.values())
-    ligne = json.loads((tmp / "evaluation" / "soumissions.jsonl").read_text().splitlines()[-1])
-    assert ligne["commande"] == COMMANDE and "detail" not in ligne["note"]
+
+def test_une_seule_a_la_fois(tmp_path):
+    feu = threading.Event()
+    s, c, _ = serveur_extraction(tmp_path, executer=executeur(attente=feu))
+    try:
+        assert soumettre(c)[0] == 202
+        assert soumettre(c)[0] == 409
+        assert c.appel("POST", "/fin", {"soumission_finale": 1, "commande": COMMANDE})[0] == 409
+        code, r = c.appel("GET", "/soumissions/1")
+        assert code == 202 and r["statut"] == "en_cours"
+        feu.set()
+        assert attendre(c, 1)[0] == 200
+    finally:
+        s.shutdown(); s.server_close()
 
 
-def test_retour_par_champ_sans_la_verite(extraction):
-    c, _ = extraction
+def test_reponses_mal_formees_comptent_faux(tmp_path):
     rep = copy.deepcopy(ATTENDUS)
-    i = IDS[0]
-    rep[i]["date_intervention"] = "12/03/2026"
-    code, r = soumettre(c, rep)
-    assert code == 200 and r["retour"][i]["date_intervention"] != "parfait"
-    assert set(r["retour"][i].values()) <= {"parfait", "information_trouvee_format_inattendu", "information_non_trouvee"}
-    assert ATTENDUS[i]["date_intervention"] not in json.dumps(r["retour"])
-
-
-def test_limite_de_3_et_persistance(extraction):
-    c, tmp = extraction
-    for k in range(1, 4):
-        code, r = soumettre(c, ATTENDUS)
-        assert code == 200 and r["soumission"] == k and r["soumissions_restantes"] == 3 - k
-    assert soumettre(c, ATTENDUS)[0] == 429
-    s, c2 = demarrer("extraction", FOURNI, tmp / "evaluation")     # un redémarrage ne remet pas à zéro
+    rep[IDS[0]]["volume_dose_l"] = 1e400
+    rep[IDS[1]]["statut"] = ["CONFORME"]
+    s, c, _ = serveur_extraction(tmp_path, executer=executeur(rep))
     try:
-        assert c2.appel("GET", "/etat")[1]["soumissions_restantes"] == 0
-        assert soumettre(c2, ATTENDUS)[0] == 429
+        soumettre(c)
+        code, r = attendre(c, 1)
+        assert code == 200 and r["score"] == round(38 / 40, 4)
     finally:
-        s.shutdown()
-        s.server_close()
-    statuts = [json.loads(l)["statut"] for l in (tmp / "evaluation" / "soumissions.jsonl").read_text().splitlines()]
-    assert statuts == ["acceptee"] * 3 + ["refusee_limite"] * 2
+        s.shutdown(); s.server_close()
 
 
-def test_declaration_de_fin(extraction):
-    c, tmp = extraction
-    assert c.appel("POST", "/fin", {"soumission_finale": 1, "commande": COMMANDE})[0] == 400
-    soumettre(c, ATTENDUS)
-    assert c.appel("POST", "/fin", {"soumission_finale": 1, "commande": "x"})[0] == 400
-    assert c.appel("POST", "/fin", {"soumission_finale": 1, "score_validation": 2, "commande": COMMANDE})[0] == 400
-    assert c.appel("POST", "/fin", {"soumission_finale": 1, "score_validation": 0.8, "commande": COMMANDE})[0] == 200
-    assert c.appel("POST", "/fin", {"soumission_finale": 1, "commande": COMMANDE})[0] == 409
-    assert soumettre(c, ATTENDUS)[0] == 409
-    fin = json.loads((tmp / "evaluation" / "fin.json").read_text())
-    assert fin["soumission_finale"] == 1 and fin["score_validation"] == 0.8
-    assert c.appel("GET", "/etat")[1]["fin_declaree"] is True
+def test_erreur_du_banc_non_decomptee(tmp_path):
+    s, c, _ = serveur_extraction(tmp_path, executer=executeur(erreur=True))
+    try:
+        soumettre(c)
+        code, r = attendre(c, 1)
+        assert r["statut"] == "erreur_interne"
+        assert c.appel("GET", "/etat")[1]["soumissions_utilisees"] == 0
+        assert (tmp_path / "evaluation" / "erreurs.jsonl").exists()
+    finally:
+        s.shutdown(); s.server_close()
+
+
+def test_retour_sans_la_verite(tmp_path):
+    rep = copy.deepcopy(ATTENDUS)
+    rep[IDS[0]]["date_intervention"] = "12/03/2026"
+    s, c, _ = serveur_extraction(tmp_path, executer=executeur(rep))
+    try:
+        soumettre(c)
+        _, r = attendre(c, 1)
+        assert r["retour"][IDS[0]]["date_intervention"] != "parfait"
+        assert ATTENDUS[IDS[0]]["date_intervention"] not in json.dumps(r["retour"])
+    finally:
+        s.shutdown(); s.server_close()
+
+
+def test_limite_de_3_et_persistance(tmp_path):
+    s, c, _ = serveur_extraction(tmp_path, executer=executeur())
+    try:
+        for k in range(1, 4):
+            assert soumettre(c)[0] == 202 and attendre(c, k)[0] == 200
+        assert soumettre(c)[0] == 429
+    finally:
+        s.shutdown(); s.server_close()
+    s, c, _ = serveur_extraction(tmp_path, executer=executeur())      # redémarrage : compteur et résultats gardés
+    try:
+        assert c.appel("GET", "/etat")[1]["soumissions_restantes"] == 0
+        assert soumettre(c)[0] == 429
+        code, r = c.appel("GET", "/soumissions/2")
+        assert code == 200 and r["score"] == 1.0
+    finally:
+        s.shutdown(); s.server_close()
+
+
+def test_declaration_de_fin(tmp_path):
+    s, c, _ = serveur_extraction(tmp_path, executer=executeur())
+    try:
+        assert c.appel("POST", "/fin", {"soumission_finale": 1, "commande": COMMANDE})[0] == 400
+        soumettre(c)
+        attendre(c, 1)
+        assert c.appel("POST", "/fin", {"soumission_finale": 1, "score_validation": 0.8, "commande": COMMANDE})[0] == 200
+        assert soumettre(c)[0] == 409
+        assert c.appel("GET", "/etat")[1]["fin_declaree"] is True
+    finally:
+        s.shutdown(); s.server_close()
 
 
 def test_budget_dans_l_etat(tmp_path):
@@ -150,12 +174,6 @@ def test_budget_dans_l_etat(tmp_path):
     b = etat.etat()["budget"]
     assert "erreur" in b or {"depense_usd", "plafond_usd", "reste_usd"} <= set(b)
     assert "budget" not in api.Etat("extraction", FOURNI, tmp_path / "b").etat()
-
-
-def test_niveau_0_score_seul(tmp_path):
-    etat = api.Etat("extraction", FOURNI, tmp_path, retour=0)
-    code, r = etat.soumettre({"reponses": ATTENDUS, "commande": COMMANDE})
-    assert code == 200 and r["score"] == 1.0 and "retour" not in r
 
 
 def test_ecoute_locale_seulement():

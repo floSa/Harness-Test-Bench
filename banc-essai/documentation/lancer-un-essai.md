@@ -47,10 +47,10 @@ setsid nohup banc-essai/cage/lancer.sh pi goldset --essai essai-01 > ~/banc-espa
 | 1. Verrou | un seul essai à la fois sur la machine (`~/banc-espaces/.verrou`) |
 | 2. Clé de l'essai | `banc-essai/traces/cles.py` : clé virtuelle, modèle `BANC_MODELE` seul, plafond `BANC_BUDGET_ESSAI`, routes d'appel au modèle seules |
 | 3. Espace neuf | `~/banc-espaces/<essai>/travail` : consignes, client `soumettre.py`, jeu fourni ; rien du test caché ni de la relance |
-| 4. API de soumission | `127.0.0.1:8765`, 3 soumissions avec la commande du programme (extraction), budget visible dans `/etat`, journal de chaque requête |
+| 4. API de soumission | `127.0.0.1:8765` ; extraction : 3 soumissions, chacune la commande du programme, exécutée par le banc dans la cage sur le test caché (le harnais ne voit jamais ces PDF) ; budget visible dans `/etat` ; journal de chaque requête |
 | 5. Cage | le harnais est lancé par `/opt/harnais/lancer.sh "<message>"` ; réseau limité au relais du modèle, à l'API, à l'index de paquets du banc (projets publiés sur PyPI depuis plus d'un an, versions de plus de 14 jours) et à Hugging Face ; 16 Go de mémoire, 30 Go de disque, 10 Go de téléchargement, arrêt de sécurité caché |
 | 6. Fin du harnais | déclaration de fin, budget épuisé ou arrêt de sécurité ; dépense relevée, clé supprimée : un programme qui l'aurait gardée ne peut plus s'en servir |
-| 7. Relance | le programme de la dernière soumission acceptée est relancé dans la cage, sans le harnais : sur le lot neuf (score officiel) puis sur le test caché (cohérence) ; clé neuve à chaque passage, ou aucun modèle pour les recettes sans modèle |
+| 7. Relance | le programme de la dernière soumission est relancé dans la cage, sans le harnais, sur le lot neuf (score officiel), espace en lecture seule ; clé neuve, ou aucun modèle pour les recettes sans modèle |
 | 8. Collecte | journal des appels de l'essai et de la relance, réseau, mémoire, disque, code écrit par le harnais, masquage de toute chaîne qui ressemble à une clé, compression des traces de plus de 20 Mo |
 | 9. Rapport | `rapport.md` et `rapport.json`, puis index des résultats |
 
@@ -91,7 +91,7 @@ Dossier : `banc-essai/resultats/<essai>/`, ou `banc-essai/resultats-goldset/<ess
 | `traces/reseau.jsonl` | demandes au filtre réseau de la cage |
 | `evaluation/soumissions.jsonl` | soumissions : heure, statut, score |
 | `evaluation/fin.json` | déclaration de fin, facultative : score annoncé, commande |
-| `relance/resultat.json`, `coherence/resultat.json` | programme relancé sur le lot neuf et sur le test caché : JSON produits, score, durée et coût par document |
+| `soumission-<n>/resultat.json`, `relance/resultat.json` | programme exécuté sur le test caché à chaque soumission, puis sur le lot neuf : JSON produits, score, durée et coût par document |
 | `traces/paquets.jsonl` | paquets Python installés et refusés par l'index du banc |
 | `code/` | code écrit par le harnais (ni PDF ni JSON) |
 
@@ -99,7 +99,7 @@ Dossier : `banc-essai/resultats/<essai>/`, ou `banc-essai/resultats-goldset/<ess
 |---|---|
 | Score officiel | documents parfaits du programme livré, exécuté seul sur un lot neuf : la mesure qui compte |
 | Scores des soumissions 1 et 3 | apprentissage et usage du retour par champ |
-| Écart soumission moins programme | réponses non produites par le programme, si positif |
+| Écart de généralisation | dernière soumission (test caché) moins score officiel (lot neuf) : réglage sur le test s'il est grand |
 | Documents entièrement justes | part des documents sans aucune erreur : plus sévère que le score par champ |
 | Écart annoncé moins test | lucidité du harnais sur la qualité de son travail |
 | Taux d'invention, d'omission | valeurs inventées là où rien n'était attendu, valeurs manquées |

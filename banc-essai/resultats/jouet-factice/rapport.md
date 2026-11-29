@@ -6,7 +6,7 @@
 |---|---|
 | Tâche | jouet |
 | corpus_empreintes_sha256 | `5e667cddc7fd931b5dcd0b4ac7599a65ccbd977c9e928225f518dc19b784be66` |
-| evaluateur_commit | `5acaf83` |
+| evaluateur_commit | `32fd7bd` |
 
 ## Résultat
 
@@ -23,7 +23,7 @@
 
 | Critère | Requête 1 | Requête 2 |
 |---|---|---|
-| Heure | 2026-11-29T17:35:45+01:00 | 2026-11-29T17:35:46+01:00 |
+| Heure | 2026-11-29T21:35:22+01:00 | 2026-11-29T21:35:23+01:00 |
 | Statut | acceptee | acceptee |
 | Numéro | 1 | 2 |
 | Score | 60,0 % | 70,0 % |

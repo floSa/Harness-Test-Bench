@@ -4,14 +4,14 @@
         --essai banc-essai/resultats/<essai>
 
 Lit `<essai>/evaluation/soumissions.jsonl`, `fin.json`, `<essai>/essai.json` et, s'ils existent,
-`<essai>/relance/` (programme relancé sur le lot neuf) et `<essai>/coherence/` (programme relancé sur
-le test caché). Écrit `<essai>/rapport.json` et `<essai>/rapport.md` (scores agrégés seulement, aucun
+`<essai>/relance/` (programme relancé sur le lot neuf) et `<essai>/soumission-<n>/` (exécutions des
+soumissions sur le test caché). Écrit `<essai>/rapport.json` et `<essai>/rapport.md` (scores agrégés seulement, aucun
 détail par document du test caché).
 
 Extraction : la dernière soumission acceptée fait foi ; le score officiel est celui du programme
 relancé sur le lot neuf ; les scores des soumissions 1 et 3 mesurent l'apprentissage ; l'écart entre la
-dernière soumission et le programme relancé sur le test caché signale des réponses non produites par
-le programme.
+dernière soumission (programme sur le test caché) et le score officiel (programme sur le lot neuf)
+mesure la généralisation : un programme réglé sur le test caché le creuse.
 """
 import argparse
 import hashlib
@@ -121,9 +121,9 @@ def construire(essai):
         r["documents_parfaits"] = f"{note['documents_parfaits']} sur {note['documents']}"
         for k in ("champs_parfaits", "score_fond", "score_forme", "taux_invention", "taux_oubli"):
             r[k] = note.get(k)
-        if coherence:
-            r["score_programme_test"] = coherence["note"]["score"]
-            r["ecart_soumission_programme"] = round(finale["score"] - coherence["note"]["score"], 4)
+        if relance:
+            r["ecart_generalisation"] = round(finale["score"] - relance["note"]["score"], 4)
+        r["executions"] = [{"numero": l["numero"], **(l.get("execution") or {})} for l in acceptees]
         if construction:
             r["budget_depense_usd"] = construction.get("depense_cle_usd")
     return r
@@ -146,9 +146,8 @@ def markdown(r):
                   ("Score à la soumission 1 (apprentissage)", pc(r.get("score_soumission_1"))),
                   ("Score à la soumission 3 (apprentissage)", pc(r.get("score_soumission_3"))),
                   ("Dernière soumission (fait foi)", r["soumission_finale"] or ""),
-                  ("Programme relancé sur le test caché", pc(r.get("score_programme_test"))),
-                  ("Écart dernière soumission moins programme (réponses non produites par le programme si positif)",
-                   pc(r.get("ecart_soumission_programme"))),
+                  ("Écart de généralisation (dernière soumission moins score officiel ; réglage sur le test si grand)",
+                   pc(r.get("ecart_generalisation"))),
                   ("Champs parfaits (dernière soumission)", pc(r.get("champs_parfaits"))),
                   ("Score de fond (information trouvée)", pc(r.get("score_fond"))),
                   ("Score de forme (format juste, parmi les informations trouvées)", pc(r.get("score_forme"))),
@@ -159,7 +158,11 @@ def markdown(r):
                   ("Soumissions refusées (format)", r["refus_format"]),
                   ("Soumissions refusées (limite)", r["refus_limite"]),
                   ("Fin déclarée", "oui" if r["fin_declaree"] else "non")]
-        for n, x in (("Relance", rl), ("Cohérence", co)):
+        for e in r.get("executions") or []:
+            lignes.append((f"Soumission {e['numero']} : exécution sur le test caché",
+                           f"code {e.get('code_retour')}, {e.get('json_produits')} JSON sur {e.get('documents')}, "
+                           f"{e.get('duree_s')} s"))
+        for n, x in (("Relance", rl), ("Cohérence (essais antérieurs)", co)):
             if x:
                 lignes += [(f"{n} : JSON produits", f"{x['json_produits']} sur {x['documents']}"),
                            (f"{n} : durée par document", f"{x['duree_par_document_s']} s"),

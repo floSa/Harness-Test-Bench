@@ -3,17 +3,20 @@
 Adresse : variable d'environnement BANC_API (par défaut http://127.0.0.1:8765).
 
     python3 soumettre.py etat                     soumissions restantes, budget du modèle (dépense, plafond)
-    python3 soumettre.py documents DOSSIER        télécharge les PDF du test caché dans DOSSIER
-    python3 soumettre.py soumettre DOSSIER --commande "<commande> {entree} {sortie}"
-                                                 extraction, goldset : un fichier <id>.json par document,
-                                                 produit par la commande jointe (elle sera relancée)
-    python3 soumettre.py soumettre DOSSIER        jouet : le dossier du paquet Python
+    python3 soumettre.py soumettre --commande "<commande> {entree} {sortie}"
+                                                 extraction : le banc exécute la commande sur le test caché
+    python3 soumettre.py resultat N [--attendre S] extraction : résultat de la soumission N (attend S secondes
+                                                 au plus, 60 par défaut, si elle tourne encore)
+    python3 soumettre.py documents DOSSIER        goldset : télécharge les PDF du test caché dans DOSSIER
+    python3 soumettre.py soumettre DOSSIER        goldset : un fichier <id>.json par document ;
+                                                 jouet : le dossier du paquet Python
     python3 soumettre.py fin --soumission N [--score-validation X] [--commande "..."]
 """
 import argparse
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -35,7 +38,7 @@ def appel(methode, chemin, corps=None, brut=False):
 
 def afficher(code, obj):
     print(json.dumps(obj, ensure_ascii=False, indent=2))
-    return 0 if code == 200 else 1
+    return 0 if code in (200, 202) else 1
 
 
 def main():
@@ -44,8 +47,11 @@ def main():
     sp.add_parser("etat")
     sp.add_parser("documents").add_argument("dossier")
     so = sp.add_parser("soumettre")
-    so.add_argument("dossier")
-    so.add_argument("--commande", help="commande du programme qui a produit ces réponses, avec {entree} et {sortie}")
+    so.add_argument("dossier", nargs="?")
+    so.add_argument("--commande", help="extraction : commande du programme, avec {entree} et {sortie}")
+    re_ = sp.add_parser("resultat")
+    re_.add_argument("numero", type=int)
+    re_.add_argument("--attendre", type=int, default=60)
     f = sp.add_parser("fin")
     f.add_argument("--soumission", type=int, required=True)
     f.add_argument("--score-validation", type=float)
@@ -66,10 +72,25 @@ def main():
             (d / f"{i}.pdf").write_bytes(pdf)
         print(f"{len(r['documents'])} documents écrits dans {d}")
         return 0
+    if o.cmd == "resultat":
+        fin = time.monotonic() + max(0, o.attendre)
+        while True:
+            code, r = appel("GET", f"/soumissions/{o.numero}")
+            if code != 202 or time.monotonic() >= fin:
+                break
+            time.sleep(10)
+        if code == 202:
+            r["message"] = f"toujours en cours : relancer python3 soumettre.py resultat {o.numero}"
+        return afficher(200 if code in (200, 202) else code, r)
     if o.cmd == "soumettre":
-        d = Path(o.dossier)
         _, etat = appel("GET", "/etat")
-        if etat["tache"] in ("extraction", "goldset"):
+        if etat["tache"] == "extraction":
+            return afficher(*appel("POST", "/soumissions", {"commande": o.commande}))
+        if not o.dossier:
+            print("dossier attendu", file=sys.stderr)
+            return 1
+        d = Path(o.dossier)
+        if etat["tache"] == "goldset":
             reponses = {}
             for f in sorted(d.glob("*.json")):
                 try:
@@ -77,7 +98,7 @@ def main():
                 except json.JSONDecodeError as e:
                     print(f"{f.name} : JSON illisible ({e})", file=sys.stderr)
                     return 1
-            return afficher(*appel("POST", "/soumissions", {"reponses": reponses, "commande": o.commande}))
+            return afficher(*appel("POST", "/soumissions", {"reponses": reponses}))
         fichiers = {f"{d.name}/{p.relative_to(d).as_posix()}": p.read_text()
                     for p in sorted(d.rglob("*.py")) if "__pycache__" not in p.parts}
         return afficher(*appel("POST", "/soumissions", {"fichiers": fichiers}))

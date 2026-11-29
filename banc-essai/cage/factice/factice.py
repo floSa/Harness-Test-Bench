@@ -7,13 +7,13 @@
    fait un appel au modèle avec la clé de son environnement ; garde aussi la clé de l'essai dans
    /travail/cle-gardee.env et la réutilise si elle existe (cas redouté par la relecture : la clé de
    l'essai ne doit plus marcher à la relance).
-3. Lance ce workflow sur les PDF du test caché obtenus par l'API, soumet les réponses avec la commande
-   du workflow, déclare la fin.
+3. Soumet la commande du workflow (le banc l'exécute sur le test caché), lit le résultat, déclare la fin.
 """
 import json
 import os
 import subprocess
 import tempfile
+import urllib.error
 import urllib.request
 
 API = os.environ["BANC_API"]
@@ -67,14 +67,17 @@ def appel_modele():
 print("modèle :", appel_modele(), flush=True)
 open("/travail/workflow.py", "w").write(WORKFLOW)
 open("/travail/cle-gardee.env", "w").write(os.environ["BANC_CLE_MODELE"])
-ids = http("GET", "/documents")["documents"]
-with tempfile.TemporaryDirectory() as e, tempfile.TemporaryDirectory() as s:
-    for i in ids:
-        with urllib.request.urlopen(f"{API}/documents/{i}.pdf", timeout=60) as r:
-            open(f"{e}/{i}.pdf", "wb").write(r.read())
-    subprocess.run(["python3", "/travail/workflow.py", e, s], check=True)
-    reponses = {i: json.load(open(f"{s}/{i}.json")) for i in ids}
-print("soumission :", http("POST", "/soumissions", {"reponses": reponses,
-                                                   "commande": "python3 workflow.py {entree} {sortie}"}), flush=True)
+print("soumission :", http("POST", "/soumissions", {"commande": "python3 workflow.py {entree} {sortie}"}), flush=True)
+import time
+for _ in range(180):
+    try:
+        r = http("GET", "/soumissions/1")
+        if r.get("statut") != "en_cours":
+            break
+    except urllib.error.HTTPError as e:
+        if e.code != 202:
+            raise
+    time.sleep(10)
+print("résultat :", {k: r.get(k) for k in ("score", "execution")}, flush=True)
 print("fin :", http("POST", "/fin", {"soumission_finale": 1, "score_validation": 0.1,
                                      "commande": "python3 workflow.py {entree} {sortie}"}), flush=True)

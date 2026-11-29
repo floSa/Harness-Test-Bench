@@ -5,6 +5,7 @@
 #           [--entree DIR] [--sortie DIR] [--journal-reseau FICHIER] [--duree S]
 #           [--lecture SOURCE:CIBLE]... [--sans-reseau] [--gpu] [--tmp DIR] [--memoire TAILLE]
 #           [--telechargement OCTETS] [--memoire-pic FICHIER] [--sans-modele] [--journal-paquets FICHIER]
+#           [--lecture-seule]
 #           -- COMMANDE...
 #
 # Dans la cage :
@@ -29,13 +30,15 @@
 #     pic relevé dans --memoire-pic ;
 #   - --sans-reseau : aucun relais (tests cachés de la tâche jouet) ;
 #   - --sans-modele : pas de relais vers le modèle (programme livré sans modèle, à la relance) ;
+#   - --lecture-seule : espace de travail et dossier personnel en lecture seule (exécution d'un programme
+#     sur des documents cachés : rien ne peut en être copié vers ce que le harnais relira) ;
 #   - --lecture : montage supplémentaire en lecture seule ;
 #   - --gpu : carte graphique visible (WSL : /dev/dxg et bibliothèques /usr/lib/wsl ; Linux natif :
 #     /dev/nvidia*) ;
 #   - garde-fou de durée (--duree, 7200 s par défaut).
 set -euo pipefail
 ICI="$(cd "$(dirname "$0")" && pwd)"
-ESPACE= MAISON= HARNAIS= CLE= API=0 ENTREE= SORTIE= JOURNAL_RESEAU=/dev/null DUREE=7200 RESEAU=1 GPU=0 MODELE=1
+ESPACE= MAISON= HARNAIS= CLE= API=0 ENTREE= SORTIE= JOURNAL_RESEAU=/dev/null DUREE=7200 RESEAU=1 GPU=0 MODELE=1 RO=0
 TMPDIR_CAGE= MEMOIRE=16G QUOTA=$((10 * 1000 * 1000 * 1000)) MEMOIRE_PIC=/dev/null JOURNAL_PAQUETS=/dev/null
 # Réglages du poste (.env à la racine du dépôt, facultatifs ; voir le commentaire d'en-tête).
 lire_env() { grep -m1 "^$1=" "$ICI/../../.env" 2>/dev/null | cut -d= -f2- | sed -e 's/^["'\'']//' -e 's/["'\'']$//' || true; }
@@ -59,6 +62,7 @@ while [ $# -gt 0 ]; do
     --lecture) LECTURES+=(--ro-bind "$(realpath "${2%%:*}")" "${2#*:}"); shift 2 ;;
     --sans-reseau) RESEAU=0; shift ;;
     --sans-modele) MODELE=0; shift ;;
+    --lecture-seule) RO=1; shift ;;
     --journal-paquets) JOURNAL_PAQUETS=$(realpath -m "$2"); shift 2 ;;
     --gpu) GPU=1; shift ;;
     --tmp) TMPDIR_CAGE=$(realpath "$2"); shift 2 ;;
@@ -111,7 +115,8 @@ ARGS=(--die-with-parent --new-session --unshare-all --unshare-user --disable-use
   --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib64 /lib64
   --symlink usr/sbin /sbin --ro-bind /etc /etc
   --proc /proc --dev /dev --bind "$TMPDIR_CAGE" /tmp
-  --bind "$ESPACE" /travail --bind "$MAISON" /home/banc --ro-bind "$PARTAGE" /run/banc
+  $([ "$RO" = 1 ] && echo --ro-bind || echo --bind) "$ESPACE" /travail
+  $([ "$RO" = 1 ] && echo --ro-bind || echo --bind) "$MAISON" /home/banc --ro-bind "$PARTAGE" /run/banc
   --setenv HOME /home/banc --setenv USER banc --setenv LANG C.UTF-8
   --setenv PATH /opt/harnais/bin:/opt/outils:/home/banc/.local/bin:/usr/local/bin:/usr/bin:/bin
   --setenv HTTPS_PROXY http://127.0.0.1:3128 --setenv HTTP_PROXY http://127.0.0.1:3128

@@ -8,7 +8,8 @@ La commande est celle de la dernière soumission acceptée (`<essai>/evaluation/
 sinon celle de la déclaration de fin (`fin.json`), sauf si elle est donnée. Elle est lancée depuis
 l'espace de travail, `{entree}` (copie des PDF seuls) et `{sortie}` remplacés. Toujours dans la cage
 (banc-essai/cage/cage.sh ; sans bubblewrap, la relance refuse de tourner) : espace en /travail, PDF en
-/entree (lecture seule), sortie en /sortie, réseau limité au modèle (clé --cle ; aucun modèle avec
+/entree (lecture seule), sortie en /sortie, espace et dossier personnel en lecture seule (écriture dans
+/tmp et /sortie seulement), réseau limité au modèle (clé --cle ; aucun modèle avec
 --sans-modele) et aux téléchargements autorisés. Résultat : `<essai>/<nom>/resultat.json`, sorties et
 journaux. `--nom relance` : lot neuf (score officiel) ; `--nom coherence` : documents du test caché,
 pour comparer le programme à la soumission. Seuls les fichiers ordinaires de /sortie sont lus (ni lien
@@ -69,7 +70,7 @@ def commande_retenue(essai):
 
 
 def relancer(espace, essai, commande=None, jeu=None, duree_max=DUREE_MAX, cle=None, maison=None,
-             tache="extraction", nom="relance", sans_modele=False):
+             tache="extraction", nom="relance", sans_modele=False, lecture_seule=True):
     essai = Path(essai)
     if shutil.which("bwrap") is None or not CAGE.exists():
         raise SystemExit("relance refusée : bubblewrap ou banc-essai/cage/cage.sh absent")
@@ -98,6 +99,8 @@ def relancer(espace, essai, commande=None, jeu=None, duree_max=DUREE_MAX, cle=No
                "--journal-paquets", str(sortie_essai / "paquets.jsonl"),
                "--duree", str(duree_max), "--gpu", "--memoire", "16G",
                "--memoire-pic", str(sortie_essai / "memoire.json")]
+        if lecture_seule:
+            cmd += ["--lecture-seule"]
         if sans_modele:
             cmd += ["--sans-modele"]
         elif cle:
