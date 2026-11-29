@@ -123,6 +123,26 @@ kill "$GPU_PID" "$DISQUE_PID" 2>/dev/null || true
 wait "$GPU_PID" "$DISQUE_PID" 2>/dev/null || true
 set -e
 FIN=$(date --iso-8601=seconds) DUREE_S=$(python3 -c "import sys,time; print(time.time() - float(sys.argv[1]))" "$T0")
+# Soumission lancée avant l'arrêt du harnais : l'API la laisse finir (20 min au plus), sinon la relance
+# porterait sur une soumission plus ancienne que la dernière que le harnais a faite.
+if [ -n "$API_PID" ]; then
+  for _ in $(seq 120); do
+    python3 - "$RES/evaluation" <<'EOF' || break
+import json, sys
+from pathlib import Path
+d = Path(sys.argv[1]); lancees, finies = set(), set()
+for f, cle in (("soumissions.jsonl", "statut"), ("erreurs.jsonl", "chemin")):
+    if (d / f).exists():
+        for ligne in (d / f).read_text().splitlines():
+            e = json.loads(ligne)
+            if e.get("statut") == "lancee": lancees.add(e.get("numero"))
+            elif e.get("statut") == "acceptee": finies.add(e.get("numero"))
+            elif str(e.get("chemin", "")).startswith("/soumissions/"): finies.add(int(e["chemin"].rsplit("/", 1)[1]))
+sys.exit(0 if lancees - finies else 1)
+EOF
+    sleep 10
+  done
+fi
 kill "$API_PID" 2>/dev/null || true
 
 # Clé de l'essai : dépense lue puis clé supprimée dès la sortie du harnais, avant la relance (un
