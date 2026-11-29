@@ -5,18 +5,12 @@ CLAUDE.md
 # Clés et données locales
 .env
 donnees/
-# Test caché du corpus : jamais versionné, jamais visible des harnais
-banc-essai/corpus/test-cache/
-banc-essai/corpus/relance/
-banc-essai/corpus/dossiers/test-cache/
-banc-essai/corpus/dossiers/relance/
-banc-essai/corpus/gouvernee/test-cache/
-banc-essai/corpus/gouvernee/relance/
-banc-essai/corpus/gouvernee-v4/*/test-cache/
-banc-essai/corpus/gouvernee-v4/*/relance/
-banc-essai/corpus/gouvernee-v4/mixte/
-# Annotations du corpus scanné : images de pages (environ 35 Mo), régénérables par gv4_generer.py.
-banc-essai/corpus/gouvernee-v4/scanne/*/annotations/
+# Jeux cachés du corpus (test et relance) : jamais versionnés, jamais visibles des harnais
+banc-essai/corpus/*/test-cache/
+banc-essai/corpus/*/relance/
+banc-essai/corpus/mixte/
+# Annotations du corpus scanné : images de pages (environ 35 Mo), régénérables par generer.py.
+banc-essai/corpus/scanne/*/annotations/
 banc-essai/corpus/augraphy_cache/
 # Environnements
 .venv/
@@ -42,3 +36,6 @@ banc-essai/corpus/goldset/
 banc-essai/corpus/demo/
 banc-essai/resultats-goldset/
 .poste-entreprise
+
+# Anciens corpus, recettes et outils, gardés sur cette machine pour reprise (hors git ; historique dans git).
+banc-essai/archives/
