@@ -20,7 +20,7 @@ from pathlib import Path
 import gv_canon as cn
 
 ICI = Path(__file__).resolve().parent
-ECARTEES = {"barre", "brouillon", "erratum_ancien", "tableau_non_retenu"}
+ECARTEES = {"barre", "brouillon", "erratum_ancien", "tableau_non_retenu", "annule"}
 TIRETS = {"–": "-", "—": "-", "−": "-", "‑": "-"}
 
 
@@ -146,7 +146,8 @@ def ordre_dates(occs):
     """Ordre des dates numériques du document (eu ou us), déduit d'une date dont une partie dépasse 12."""
     votes = set()
     for o in occs:
-        for a, b in re.findall(r"(?<!\d)(\d{1,2})[/.](\d{1,2})[/.]\d{2,4}", nettoyer(lisible(o))):
+        # Trois groupes exactement : une adresse IP (quatre groupes) n'est pas une date.
+        for a, b in re.findall(r"(?<![\d.])(\d{1,2})[/.](\d{1,2})[/.]\d{2,4}(?![\d]|[/.]\d)", nettoyer(lisible(o))):
             if int(a) > 12:
                 votes.add("eu")
             if int(b) > 12:

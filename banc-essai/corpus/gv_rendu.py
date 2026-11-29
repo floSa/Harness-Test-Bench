@@ -144,9 +144,14 @@ class Trace(Flowable):
     def drawOn(self, canvas, x, y, _sW=0):
         H = canvas._pagesize[1]
         page = canvas.getPageNumber() - 1
+        # Coordonnées de page : une case de tableau est dessinée dans un repère translaté.
+        # L'image intérieure applique son propre alignement (centrée par défaut) : même décalage ici.
+        xa = self.interne._hAlignAdjust(x, _sW) if hasattr(self.interne, "_hAlignAdjust") else x
+        a, b, c, d, e, f = canvas._currentMatrix
+        x0, y0 = a * xa + c * y + e, b * xa + d * y + f
         for i in self.ids:
-            self.registre.setdefault(i, []).append({"page": page, "cadre": [round(x, 1), round(H - y - self.h, 1),
-                                                                             round(x + self.w, 1), round(H - y, 1)]})
+            self.registre.setdefault(i, []).append({"page": page, "cadre": [round(x0, 1), round(H - y0 - self.h, 1),
+                                                                             round(x0 + self.w, 1), round(H - y0, 1)]})
         self.interne.drawOn(canvas, x, y, _sW)
 
 
