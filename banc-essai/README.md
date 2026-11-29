@@ -73,7 +73,7 @@ uv run --project banc-essai/evaluation python banc-essai/evaluation/verifier_api
 harnais/verifier-connexion.sh <harnais>               # branchement d'un harnais au modèle (un message)
 banc-essai/cage/lancer.sh <harnais> goldset           # essai sur le goldset
 python3 banc-essai/cage/suivi.py <essai>              # suivre un essai
-uv run --project banc-essai/evaluation pytest         # tests automatiques du banc
+uv run --project banc-essai/evaluation pytest banc-essai/evaluation/tests   # tests automatiques du banc
 ```
 
 ## Règles du banc

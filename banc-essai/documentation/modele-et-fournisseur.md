@@ -62,6 +62,9 @@ chmod 600 .env
 | `PORTAIL_CLE` | avec `portail` | clé d'API du portail |
 | `BANC_MANDATAIRE` | non | mandataire HTTP sortant : `http://hote:port` ou `http://identifiant:mot-de-passe@hote:port` |
 | `BANC_CERTIFICAT` | non | chemin d'un fichier PEM des autorités de confiance, autorité interne comprise |
+| `BANC_SANS_MANDATAIRE` | non | hôtes joints sans le mandataire (miroir interne), séparés par des virgules |
+| `BANC_MIROIR_PYPI`, `BANC_MIROIR_NPM`, `BANC_MIROIR_NODE`, `BANC_MIROIR_GITHUB` | non | miroirs internes, quand les sites publics sont bloqués (section 4) |
+| `BANC_DOMAINES` | non | sites de téléchargement autorisés dans la cage ([cage](../cage/README.md), section « Réseau ») |
 
 `demarrer.sh` ne charge jamais tout le `.env` : il en extrait seulement ces variables.
 
@@ -113,12 +116,16 @@ Vérifié sur le banc le 27/11/2026 avec OpenRouter appelé comme un portail gé
 | Mandataire avec identifiant | `http://identifiant:mot-de-passe@hote:port` | en-tête `Proxy-Authorization` envoyé par le filtre de la cage (vérifié avec un faux mandataire : accès accepté, refus avec un mauvais mot de passe) |
 | Inspection TLS par une autorité interne | `BANC_CERTIFICAT=/chemin/ac.pem` dans `.env` | fichier copié dans `banc-essai/traces/certificats/ca.pem`, monté dans le relais (`SSL_CERT_FILE`, `REQUESTS_CA_BUNDLE`) ; `verifier_portail.py` l'utilise aussi |
 | Images Docker à télécharger derrière le mandataire | réglage du service Docker du poste (hors banc) | voir la documentation Docker sur le mandataire du démon |
+| `files.pythonhosted.org` bloqué (fichiers des paquets de PyPI : ni `uv` ni `pip` ne peuvent installer) | `BANC_MIROIR_PYPI=https://miroir.interne/.../simple` dans `.env` | installations du poste par `env-mandataire.sh` (`UV_DEFAULT_INDEX`, `PIP_INDEX_URL`) ; dans la cage, seul site de téléchargement autorisé, donné à `uv` et `pip` |
+| `registry.npmjs.org` ou `nodejs.org` bloqués | `BANC_MIROIR_NPM`, `BANC_MIROIR_NODE` (copie de `https://nodejs.org/dist`) | installation de Pi et de Cline |
+| `github.com` ou ses hôtes de releases bloqués | `BANC_MIROIR_GITHUB` (copie de `https://github.com` pour les releases) | installation de Goose et d'OpenCode (et de ripgrep) ; empreintes SHA-256 toujours vérifiées |
+| Miroir interne joint sans le mandataire | `BANC_SANS_MANDATAIRE=miroir.interne` | `NO_PROXY` des installations ; connexion directe depuis le filtre de la cage |
 
 La vérification des certificats n'est jamais désactivée : un `SSL_VERIFY=False` exposerait la clé du portail à une interception.
 
 Le fichier PEM de `BANC_CERTIFICAT` remplace la liste d'autorités du relais : il doit contenir l'autorité interne et, si le relais doit joindre d'autres sites, les autorités publiques (le paquet `ca-certificates` du poste les fournit souvent déjà avec l'autorité interne, par exemple `/etc/ssl/certs/ca-certificates.crt`).
 
-Dans la cage, les harnais et les workflows téléchargent leurs paquets par le filtre de la cage, qui ouvre un tunnel TLS de bout en bout : ils utilisent les autorités du système (`/etc` du poste, en lecture seule). Si l'autorité interne n'y est pas, `uv` et `pip` refusent la connexion : l'ajouter au magasin du système du poste (action de l'administrateur du poste).
+Dans la cage, les harnais et les workflows téléchargent leurs paquets par le filtre de la cage, qui ouvre un tunnel TLS de bout en bout. Avec `BANC_CERTIFICAT`, le même fichier PEM leur est donné (`/run/banc/ca.pem`, désigné par `SSL_CERT_FILE` et les variables apparentées) ; sans lui, ils utilisent les autorités du système (`/etc` du poste, en lecture seule).
 
 ## 5. Coût et plafonds sans prix du fournisseur
 
@@ -132,6 +139,8 @@ Le relais calcule le coût de chaque appel avec les prix de `modele.env`, et ref
 | HTTP 401 ou 403 | clé fausse ou expirée | nouvelle clé dans `.env` |
 | `CERTIFICATE_VERIFY_FAILED` | autorité interne inconnue | `BANC_CERTIFICAT` (section 4) |
 | délai dépassé ou connexion refusée | mandataire absent ou faux | `BANC_MANDATAIRE` |
+| `uv` ou `pip` : la liste des versions s'affiche mais aucun fichier ne se télécharge | `files.pythonhosted.org` bloqué par l'entreprise | `BANC_MIROIR_PYPI` (section 4) |
+| sonde : miroir PyPI en échec, 502 | miroir joint par le mandataire, qui le refuse | `BANC_SANS_MANDATAIRE` |
 | « modèle ABSENT » à la première vérification | nom du modèle différent chez le portail | reprendre un nom de la liste affichée |
 | appel avec outil en échec | le portail ignore `tools` | portail inutilisable par les harnais : signaler au fournisseur du portail |
 | image en échec | modèle sans vision | `BANC_VISION=0` (le banc fonctionne en texte seul) |

@@ -37,6 +37,16 @@ La cage a son propre espace de noms réseau, vide. Trois services y entrent par 
 | `127.0.0.1:8765` | API de soumission de l'essai | `--api` |
 | `127.0.0.1:3128` (`HTTPS_PROXY`) | mandataire filtrant : `CONNECT` sur le port 443 vers PyPI (`pypi.org`, `files.pythonhosted.org`), Hugging Face (`huggingface.co`, `*.hf.co`) et GitHub (`github.com`, `*.githubusercontent.com`) seulement ; volume total plafonné (`--telechargement`, 10 Go par défaut) ; chaque demande et chaque tunnel fermé (octets) journalisés | toujours (sauf `--sans-reseau`) |
 
+Sites autorisés, réglés dans `.env` :
+
+| Réglage de `.env` | Sites autorisés dans la cage | Variables données aux outils de la cage |
+|---|---|---|
+| aucun (défaut, banc d'origine) | PyPI (`pypi.org`, `files.pythonhosted.org`), Hugging Face (`huggingface.co`, `*.hf.co`), GitHub (`github.com`, `*.githubusercontent.com`) | |
+| `BANC_MIROIR_PYPI` | l'hôte du miroir seul (et son port s'il n'est pas 443) | `UV_DEFAULT_INDEX`, `PIP_INDEX_URL` (adresse du miroir) |
+| `BANC_DOMAINES` | la liste donnée, qui remplace les deux lignes précédentes (`.exemple.org` : sous-domaines compris ; `hote:8443` : autre port) | |
+
+La sonde attend une réponse des sites de la liste et un refus de la cage (403) pour Hugging Face et GitHub s'ils n'y sont pas. Poste d'entreprise : le filtre ouvre ses tunnels par `BANC_MANDATAIRE`, sauf vers les hôtes de `BANC_SANS_MANDATAIRE`, joints directement (miroir interne). Avec `BANC_CERTIFICAT`, le fichier PEM des autorités de l'entreprise est copié dans `/run/banc/ca.pem` (lecture seule) et désigné par `SSL_CERT_FILE`, `REQUESTS_CA_BUNDLE`, `CURL_CA_BUNDLE`, `PIP_CERT` et `NODE_EXTRA_CA_CERTS`. Un identifiant écrit dans l'adresse du miroir est visible des harnais : préférer un accès en lecture sans identifiant.
+
 Aucune autre sortie : pas de DNS, pas de route, pas d'accès aux ports de l'hôte.
 
 ## Scripts

@@ -81,7 +81,7 @@ Effet de `--ignore-scripts` : le script `postinstall.mjs` du paquet n'est pas ex
 
 Dans la cage, `registry.npmjs.org` et `data.cline.bot` sont refusés par le filtre, sans effet sur l'essai (`banc-essai/resultats/cline-jouet-1/traces/reseau.jsonl`, champ `hotes_refuses` de `essai.json`).
 
-Un miroir interne du registre npm peut remplacer `registry.npmjs.org` par le réglage `registry` de npm (variable `npm_config_registry`) ([npm config](https://docs.npmjs.com/cli/v11/using-npm/config), consulté le 27/11/2026). L'adresse de `nodejs.org` est écrite en dur dans `installer-node.sh` : un miroir de Node demanderait de modifier ce script.
+Un miroir interne du registre npm peut remplacer `registry.npmjs.org` par le réglage `registry` de npm (variable `npm_config_registry`) ([npm config](https://docs.npmjs.com/cli/v11/using-npm/config), consulté le 27/11/2026). `BANC_MIROIR_NPM` et `BANC_MIROIR_NODE` dans `.env` (copie interne de `https://nodejs.org/dist`) sont exportés par `. outils/env-mandataire.sh` : le premier devient `npm_config_registry`, le second est lu par `harnais/commun/installer-node.sh` (empreinte SHA-256 toujours vérifiée).
 
 ## 5. Derrière un mandataire et un certificat d'entreprise
 

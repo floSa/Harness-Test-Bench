@@ -54,7 +54,9 @@ Le banc ne connaît d'un harnais que trois scripts et un fichier. Dans la cage, 
 | `BANC_PRIX_ENTREE`, `BANC_PRIX_CACHE`, `BANC_PRIX_SORTIE` | prix en dollars par million de jetons |
 | `BANC_API` | API de soumission de l'essai |
 | `HOME` | `/home/banc`, dossier personnel propre à l'essai (configuration du harnais, sessions) |
-| `HTTPS_PROXY` | filtre réseau de la cage (PyPI, Hugging Face, GitHub seulement) |
+| `HTTPS_PROXY` | filtre réseau de la cage (par défaut PyPI, Hugging Face, GitHub ; liste réglable, voir [la cage](../banc-essai/cage/README.md)) |
+| `UV_DEFAULT_INDEX`, `PIP_INDEX_URL` | miroir PyPI de l'entreprise, si `BANC_MIROIR_PYPI` est défini dans `.env` |
+| `SSL_CERT_FILE`, `REQUESTS_CA_BUNDLE`, `CURL_CA_BUNDLE`, `PIP_CERT`, `NODE_EXTRA_CA_CERTS` | `/run/banc/ca.pem`, autorités de confiance de l'entreprise, si `BANC_CERTIFICAT` est défini |
 
 Ce que le harnais doit respecter :
 

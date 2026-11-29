@@ -29,6 +29,7 @@ Sortie attendue à la première installation :
 
 ```text
 OpenCode 1.19.6 installé dans harnais/opencode/installe/
+ripgrep 15.1.0 (rev af60c2de9d) installé dans harnais/opencode/installe/
 ```
 
 et, si la version figée est déjà en place :
@@ -51,6 +52,9 @@ Source : [`harnais/opencode/installer.sh`](../installer.sh).
 | 6. Décompression | `tar -xzf … -C installe` | produit `installe/opencode` |
 | 7. Nettoyage | `rm installe/opencode-linux-x64.tar.gz` | seule reste le binaire |
 | 8. Contrôle | `installe/opencode --version` | affiché dans le message final |
+| 9. ripgrep | si `installe/rg` n'est pas en version 15.1.0 : téléchargement de `ripgrep-15.1.0-x86_64-unknown-linux-musl.tar.gz` (releases de `BurntSushi/ripgrep`), empreinte SHA-256 vérifiée (`1c9297be…1599`, champ `digest` de l'API GitHub, relevé le 29/11/2026), extraction du seul binaire `rg` dans `installe/` | moteur des outils `glob` et `grep` d'OpenCode, posé d'avance : `lancer.sh` met `installe/` en tête du `PATH`, et OpenCode prend le `rg` du `PATH` avant de le télécharger (`packages/core/src/ripgrep/binary.ts` de la version 1.19.6) |
+
+Toutes les adresses GitHub du script se règlent par `BANC_MIROIR_GITHUB` (copie interne de `https://github.com` pour les releases, exportée par `outils/env-mandataire.sh`) ; les empreintes restent vérifiées.
 
 L'empreinte du script est celle que GitHub publie pour cette archive : `sha256:47734e08968b30cc22a0bffb6d9feeed76ad4aa743213a12122040392d09a057`, champ `digest` de l'actif `opencode-linux-x64.tar.gz` de la version v1.19.6, publiée le 17/11/2026 ([API GitHub](https://api.github.com/repos/anomalyco/opencode/releases/tags/v1.19.6), consulté le 27/11/2026).
 
@@ -65,7 +69,7 @@ Le dossier `installe/` est exclu de git par la règle `harnais/*/installe/` de `
 | `github.com` | 443 | adresse de téléchargement de la version | répond par une redirection 302 (vérifié le 27/11/2026 avec `curl -sI`) |
 | `release-assets.githubusercontent.com` | 443 | hébergement réel de l'archive (cible de la redirection) | idem |
 
-Ce sont les deux seuls hôtes à autoriser sur un poste d'entreprise pour installer OpenCode.
+Ce sont les deux seuls hôtes à autoriser sur un poste d'entreprise pour installer OpenCode et ripgrep, ou à remplacer par `BANC_MIROIR_GITHUB`.
 
 ### 4.2 Pendant un essai (pour mémoire)
 
@@ -76,6 +80,7 @@ Ces demandes partent de la cage et passent par son filtre réseau ; elles sont j
 | `models.opencode.ai` | catalogue des modèles chargé par OpenCode au démarrage | refusé, sans effet sur l'essai | `banc-essai/resultats/opencode-jouet-3/traces/reseau.jsonl` ; message `Failed to fetch models.dev` dans `harnais/stderr.log` |
 | `registry.npmjs.org` | installation en arrière-plan du paquet `@opencode-ai/plugin` dans le dossier de configuration | refusé, sans effet | idem ; message `background dependency install failed` |
 | `github.com`, `release-assets.githubusercontent.com` | téléchargement de ripgrep 15.1.0 (moteur des outils `glob` et `grep` d'OpenCode) dans `~/.cache/opencode/bin`, au premier usage de ces outils dans l'essai (le dossier personnel est neuf à chaque essai) | accepté (2,3 Mo) | `opencode-jouet-3/harnais/stderr.log` (`downloading ripgrep` juste après le premier appel à `glob`) et `essai.json` (`telechargement_par_hote_octets`) ; absent des essais `c1-01` et `c2-01`, où l'agent n'a utilisé que `bash` et `read` |
+| ripgrep, depuis le 29/11/2026 | aucune demande : `rg` posé par `installer.sh` et trouvé dans le `PATH` (la ligne précédente vaut pour les essais antérieurs) | sans objet | vérifié dans la cage : `opencode debug rg search` trouve le texte cherché, `~/.cache/opencode/bin` reste vide |
 | `pypi.org`, `files.pythonhosted.org` | paquets Python installés par le code que l'agent écrit (pas par OpenCode lui-même) | accepté | `opencode-jouet-3/traces/reseau.jsonl` |
 
 Sur un poste d'entreprise, les téléchargements acceptés par la cage sortent par le mandataire de l'entreprise si `BANC_MANDATAIRE` est défini dans `.env` (voir [modele-et-fournisseur.md](../../../banc-essai/documentation/modele-et-fournisseur.md), section 4). GitHub doit alors être autorisé par ce mandataire, sinon ripgrep ne peut pas être téléchargé : comportement des outils `grep` et `glob` d'OpenCode dans ce cas non vérifié sur le banc.

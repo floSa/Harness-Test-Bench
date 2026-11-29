@@ -64,7 +64,7 @@ git check-ignore -v harnais/goose/installe/goose
 | `github.com` | 443 | adresse de l'archive, qui répond par une redirection (HTTP 302) | `curl -sI` sur l'adresse de l'archive, 27/11/2026 |
 | `release-assets.githubusercontent.com` | 443 | hôte de stockage vers lequel pointe la redirection, qui sert l'archive (HTTP 200, 63 554 620 octets) | même relevé |
 
-Sur un poste d'entreprise, ces deux hôtes sont à autoriser dans le mandataire ou le pare-feu. Aucun autre hôte n'est contacté par `installer.sh` ; la commande de vérification `goose --version` ne contacte rien.
+Sur un poste d'entreprise, ces deux hôtes sont à autoriser dans le mandataire ou le pare-feu, ou à remplacer par une copie interne des releases : `BANC_MIROIR_GITHUB` dans `.env`, exporté par `. outils/env-mandataire.sh` et lu par `installer.sh` (l'empreinte SHA-256 reste vérifiée). Aucun autre hôte n'est contacté par `installer.sh` ; la commande de vérification `goose --version` ne contacte rien.
 
 ### À l'exécution (pour mémoire)
 

@@ -122,7 +122,7 @@ Dossier `banc-essai/resultats/manuel-opencode-jouet/` : essai de démonstration 
 | Requête longue interrompue au bout de 5 min (non observé) | délais `headerTimeout` ou `chunkTimeout` de 300 000 ms par défaut, possibles avec un portail lent | ajouter `timeout`, `chunkTimeout` aux `options` du fournisseur dans `configurer.sh` ([config], section Models) ; non vérifié sur le banc |
 | `installer.sh` : `sha256sum: WARNING: 1 computed checksum did NOT match` | archive corrompue ou altérée | relancer ; ne jamais retirer la vérification |
 | `installer.sh` : erreur curl de connexion ou de certificat | mandataire ou autorité interne non déclarés | `HTTPS_PROXY`, `CURL_CA_BUNDLE` ([installation.md](installation.md), section 5) |
-| Outils `glob` ou `grep` en échec sur un poste d'entreprise (non observé) | téléchargement de ripgrep depuis GitHub bloqué par le mandataire de l'entreprise | autoriser `github.com` et `release-assets.githubusercontent.com` ; non vérifié sur le banc |
+| Outils `glob` ou `grep` en échec, message `downloading ripgrep` dans `harnais/stderr.log` | `installe/rg` absent : OpenCode tente de télécharger ripgrep depuis GitHub (refusé si GitHub n'est pas dans les sites de la cage) | relancer `harnais/opencode/installer.sh`, qui pose `rg` ([installation.md](installation.md), section 3) |
 | `un autre essai tourne déjà` | verrou du lanceur | attendre la fin de l'essai en cours |
 | Problème non identifié | | reproduire à la main ([lancement.md](lancement.md), section 7) en ajoutant `--print-logs --log-level DEBUG` à `opencode run` ; lire `~/banc-espaces/<essai>/maison/.local/share/opencode/log/` ; vider `~/.cache/opencode` du dossier personnel concerné ([troubleshooting], sections Logs et AI_APICallError) |
 
