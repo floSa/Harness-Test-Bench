@@ -8,7 +8,7 @@ Comparer des harnais d'agents open source (OpenCode, Pi, gptme, Goose, Cline) av
 |---|---|---|
 | Modèle | DeepSeek V4.1 Flash par OpenRouter | modèle d'un portail compatible OpenAI (une adresse, une clé) |
 | Documents | corpus public de rapports fictifs (`banc-essai/corpus/`) | goldset de l'équipe : PDF et réponses attendues, jamais versionnés |
-| Point de départ | [Protocole expliqué](documentations/protocole-explique.md) | [piag/README.md](piag/README.md), puis la consigne d'amorçage [piag/AMORCAGE.md](piag/AMORCAGE.md) pour un agent de code |
+| Point de départ | [Protocole expliqué](documentations/protocole-explique.md) | branche `PIAG` : `piag/README.md` (mise en route), puis la consigne d'amorçage `piag/AMORCAGE.md` pour un agent de code |
 
 Passer de l'un à l'autre ne change que deux fichiers : `banc-essai/modele.env` (quel modèle) et `.env` (ses secrets).
 
@@ -30,7 +30,6 @@ Passer de l'un à l'autre ne change que deux fichiers : `banc-essai/modele.env` 
 Harness-Test-Bench/
 ├── README.md
 ├── .env.exemple          modèle du fichier des secrets (.env, jamais commité)
-├── piag/                 poste d'entreprise : consigne d'amorçage pour un agent de code
 ├── outils/               garde-fous git (données, secrets, push depuis un poste d'entreprise)
 ├── harnais/              installer, configurer et lancer chaque harnais
 │   ├── opencode/   pi/   gptme/   goose/   cline/
@@ -63,7 +62,7 @@ banc-essai/cage/lancer.sh pi jouet           # premier essai
 
 ## État
 
-Corpus, évaluation, cage, traces et cinq harnais validés sur le banc d'origine ; deux campagnes menées (résultats : [`banc-essai/resultats/`](banc-essai/resultats/README.md)). Branche `PIAG` : fournisseur au choix, tâche goldset, garde-fous et consigne d'amorçage ; avancement détaillé dans le [journal](documentations/journal.md).
+Corpus, évaluation, cage, traces et cinq harnais validés sur le banc d'origine ; deux campagnes menées (résultats : [`banc-essai/resultats/`](banc-essai/resultats/README.md)). Fournisseur au choix (OpenRouter ou portail), tâche goldset et garde-fous disponibles ici aussi ; la branche `PIAG` y ajoute la consigne d'amorçage d'un poste d'entreprise ; avancement détaillé dans le [journal](documentations/journal.md).
 
 | Besoin | Page |
 |---|---|
