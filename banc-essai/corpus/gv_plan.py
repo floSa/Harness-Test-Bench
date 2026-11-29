@@ -74,6 +74,11 @@ EN_IMAGE = {"correction_manuscrite", "manuscrit_seul", "image_seule", "bloc_scan
 # Écritures qui exigent une autre occurrence en texte de la valeur : aucun placement possible.
 SEULES = {"initiale", "date_impossible"}
 DATES_TRANCHEES = {"date_us", "date_jour_semaine"}   # au plus un par document
+# Version 4 : pièges sans objet selon le support. Natif : aucune écriture à la main. Scanné : ce qui ne
+# se voit pas sur une image (couche texte, caractères de même dessin), ni encart scanné ni couche OCR.
+EXCLUS_SUPPORT = {"natif": {"correction_manuscrite", "manuscrit_seul"},
+                  "scanne": {"espaces_speciaux", "caracteres_invisibles", "ligature", "homoglyphe",
+                             "apostrophe_typographique", "couche_ocr_erronee", "bloc_scanne"}}
 
 PAR_DOC_FOURNI = 6           # occurrences de chaque piège vu dans le jeu fourni
 REPARTITION = {"test": {"vu": 120, "champ_inedit": 72, "inedit": 48},
@@ -115,6 +120,9 @@ def compatible(d, cle, piege):
     sortes = [SORTE[t] for t, _ in actuels]
     s = SORTE[piege]
     if piege in [t for t, _ in actuels] or A in sortes:
+        return False
+    # Version 4 : support du document (absent en version 3, sans effet).
+    if piege in EXCLUS_SUPPORT.get(d.get("support"), ()):
         return False
     if s == A:
         return not actuels

@@ -1,6 +1,6 @@
 # Suite d'extraction gouvernée, version 4 : écarts et projet
 
-Statut : projet, à valider avant toute génération. La version 3 (générateur, notation, API, recettes) reste en place et n'est pas supprimée.
+Statut : projet validé, ajusté par l'utilisateur (deux corpus, manuscrit localisé) ; trois documents d'exemple à valider avant la génération complète (section 8). La version 3 (générateur, notation, API, recettes) reste en place et n'est pas supprimée.
 
 ## 1. Écarts entre les consignes et la version 3
 
@@ -39,8 +39,8 @@ Mesures sur les 40 documents fournis de la version 3, comparées au premier corp
 |---|---|
 | Pages | 3 en moyenne (2 à 4) |
 | Texte rédigé | 700 à 1 000 mots : contexte de l'intervention, déroulé, observations, conclusion ; valeurs citées dans les phrases, avec des valeurs voisines (consigne, ancienne valeur, autre appareil) |
-| Où se trouve la bonne valeur (part des champs présents, fixée par le plan) | tableau seul 25 % ; texte seul 25 % ; tableau et texte concordants 15 % ; tableau et texte contradictoires, une règle écrite dans le document tranche 20 % ; schéma, plaque ou grille d'entrée 15 % |
-| Contradictions | toujours résolubles par un indice du document : erratum, valeur relevée par l'intervenant, tableau désigné, correction manuscrite, date postérieure, unité impossible |
+| Où se trouve la bonne valeur (champs sans piège de placement, part fixée par le plan) | tableau seul 25 % ; texte seul 25 % ; tableau et texte concordants 15 % ; tableau et texte contradictoires 20 % ; visuel seul (schéma, plaque, cases à cocher) 15 % |
+| Contradictions | toujours résolubles par un indice du document : le texte signale une erreur de recopie du tableau ; le texte cite une valeur provisoire annulée au profit du tableau ; une note manuscrite corrige la valeur imprimée (corpus scanné) ; s'y ajoutent les pièges de la version 3 (erratum, valeur relevée par l'intervenant, tableau désigné, correction manuscrite) |
 
 ## 4. Mises en page
 
@@ -49,25 +49,25 @@ Quatre à cinq gabarits, chacun mêlant plusieurs des éléments suivants.
 | Élément | Description |
 |---|---|
 | Page d'entrée en grille | cases de tailles différentes, libellés en petit en haut de case, logo dans une case, cases vides |
-| Tableau à entrées multiples | têtes × essais × avant / après réglage, cases fusionnées ; la bonne valeur est à une intersection, les cases voisines sont des leurres |
-| Tableau transposé | grandeurs en colonnes |
+| Tableau à entrées multiples | grandeur × avant / après réglage × essais 1 à 3 et moyenne, en-têtes fusionnés ; la bonne valeur est la moyenne retenue après réglage, les essais (dont la moyenne vaut la valeur) et la colonne avant réglage sont des leurres |
 | Schéma de principe | cotes et valeurs écrites sur le dessin |
 | Cases à cocher | statut indiqué par une croix, sans texte |
-| Formulaire prérempli | cases imprimées, remplies à la main |
-| Signatures | deux ou trois, avec nom et date manuscrits |
+| Champs en cases | numéros écrits à la main une lettre par case (corpus scanné) |
+| Signatures | deux ou trois ; dans le corpus scanné, paraphe ou nom écrit, nom du signataire souvent manuscrit |
 
-## 5. Trois états du même document
+## 5. Deux corpus
 
-Chaque document est produit en trois états, au contenu et aux pièges identiques. Un essai porte sur un seul état ; les états ne sont jamais mélangés.
+Décision de l'utilisateur : l'écriture à la main n'existe que dans les documents scannés. Deux corpus de même taille, chacun avec ses jeux fourni, test et relance (40 / 30 / 30). Un essai porte sur l'un, sur l'autre ou sur les deux.
 
-| Critère | Natif | Scanné et OCRisé | Scanné brut |
-|---|---|---|---|
-| Ce que reçoit le harnais | PDF avec couche texte exacte | image de page, avec la couche texte d'un vrai moteur de reconnaissance et ses erreurs | image de page, sans couche texte |
-| Fabrication | rendu actuel | rendu, passage « scanner » (inclinaison, bruit, encre, pli), puis OCRmyPDF et Tesseract dans un conteneur | rendu et passage « scanner » |
-| Manuscrit | image dans la page | idem, la reconnaissance l'ignore ou le lit mal | idem |
-| Ce que mesure l'état | extraction et pièges | stratégie face à un texte bruité | stratégie face à un document non structuré (reconnaissance, vision) |
+| Critère | Natif (« parsable ») | Scanné (« non parsable ») |
+|---|---|---|
+| Ce que reçoit le harnais | PDF né numérique, couche texte exacte | PDF d'images de pages, sans couche texte |
+| Fabrication | rendu reportlab | même rendu, page tramée à 170 points par pouce, effets d'Augraphy (encre, papier, bruit), légère rotation, JPEG |
+| Écriture à la main | aucune | localisée, selon le plan (section 6) |
+| Pièges exclus | correction manuscrite, valeur manuscrite seule | pièges de la couche texte invisibles sur une image (espaces spéciales, caractères invisibles, ligature, homoglyphe, apostrophe typographique), couche OCR erronée, encart scanné |
+| Ce que mesure le corpus | extraction et pièges sur un texte exact | stratégie face à un document non structuré (reconnaissance, vision) |
 
-Mesure ajoutée : score par état, et écart entre états pour un même harnais. Les documents étant appariés, l'écart ne dépend que de l'état.
+Effectifs : chaque corpus reçoit le même nombre de pièges par document (5 au jeu fourni, 8 au test et à la relance) ; le corpus scanné, qui a moins de pièges inédits possibles, garde le même effectif par piège inédit et reporte le reste sur les pièges vus. Une variante OCRisée du corpus scanné (OCRmyPDF et Tesseract, image disponible) reste possible plus tard.
 
 ## 6. Écriture manuscrite
 
@@ -80,13 +80,38 @@ Mesure ajoutée : score par état, et écart entre états pour un même harnais.
 | Licence | polices OFL ; Augraphy (MIT) pour l'effet de scanner | variable selon le dépôt ; données d'entraînement réservées à la recherche | aucune contrainte |
 | Diversité des scripteurs | une police par scripteur, 8 à 12 | nombreux styles | un seul scripteur |
 
-Proposition : polices manuscrites avec variations, puis Augraphy pour l'effet de scanner. Usage du manuscrit : formulaires remplis à la main dans 40 % des documents environ, corrections, annotations en marge, noms et dates des signatures.
+Retenu : polices manuscrites avec variations, puis Augraphy pour l'effet de scanner. 18 polices libres (Google Fonts, licences OFL et Apache jointes dans `banc-essai/corpus/polices/manuscrites/`), accents vérifiés : 14 pour les valeurs, 4 écritures liées pour les signatures.
+
+Le manuscrit est localisé, jamais tout le document. Plan du corpus scanné :
+
+| Élément | Part des documents scannés | Description |
+|---|---|---|
+| Noms des signataires | 80 % environ | nom écrit à la main à côté de la signature |
+| Tableau rempli à la main | 40 à 45 % | grille d'entrée ou tableau de mesures (essais compris) |
+| Note de correction | 40 à 45 % | « Libellé : lire valeur » sous la valeur imprimée, qui est fausse |
+| Paragraphe écrit à la main | 40 à 45 % | section Observations, valeurs comprises |
+
+Chaque document scanné porte un ou deux de ces trois derniers éléments.
 
 Sources : Augraphy, licence MIT ([PyPI](https://pypi.org/project/augraphy/), [article](https://arxiv.org/abs/2208.14558v2)) ; DiffusionPen ([arXiv 2409.06065](https://arxiv.org/abs/2409.06065)) ; One-DM ([arXiv 2409.04004](https://arxiv.org/abs/2409.04004)) ; DiffBrush ([arXiv 2508.03256](https://arxiv.org/html/2508.03256v1)) ; génération de formulaires synthétiques ([Dessurt, arXiv 2203.16618](https://arxiv.org/pdf/2203.16618)).
 
 ## 7. Ordre des travaux
 
-1. Validation de ce projet.
-2. Trois documents d'exemple, chacun dans ses trois états, avec leurs annotations ; validation.
-3. Génération complète (100 documents × 3 états), contrôles, tests.
-4. Cahier des charges version 4, recettes par état, journal.
+1. Validation de ce projet (fait, avec les ajustements des sections 5 et 6).
+2. Trois documents d'exemple avec leurs annotations ; validation.
+3. Génération complète (100 natifs, 100 scannés), contrôles, tests, empreintes.
+4. Cahier des charges version 4, recettes et API par corpus, rapport par corpus, journal.
+
+## 8. Exemples à valider
+
+Dossier : `banc-essai/corpus/gouvernee-v4/exemples/` (PDF, `annotations/` avec cadres vert, rouge et bleu et page de synthèse, `verite/`, `reponses/`). Générés par `uv run python gv4_generer.py --exemples` depuis `banc-essai/corpus/`.
+
+| Critère | nat-001 | scn-029 | scn-025 |
+|---|---|---|---|
+| Corpus | natif | scanné | scanné |
+| Gabarit, langue | fiche, français | rapport, français | bordereau (paysage), français |
+| Pages, mots imprimés | 3, 728 | 3, 561 (plus le paragraphe manuscrit) | 4, 742 |
+| Manuscrit | aucun | note de correction, paragraphe Observations, noms des signataires | grille d'entrée remplie à la main, note de correction, noms des signataires |
+| Lieux de la bonne valeur | tableau 3, texte 3, les deux 1, contradiction 2, visuel 2 | tableau 2, texte 3, les deux 2, contradiction 2, visuel 2 | tableau 3, texte 2, les deux 2, contradiction 2, visuel 2 |
+
+Contrôles sur les trois : solution de référence à 100 % ; texte imprimé présent dans la couche texte (natif) ; aucune couche texte (scanné) ; aucune écriture à la main dans le natif ; chaque valeur en image dessinée et localisée ; deux générations identiques octet pour octet.

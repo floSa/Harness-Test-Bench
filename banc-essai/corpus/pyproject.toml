@@ -9,6 +9,7 @@ dependencies = [
     "pillow",
     "numpy",
     "matplotlib>=3.11.2",
+    "augraphy>=8.2.6",
 ]
 
 [tool.uv]

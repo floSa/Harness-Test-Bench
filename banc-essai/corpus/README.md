@@ -83,3 +83,24 @@ Cahier des charges : [documentations/cahier-des-charges-extraction-v3.md](../../
 | `schema.json`, `verite.csv` | types et formats des champs ; une ligne par document et par champ |
 
 `gouvernee/referentiels/` (sites, constructeurs) est donné au harnais avec le jeu fourni. `gouvernee/test-cache/` et `gouvernee/relance/` ne sont jamais versionnés.
+
+## Suite d'extraction gouvernée (version 4, en cours)
+
+Projet : `documentations/projet-suite-gouvernee-v4.md`. Deux corpus de 100 documents : natif (PDF né numérique, couche texte exacte, aucun manuscrit) et scanné (pages en image, sans couche texte, écriture à la main localisée). Reprend le plan des pièges, les écritures et la vérité de la version 3 ; ajoute le lieu de la bonne valeur (tableau, texte, les deux, contradiction, visuel), la grille d'entrée, les tableaux à entrées multiples, le schéma, les cases à cocher et le texte rédigé.
+
+| Commande (depuis `banc-essai/corpus/`) | Effet |
+|---|---|
+| `uv run python gv4_plan.py` | bilan du plan des deux corpus (lieux, pièges par document, manuscrit) |
+| `uv run python gv4_generer.py --exemples` | trois documents d'exemple dans `gouvernee-v4/exemples/` |
+| `uv run python gv4_generer.py --ids nat-004 scn-011` | quelques documents (mise au point) |
+| `uv run python gv4_generer.py` | les 200 documents dans `gouvernee-v4/<natif|scanne>/<fourni|test-cache|relance>/` |
+
+| Fichier | Rôle |
+|---|---|
+| `gv4_plan.py` | deux corpus, pièges par support, lieux, éléments manuscrits |
+| `gv4_contenu.py` | occurrences : lieux, contradictions, essais, schéma, cases, manuscrit |
+| `gv4_textes.py` | phrases du texte rédigé (français, anglais) |
+| `gv4_rendu.py` | grille, tableaux croisés, schéma, cases, texte, signatures |
+| `gv_main.py` | écriture à la main (polices de `polices/manuscrites/`) et passage au scanner (Augraphy) |
+| `gv4_generer.py` | rendu, numérisation, vérité, annotations, contrôles |
+
