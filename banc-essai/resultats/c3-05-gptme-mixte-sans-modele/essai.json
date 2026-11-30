@@ -1,0 +1,51 @@
+{
+  "essai": "c3-05-gptme-mixte-sans-modele",
+  "harnais": "gptme",
+  "version_harnais": "gptme 0.37.0",
+  "recette": "mixte-par-exemple-sans-modele",
+  "tache": "extraction",
+  "debut": "2026-11-30T06:28:04+01:00",
+  "fin": "2026-11-30T08:47:46+01:00",
+  "duree_s": 8382.2,
+  "code_retour": 1,
+  "garde_fou_s": 10800,
+  "garde_fou_atteint": false,
+  "espace": "/home/florian/banc-espaces/c3-05-gptme-mixte-sans-modele/travail",
+  "modeles": [
+    "openrouter/deepseek/deepseek-v4.1-flash-1017"
+  ],
+  "fournisseurs": [
+    "Pearl Research"
+  ],
+  "appels_modele": 569,
+  "appels_echoues": 9,
+  "appels_429": 7,
+  "attente_429_s": 15.1,
+  "appels_avec_image": 0,
+  "jetons_entree": 79782339,
+  "jetons_cache": 65206272,
+  "jetons_sortie": 252436,
+  "cout_usd": 1.000153,
+  "cout_openrouter_usd": 1.000153,
+  "depense_cle_usd": 1.000152966,
+  "ecart_depense_journal_usd": 0.0,
+  "depense_cle_relance_usd": null,
+  "temps_modele_s": 2429.0,
+  "demandes_reseau": 566,
+  "demandes_reseau_refusees": 566,
+  "hotes_refuses": [
+    "mobile.events.data.microsoft.com"
+  ],
+  "telechargement_octets": 0,
+  "telechargement_par_hote_octets": {},
+  "telechargement_max_octets": 10000000000,
+  "telechargement_plafond_atteint": false,
+  "memoire_max": "16G",
+  "memoire_pic_octets": 7078686720,
+  "arrets_memoire": 0,
+  "gpu_memoire_avant_mio": 975,
+  "gpu_memoire_pic_essai_mio": 1750,
+  "disque_pic_octets": 610009133,
+  "disque_max_octets": 30000000000,
+  "disque_depasse": false
+}

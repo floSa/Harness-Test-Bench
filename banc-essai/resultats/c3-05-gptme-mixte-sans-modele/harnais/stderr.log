@@ -1,0 +1,1046 @@
+configuration écrite : /home/banc/.config/gptme/config.toml
+· Skipping all confirmation prompts.                                            
+· stdin is not a TTY and prompts provided, switching to non-interactive mode    
+· Using user configuration from ~/.config/gptme/config.toml                     
+· WARNING  Parallel agent detected: gptme PID 1 (interactive, model=None)       
+· WARNING  Unknown model openai/banc/deepseek-v4.1-flash: using closest match   
+           metadata                                                             
+· Auto-generated conversation name: Consignes.md task                           
+/travail/.venv/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+· Added user venv site-packages to sys.path:                                    
+  /travail/.venv/lib/python3.12/site-packages                                   
+Traceback (most recent call last):
+  File "<stdin>", line 11, in <module>
+TypeError: 'NoneType' object is not iterable
+Traceback (most recent call last):
+  File "<stdin>", line 18, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/dump/scn-037.txt'
+· Skipping rule-based auto-compact: estimated savings 0.0% (0 tokens) below     
+  threshold 10%. Will use LLM-powered summarization instead.                    
+· Auto-summarize triggered: rule-based compaction insufficient                  
+· Auto-summarize triggered: rule-based compaction insufficient                  
+· Saved resume to /home/banc/.local/share/gptme/logs/essai/RESUME.md            
+· Loaded context file: /travail/consignes.md (2013 tokens)                      
+· Loaded context file: /travail/JOURNAL.md (1218 tokens)                        
+· Loaded context file: /travail/explore_dump.py (429 tokens)                    
+· WARNING  Skipping context file outside workspace: /tmp/dump/*.txt (resolved to
+           /tmp/dump/*.txt)                                                     
+· Loaded context file: /travail/referentiels/sites.csv (290 tokens)             
+· Loaded context file: /travail/referentiels/constructeurs.csv (201 tokens)     
+· Loaded context file: /travail/soumettre.py (1262 tokens)                      
+· Created view branch: compacted-001 (71 messages)                              
+· Switched to view: compacted-001                                               
+· WARNING  Discarding failed LLM attempt 1/11 after InternalServerError;        
+           retrying in 1.0s                                                     
+· Skipping rule-based auto-compact: estimated savings 0.0% (0 tokens) below     
+  threshold 10%. Will use LLM-powered summarization instead.                    
+· Auto-summarize triggered: rule-based compaction insufficient                  
+real	0m48.675s
+user	0m43.595s
+sys	0m24.215s
+real	0m19.949s
+user	0m34.171s
+sys	0m22.567s
+· WARNING  limit_log fired as last resort: dropped 2 messages (128069→125973    
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 2 messages (128246→126150    
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 2 messages (128417→126321    
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 2 messages (128664→126568    
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 2 messages (128824→126728    
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 2 messages (128983→126887    
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 2 messages (129206→127110    
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 2 messages (129460→127364    
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 2 messages (129658→127562    
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 2 messages (129814→127718    
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 2 messages (129973→127877    
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 5 messages (130155→127796    
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 5 messages (130314→127955    
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 7 messages (130473→127432    
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 9 messages (131389→127529    
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 9 messages (131610→127750    
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 9 messages (131833→127973    
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 11 messages (131987→127431   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 11 messages (132199→127643   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 11 messages (132388→127832   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 13 messages (132683→127496   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 24 messages (134037→127710   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 24 messages (134327→128000   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 38 messages (135574→125261   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  Discarding failed LLM attempt 1/11 after RateLimitError; retrying in 
+           1.0s                                                                 
+· WARNING  Discarding failed LLM attempt 2/11 after RateLimitError; retrying in 
+           2.0s                                                                 
+· WARNING  limit_log fired as last resort: dropped 38 messages (136459→126146   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+real	0m19.804s
+user	0m34.038s
+sys	0m21.062s
+· WARNING  limit_log fired as last resort: dropped 38 messages (137033→126720   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 38 messages (138281→127968   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 40 messages (138471→127273   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 40 messages (138727→127529   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 40 messages (138940→127742   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 40 messages (139145→127947   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 42 messages (139311→127679   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  Discarding failed LLM attempt 1/11 after RateLimitError; retrying in 
+           1.0s                                                                 
+· WARNING  limit_log fired as last resort: dropped 42 messages (139467→127835   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  Discarding failed LLM attempt 1/11 after RateLimitError; retrying in 
+           1.0s                                                                 
+· WARNING  Discarding failed LLM attempt 2/11 after RateLimitError; retrying in 
+           2.0s                                                                 
+· WARNING  limit_log fired as last resort: dropped 45 messages (139696→127432   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 45 messages (139850→127586   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 45 messages (140005→127741   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 45 messages (140170→127906   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 48 messages (140402→127121   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 48 messages (140635→127354   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 48 messages (140889→127608   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 48 messages (141099→127818   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 50 messages (141326→124076   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 50 messages (141844→124594   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 50 messages (141995→124745   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 50 messages (142248→124998   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 50 messages (142413→125163   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  Discarding failed LLM attempt 1/11 after RateLimitError; retrying in 
+           1.0s                                                                 
+· WARNING  limit_log fired as last resort: dropped 50 messages (142610→125360   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 50 messages (143539→126289   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 50 messages (143722→126472   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 50 messages (143931→126681   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 50 messages (144142→126892   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  Discarding failed LLM attempt 1/11 after RateLimitError; retrying in 
+           1.0s                                                                 
+· WARNING  limit_log fired as last resort: dropped 50 messages (144312→127062   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 50 messages (144949→127699   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 56 messages (146595→127118   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 56 messages (147459→127982   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+real	0m34.594s
+user	0m54.403s
+sys	0m31.720s
+· WARNING  limit_log fired as last resort: dropped 58 messages (148058→127524   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 60 messages (149617→122910   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 60 messages (149860→123153   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 60 messages (150051→123344   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 60 messages (150251→123544   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 60 messages (150456→123749   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 60 messages (151204→124497   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 60 messages (151410→124703   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 60 messages (151566→124859   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 60 messages (151730→125023   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 60 messages (152030→125323   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 60 messages (152885→126178   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 60 messages (153174→126467   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 60 messages (153404→126697   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 60 messages (153601→126894   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 60 messages (153911→127204   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 60 messages (154211→127504   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 60 messages (154407→127700   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 62 messages (154800→123027   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 62 messages (155066→123293   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 62 messages (155357→123584   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 62 messages (155638→123865   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 62 messages (155833→124060   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 62 messages (156054→124281   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 62 messages (156363→124590   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 62 messages (156648→124875   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 62 messages (156952→125179   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 62 messages (157249→125476   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 62 messages (157548→125775   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 62 messages (158114→126341   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+real	0m33.888s
+user	0m54.228s
+sys	0m30.110s
+· WARNING  limit_log fired as last resort: dropped 62 messages (158761→126988   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 62 messages (159588→127815   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 62 messages (159767→127994   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 64 messages (159871→127856   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 66 messages (160288→127683   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 66 messages (160447→127842   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 68 messages (160699→125991   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 68 messages (161443→126735   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 68 messages (161696→126988   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 68 messages (161865→127157   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 68 messages (162232→127524   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 68 messages (162571→127863   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 70 messages (162735→127686   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 70 messages (162914→127865   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 72 messages (163151→127676   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 72 messages (163416→127941   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 77 messages (163993→127523   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 83 messages (165443→127953   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 97 messages (167499→127903   
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 113 messages (170004→127703  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 115 messages (171244→127802  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 123 messages (172161→127705  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 123 messages (172449→127993  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 125 messages (172645→127909  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 127 messages (172901→127320  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  Failed shlex parsing command, using raw command: No closing quotation
+· WARNING  limit_log fired as last resort: dropped 127 messages (173163→127582  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  Failed shlex parsing command, using raw command: No closing quotation
+· WARNING  limit_log fired as last resort: dropped 127 messages (173335→127754  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 127 messages (173504→127923  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 129 messages (173641→127744  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 133 messages (174009→127565  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 133 messages (174272→127828  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 133 messages (174367→127923  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 135 messages (174535→127629  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 135 messages (174632→127726  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 135 messages (174797→127891  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 137 messages (174930→127880  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 139 messages (175100→127678  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 139 messages (175270→127848  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 141 messages (175440→127701  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 145 messages (176848→120122  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 145 messages (178187→121461  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 145 messages (178790→122064  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 145 messages (179152→122426  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 145 messages (179334→122608  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 145 messages (179564→122838  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 145 messages (180140→123414  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 145 messages (180371→123645  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 145 messages (180599→123873  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 145 messages (180821→124095  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 145 messages (180927→124201  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 145 messages (181279→124553  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 145 messages (181463→124737  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 145 messages (181662→124936  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 145 messages (181938→125212  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 145 messages (182214→125488  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 145 messages (182490→125764  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 145 messages (182766→126040  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 145 messages (183042→126316  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 145 messages (183935→127209  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 145 messages (184089→127363  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 145 messages (184179→127453  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 145 messages (184250→127524  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 147 messages (184869→127786  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 150 messages (185222→122644  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 150 messages (185463→122885  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 150 messages (185929→123351  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 150 messages (186105→123527  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 150 messages (186320→123742  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 150 messages (186609→124031  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 150 messages (186755→124177  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 150 messages (187073→124495  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 150 messages (187373→124795  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 150 messages (187609→125031  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 150 messages (187762→125184  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 150 messages (187910→125332  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 150 messages (188120→125542  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 150 messages (188355→125777  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 150 messages (188590→126012  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 150 messages (188825→126247  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 150 messages (189060→126482  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 150 messages (189295→126717  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 150 messages (189530→126952  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 150 messages (189881→127303  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 150 messages (190098→127520  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 152 messages (190654→127726  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 156 messages (191365→127432  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 159 messages (193287→113997  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 159 messages (194170→114880  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 159 messages (194531→115241  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 159 messages (194931→115641  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 159 messages (195500→116210  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 159 messages (197722→118432  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 159 messages (198112→118822  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 159 messages (198817→119527  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 159 messages (198955→119665  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 159 messages (199104→119814  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 159 messages (199456→120166  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 159 messages (199571→120281  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 159 messages (200049→120759  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 159 messages (200631→121341  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+Traceback (most recent call last):
+  File "<stdin>", line 8, in <module>
+  File "/travail/extraire.py", line 1498, in extract_debit
+    cands.append((6 if "debit_l_h" in prefer_table else 3, to_debit(tv[0], tv[1])))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: argument of type 'bool' is not iterable
+· WARNING  limit_log fired as last resort: dropped 159 messages (200876→121586  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 159 messages (201090→121800  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 159 messages (201433→122143  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 159 messages (201696→122406  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 159 messages (201963→122673  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 159 messages (202445→123155  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 159 messages (202534→123244  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 159 messages (202713→123423  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 159 messages (202969→123679  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 159 messages (203134→123844  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 159 messages (203392→124102  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 159 messages (203621→124331  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 159 messages (203850→124560  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 159 messages (204079→124789  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 159 messages (204308→125018  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 159 messages (204537→125247  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 159 messages (204766→125476  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 159 messages (204995→125705  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 159 messages (205224→125934  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 159 messages (205453→126163  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 159 messages (205719→126429  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 159 messages (207238→127948  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 160 messages (207392→127842  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 164 messages (208132→127448  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 166 messages (208712→127714  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 166 messages (208988→127990  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 168 messages (209259→127666  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 168 messages (209485→127892  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 172 messages (209711→127980  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 176 messages (209937→125411  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 176 messages (210163→125637  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 176 messages (210389→125863  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 176 messages (210615→126089  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 176 messages (210841→126315  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 176 messages (211067→126541  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 176 messages (211340→126814  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 176 messages (211566→127040  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 176 messages (211792→127266  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 176 messages (212018→127492  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 176 messages (212244→127718  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 176 messages (212470→127944  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 179 messages (212696→127962  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 182 messages (212922→127957  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 189 messages (213148→127614  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 189 messages (213374→127840  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 191 messages (213600→127898  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 193 messages (213826→127941  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 195 messages (214052→127699  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 195 messages (214278→127925  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 197 messages (214504→124562  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 197 messages (214730→124788  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 197 messages (214956→125014  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 197 messages (215182→125240  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 197 messages (215408→125466  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 197 messages (215634→125692  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 197 messages (215860→125918  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 197 messages (216086→126144  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 197 messages (216312→126370  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 197 messages (216538→126596  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 197 messages (216764→126822  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 197 messages (216990→127048  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 197 messages (217216→127274  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 197 messages (217442→127500  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 197 messages (217668→127726  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 197 messages (217894→127952  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 199 messages (218120→127338  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 199 messages (218346→127564  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 199 messages (218572→127790  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 201 messages (218798→125455  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 201 messages (219024→125681  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 201 messages (219250→125907  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 201 messages (219476→126133  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 201 messages (219702→126359  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 201 messages (219928→126585  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 201 messages (220154→126811  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 201 messages (220380→127037  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 201 messages (220645→127302  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 201 messages (220871→127528  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 201 messages (221097→127754  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 203 messages (221370→127669  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 203 messages (221596→127895  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 205 messages (221822→127710  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 205 messages (222048→127936  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 207 messages (222274→127930  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 209 messages (222500→126455  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 209 messages (222726→126681  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 209 messages (222952→126907  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 209 messages (223178→127133  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 209 messages (223404→127359  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 209 messages (223630→127585  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 209 messages (223856→127811  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 211 messages (224082→127782  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 213 messages (224308→127869  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 215 messages (224534→127865  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 217 messages (224760→127846  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 219 messages (224986→127547  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 219 messages (225212→127773  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 219 messages (225438→127999  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 221 messages (225664→127984  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 225 messages (225890→127778  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 227 messages (226116→127864  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 229 messages (226342→127102  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 229 messages (226568→127328  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 229 messages (226794→127554  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 229 messages (227020→127780  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 231 messages (227246→127330  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 231 messages (227472→127556  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 231 messages (227698→127782  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 233 messages (227924→127679  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 233 messages (228150→127905  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 235 messages (228376→127747  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 235 messages (228602→127973  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 239 messages (228828→127812  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 241 messages (229054→127858  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 243 messages (229280→125766  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 243 messages (229506→125992  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 243 messages (229732→126218  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 243 messages (229958→126444  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 243 messages (230184→126670  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 243 messages (230410→126896  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 243 messages (230636→127122  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 243 messages (230862→127348  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 243 messages (231088→127574  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 243 messages (231314→127800  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 245 messages (231587→127259  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 245 messages (231813→127485  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 245 messages (232039→127711  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 245 messages (232265→127937  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 247 messages (232491→127280  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 247 messages (232717→127506  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 247 messages (232943→127732  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 247 messages (233169→127958  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 249 messages (233395→127135  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 249 messages (233621→127361  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 249 messages (233847→127587  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· WARNING  limit_log fired as last resort: dropped 249 messages (234073→127813  
+           tokens). Compaction should have prevented this — check autocompact is
+           enabled.                                                             
+· ERROR    Fatal error occurred                                                 
+· ERROR    Error code: 422 - {'error': {'message': 'Budget has been exceeded!   
+           Key=c3-05-gptme-mixte-sans-modele (sk-...ubtw) Current cost:         
+           1.0001529660000001, Max budget: 1.0', 'type': 'budget_exceeded',     
+           'param': None, 'code': '422'}}                                       
+· ERROR      at                                                                 
+           /opt/harnais/installe/lib/python3.12/site-packages/gptme/llm/llm_open
+           ai.py:2039 in _stream_create                                         
