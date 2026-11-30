@@ -1,0 +1,15 @@
+{
+  "numero_serie": "FEN-4687-0",
+  "adresse_automate": "192.168.008.018",
+  "reference_rapport": "ETA-2026-2457",
+  "site": "SEM-01",
+  "constructeur": "FENGEN",
+  "modele": "NEVELTON 300",
+  "technicien": "VASSEUR Joffrey",
+  "date_intervention": "2026-06-01",
+  "date_validation": "2026-06-31",
+  "volume_dose_l": 0.103,
+  "debit_l_h": null,
+  "pression_bar": 3.0,
+  "statut": "CONFORME"
+}

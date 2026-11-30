@@ -1,0 +1,15 @@
+{
+  "numero_serie": "BEL-0911-8",
+  "adresse_automate": null,
+  "reference_rapport": "ETA-2026-1269",
+  "site": "SAV-01",
+  "constructeur": "BELVAN",
+  "modele": "CALIRIX 600",
+  "technicien": "VASSEUR Margot",
+  "date_intervention": "2026-06-31",
+  "date_validation": "2026-06-24",
+  "volume_dose_l": null,
+  "debit_l_h": 2820.0,
+  "pression_bar": 1.0,
+  "statut": "CONFORME"
+}

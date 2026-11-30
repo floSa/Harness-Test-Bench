@@ -1,0 +1,15 @@
+{
+  "numero_serie": "VER-8642-1",
+  "adresse_automate": "192.168.000.015",
+  "reference_rapport": "ETA-2026-9365",
+  "site": "BER-01",
+  "constructeur": "VERPAX",
+  "modele": "TYPE 120",
+  "technicien": "D’ARCY Thomas",
+  "date_intervention": "2026-10-06",
+  "date_validation": "2026-11-09",
+  "volume_dose_l": 0.761,
+  "debit_l_h": 840.0,
+  "pression_bar": 1.43,
+  "statut": "CONFORME"
+}

@@ -1,0 +1,15 @@
+{
+  "numero_serie": "FEN-1978-6",
+  "adresse_automate": "010.017.018.094",
+  "reference_rapport": "ETA-2026-1339",
+  "site": "SEN-01",
+  "constructeur": "FENGEN",
+  "modele": "MIRGEN 40",
+  "technicien": "BREGEON Lea",
+  "date_intervention": null,
+  "date_validation": "2026-05-21",
+  "volume_dose_l": null,
+  "debit_l_h": null,
+  "pression_bar": null,
+  "statut": "CONFORME"
+}

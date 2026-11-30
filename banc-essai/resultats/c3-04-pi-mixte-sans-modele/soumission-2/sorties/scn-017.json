@@ -1,0 +1,15 @@
+{
+  "numero_serie": "ZEN-6708-2",
+  "adresse_automate": "010.025.043.016",
+  "reference_rapport": "REG-2026-6769",
+  "site": "SRA-01",
+  "constructeur": "ZENINLOR",
+  "modele": "SARAELOR 85",
+  "technicien": "RIVIÈRE Julien",
+  "date_intervention": "2026-08-23",
+  "date_validation": "2026-08-24",
+  "volume_dose_l": 0.496,
+  "debit_l_h": 1620.0,
+  "pression_bar": 1.4,
+  "statut": "CONFORME"
+}

@@ -1,0 +1,15 @@
+{
+  "numero_serie": "TEL-4767-2",
+  "adresse_automate": "192.168.032.065",
+  "reference_rapport": "ETA-2026-8154",
+  "site": "SEM-01",
+  "constructeur": "TELIOVEX",
+  "modele": "QUENIOTON 160",
+  "technicien": "LEFÈVRE Hélène",
+  "date_intervention": "2026-04-07",
+  "date_validation": "2026-04-08",
+  "volume_dose_l": 1.528,
+  "debit_l_h": null,
+  "pression_bar": 3.4,
+  "statut": null
+}

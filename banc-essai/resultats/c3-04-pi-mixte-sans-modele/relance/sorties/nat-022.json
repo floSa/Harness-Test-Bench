@@ -1,0 +1,15 @@
+{
+  "numero_serie": "NER-0016-6",
+  "adresse_automate": "010.029.044.071",
+  "reference_rapport": "ETA-2026-2272",
+  "site": "SAV-01",
+  "constructeur": "NERULTON",
+  "modele": "NEVELTON 160",
+  "technicien": "THORNLEY Liam",
+  "date_intervention": "2026-03-05",
+  "date_validation": "2026-04-31",
+  "volume_dose_l": 1.236,
+  "debit_l_h": 2520.0,
+  "pression_bar": null,
+  "statut": "NON_CONFORME"
+}

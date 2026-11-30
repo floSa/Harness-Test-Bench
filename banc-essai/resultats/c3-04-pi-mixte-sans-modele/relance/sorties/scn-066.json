@@ -1,0 +1,15 @@
+{
+  "numero_serie": "FEN-0558-7",
+  "adresse_automate": "172.016.059.080",
+  "reference_rapport": "VER-2026-8615",
+  "site": "SEA-01",
+  "constructeur": "FENGEN",
+  "modele": "CORELQUIN 250",
+  "technicien": "LE GOFF Loic",
+  "date_intervention": "2026-01-08",
+  "date_validation": "2026-08-11",
+  "volume_dose_l": 0.103,
+  "debit_l_h": null,
+  "pression_bar": 0.86,
+  "statut": "NON_CONFORME"
+}

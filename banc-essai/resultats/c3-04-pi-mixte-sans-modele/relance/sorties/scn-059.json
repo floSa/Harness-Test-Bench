@@ -1,0 +1,15 @@
+{
+  "numero_serie": "GAL-7843-6",
+  "adresse_automate": "192.168.033.046",
+  "reference_rapport": "REG-2026-9157",
+  "site": "VIL-01",
+  "constructeur": "GALAMOS",
+  "modele": "ULVORBEL 900",
+  "technicien": "N' DI AYE Remi",
+  "date_intervention": null,
+  "date_validation": "2026-04-31",
+  "volume_dose_l": 2.026,
+  "debit_l_h": null,
+  "pression_bar": 2.74,
+  "statut": "A_REVOIR"
+}

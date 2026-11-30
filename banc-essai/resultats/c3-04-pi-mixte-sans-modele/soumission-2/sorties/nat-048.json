@@ -1,0 +1,15 @@
+{
+  "numero_serie": "HEL-0294-9",
+  "adresse_automate": "010.034.058.003",
+  "reference_rapport": "REG-2026-3233",
+  "site": "SSB-01",
+  "constructeur": "HELVAN",
+  "modele": "CORZOR 120",
+  "technicien": "O’BRIEN Sarah",
+  "date_intervention": "2026-04-22",
+  "date_validation": null,
+  "volume_dose_l": 0.103,
+  "debit_l_h": 720.0,
+  "pression_bar": null,
+  "statut": "NON_CONFORME"
+}

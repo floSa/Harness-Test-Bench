@@ -1,0 +1,15 @@
+{
+  "numero_serie": "TAL-4722-5",
+  "adresse_automate": "192.168.006.014",
+  "reference_rapport": "ETA-2026-0515",
+  "site": "BRI-01",
+  "constructeur": "TALARLOR",
+  "modele": "SARINVEX 250",
+  "technicien": "MAC LAEN Callum",
+  "date_intervention": "2026-03-11",
+  "date_validation": "2026-04-31",
+  "volume_dose_l": 0.103,
+  "debit_l_h": null,
+  "pression_bar": null,
+  "statut": "CONFORME"
+}

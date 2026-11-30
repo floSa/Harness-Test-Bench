@@ -1,0 +1,15 @@
+{
+  "numero_serie": "KAL-1778-0",
+  "adresse_automate": "192.168.053.099",
+  "reference_rapport": "VER-2026-1881",
+  "site": "SVD-01",
+  "constructeur": "KALAEDOR",
+  "modele": "NEVELTON 160",
+  "technicien": "FENWICK James",
+  "date_intervention": null,
+  "date_validation": null,
+  "volume_dose_l": 0.103,
+  "debit_l_h": null,
+  "pression_bar": 5.0,
+  "statut": "CONFORME"
+}

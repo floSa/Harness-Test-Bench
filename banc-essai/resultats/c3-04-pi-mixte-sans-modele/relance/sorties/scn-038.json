@@ -1,0 +1,15 @@
+{
+  "numero_serie": "VER-0202-6",
+  "adresse_automate": "010.016.042.087",
+  "reference_rapport": "REP-2026-2940",
+  "site": "VER-01",
+  "constructeur": "VERPAX",
+  "modele": "QUENIOZOR 250",
+  "technicien": "VASSEUR Rémi",
+  "date_intervention": "2026-02-31",
+  "date_validation": "2026-02-27",
+  "volume_dose_l": 0.337,
+  "debit_l_h": 2040.0,
+  "pression_bar": 2.9,
+  "statut": null
+}

@@ -1,0 +1,15 @@
+{
+  "numero_serie": "DRA-2364-8",
+  "adresse_automate": null,
+  "reference_rapport": "QUA-2026-4939",
+  "site": "ROS-01",
+  "constructeur": "DRAPAX",
+  "modele": "BELULVAN 900",
+  "technicien": "ROYER Claire",
+  "date_intervention": null,
+  "date_validation": "2026-09-04",
+  "volume_dose_l": null,
+  "debit_l_h": 960.0,
+  "pression_bar": 0.41,
+  "statut": null
+}

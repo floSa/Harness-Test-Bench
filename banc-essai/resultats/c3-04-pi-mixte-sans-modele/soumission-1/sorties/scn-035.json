@@ -1,0 +1,15 @@
+{
+  "numero_serie": "PYR-3165-8",
+  "adresse_automate": null,
+  "reference_rapport": "REP-2026-1387",
+  "site": "SAU-01",
+  "constructeur": "PYRDOR",
+  "modele": "GALINIS 600",
+  "technicien": "O'NEILL Daniel",
+  "date_intervention": "2026-04-06",
+  "date_validation": "2026-04-27",
+  "volume_dose_l": 1.477,
+  "debit_l_h": null,
+  "pression_bar": null,
+  "statut": "CONFORME"
+}

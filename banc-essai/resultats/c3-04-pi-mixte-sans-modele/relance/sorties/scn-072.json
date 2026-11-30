@@ -1,0 +1,15 @@
+{
+  "numero_serie": "TAL-6385-9",
+  "adresse_automate": "192.168.006.057",
+  "reference_rapport": "DEP-2026-0584",
+  "site": "SEA-01",
+  "constructeur": "TALARLOR",
+  "modele": "SARINVEX 85",
+  "technicien": "BRENNAN Ethan",
+  "date_intervention": "2026-09-31",
+  "date_validation": null,
+  "volume_dose_l": null,
+  "debit_l_h": null,
+  "pression_bar": 3.2,
+  "statut": "CONFORME"
+}

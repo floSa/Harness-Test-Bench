@@ -1,0 +1,15 @@
+{
+  "numero_serie": "VER-7115-9",
+  "adresse_automate": "010.021.026.069",
+  "reference_rapport": "VER-2026-1928",
+  "site": "SGD-01",
+  "constructeur": "VERPAX",
+  "modele": "LUMTON 85",
+  "technicien": "DA SLIVA Jérôme",
+  "date_intervention": "2026-01-06",
+  "date_validation": null,
+  "volume_dose_l": 0.988,
+  "debit_l_h": 4320.0,
+  "pression_bar": 2.4,
+  "statut": "CONFORME"
+}

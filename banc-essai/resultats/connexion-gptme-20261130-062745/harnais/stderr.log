@@ -1,0 +1,14 @@
+configuration écrite : /home/banc/.config/gptme/config.toml
+· Skipping all confirmation prompts.                                            
+· stdin is not a TTY and prompts provided, switching to non-interactive mode    
+· Using user configuration from ~/.config/gptme/config.toml                     
+· WARNING  Parallel agent detected: gptme PID 1 (interactive, model=None)       
+· WARNING  Unknown model openai/banc/deepseek-v4.1-flash: using closest match   
+           metadata                                                             
+· WARNING  Auto-reply: Assistant message had no tools. Asking for               
+           confirmation...                                                      
+· Auto-generated conversation name: Simple OK response                          
+· Complete tool call detected, stopping session immediately                     
+· Hook 'complete.complete' signaled session completion                          
+· Session cost reached $0.12 (tokens: 20,937 in / 427 out, cache: 0 read / 0    
+  created, hit rate: 0.0%) [threshold: $0.10]                                   

@@ -1,0 +1,15 @@
+{
+  "numero_serie": "PYR-1072-8",
+  "adresse_automate": "172.016.026.076",
+  "reference_rapport": "REP-2026-4246",
+  "site": "SAU-01",
+  "constructeur": "PYRDOR",
+  "modele": "KALIOVAN 600",
+  "technicien": "PRIGENT Inès",
+  "date_intervention": "2026-05-22",
+  "date_validation": "2026-04-06",
+  "volume_dose_l": 0.49,
+  "debit_l_h": null,
+  "pression_bar": 2.58,
+  "statut": null
+}

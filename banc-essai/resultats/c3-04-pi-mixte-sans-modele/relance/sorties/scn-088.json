@@ -1,0 +1,15 @@
+{
+  "numero_serie": "FEN-9608-1",
+  "adresse_automate": null,
+  "reference_rapport": "QUA-2026-6856",
+  "site": "SEA-01",
+  "constructeur": "FENGEN",
+  "modele": "MIRGEN 120",
+  "technicien": "FAURE Manon",
+  "date_intervention": "2026-09-25",
+  "date_validation": "2026-04-10",
+  "volume_dose_l": null,
+  "debit_l_h": 1860.0,
+  "pression_bar": 3.5,
+  "statut": "CONFORME"
+}

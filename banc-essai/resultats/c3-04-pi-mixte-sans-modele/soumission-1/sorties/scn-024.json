@@ -1,0 +1,15 @@
+{
+  "numero_serie": "DRA-0993-6",
+  "adresse_automate": "172.016.052.038",
+  "reference_rapport": "DEP-2026-6041",
+  "site": "AMR-01",
+  "constructeur": "DRAPAX",
+  "modele": "BELIREL 300",
+  "technicien": "CALLOWAY Olivia",
+  "date_intervention": "2026-02-09",
+  "date_validation": "2026-02-31",
+  "volume_dose_l": 0.991,
+  "debit_l_h": 6660.0,
+  "pression_bar": null,
+  "statut": "CONFORME"
+}

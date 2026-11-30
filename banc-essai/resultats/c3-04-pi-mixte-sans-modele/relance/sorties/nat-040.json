@@ -1,0 +1,15 @@
+{
+  "numero_serie": "KAL-3463-7",
+  "adresse_automate": "172.016.028.003",
+  "reference_rapport": null,
+  "site": "SAB-01",
+  "constructeur": "KALAEDOR",
+  "modele": "MIRVEX 40",
+  "technicien": "N’DIAYE Loïc",
+  "date_intervention": "2026-09-31",
+  "date_validation": "2026-11-31",
+  "volume_dose_l": 0.255,
+  "debit_l_h": 248.0,
+  "pression_bar": 1.97,
+  "statut": "CONFORME"
+}

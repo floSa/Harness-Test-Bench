@@ -1,0 +1,15 @@
+{
+  "numero_serie": "HEL-7542-4",
+  "adresse_automate": "172.016.013.028",
+  "reference_rapport": "ETA-2026-6101",
+  "site": "SAV-02",
+  "constructeur": "HELVAN",
+  "modele": "CORZOR 160",
+  "technicien": "DELMAS Noemie",
+  "date_intervention": "2026-02-15",
+  "date_validation": "2026-04-03",
+  "volume_dose_l": 0.725,
+  "debit_l_h": null,
+  "pression_bar": 2.0,
+  "statut": "NON_CONFORME"
+}

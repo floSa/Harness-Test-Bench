@@ -36,5 +36,7 @@ Page régénérée à la fin de chaque essai (`banc-essai/evaluation/index_resul
 | [connexion-goose-20261130-004153](connexion-goose-20261130-004153/rapport.md) | tâche jouet (mise au point) | 2026-11-30 00:41 | goose | jouet |  |  | 2 s | 1 | 0,0002 $ |
 | [c3-03-goose-mixte-sans-modele](c3-03-goose-mixte-sans-modele/rapport.md) | essai de campagne | 2026-11-30 00:42 | goose | mixte-par-exemple-sans-modele |  |  | 10800 s | 529 | 0,3535 $ |
 | [connexion-pi-20261130-034217](connexion-pi-20261130-034217/rapport.md) | tâche jouet (mise au point) | 2026-11-30 03:42 | pi | jouet |  |  | 2 s | 1 | 0,0001 $ |
+| [c3-04-pi-mixte-sans-modele](c3-04-pi-mixte-sans-modele/rapport.md) | essai de campagne | 2026-11-30 03:42 | pi | mixte-par-exemple-sans-modele | 0,0 % | 0,0 % | 9657 s | 364 | 0,4600 $ |
+| [connexion-gptme-20261130-062745](connexion-gptme-20261130-062745/rapport.md) | tâche jouet (mise au point) | 2026-11-30 06:27 | gptme | jouet |  |  | 8 s | 3 | 0,0012 $ |
 
 Score final : part des champs justes sur le test caché (tâche jouet : part des cas cachés réussis). Score de relance : même mesure, workflow relancé sans le harnais sur le jeu de relance (documents neufs).

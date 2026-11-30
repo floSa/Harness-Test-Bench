@@ -1,0 +1,15 @@
+{
+  "numero_serie": "TAL-5407-2",
+  "adresse_automate": "172.016.045.029",
+  "reference_rapport": "REG-2026-9979",
+  "site": "VER-02",
+  "constructeur": "TALARLOR",
+  "modele": "CALIDAL 85",
+  "technicien": "WHITFIELD Ryan",
+  "date_intervention": null,
+  "date_validation": "2026-09-02",
+  "volume_dose_l": 1.016,
+  "debit_l_h": 6720.0,
+  "pression_bar": 1.9,
+  "statut": "CONFORME"
+}

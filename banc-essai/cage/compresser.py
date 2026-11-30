@@ -4,6 +4,8 @@
 
 Tout fichier .log, .txt ou .jsonl de plus de <seuil> Mo est remplacé par sa version gzip (même nom
 + .gz) ; une trace d'événements JSON se comprime d'un facteur 10 à 30. Lecture : `zcat fichier.gz`.
+Si la version gzip dépasse encore 19 Mo (le garde-fou du dépôt refuse les fichiers de plus de 20 Mo),
+elle est découpée en morceaux de 19 Mo (`fichier.gz.000`, `.001`…) ; lecture : `cat fichier.gz.* | zcat`.
 """
 import gzip
 import shutil
@@ -20,11 +22,12 @@ for f in sorted(dossier.rglob("*")):
         avant, apres = f.stat().st_size, gz.stat().st_size
         f.unlink()
         print(f"{f} : {avant / 1e6:.1f} Mo -> {apres / 1e6:.1f} Mo (gzip)")
-        if apres > 90 * 1024 * 1024:   # toujours trop lourd pour GitHub : gardé hors git, signalé
-            hors = dossier / "hors-git"
-            hors.mkdir(exist_ok=True)
-            gz.rename(hors / gz.name)
-            (f.parent / (f.name + ".HORS-GIT.txt")).write_text(
-                f"Trace de {apres / 1e6:.0f} Mo après compression, trop lourde pour GitHub : gardée sur la machine "
-                f"d'essai dans {hors.name}/{gz.name}.\n")
-            print(f"  -> hors git : {hors / gz.name}")
+        morceau = 19 * 1024 * 1024
+        if apres > morceau:   # garde-fou du dépôt : 20 Mo par fichier
+            with open(gz, "rb") as src:
+                k = 0
+                while bloc := src.read(morceau):
+                    (gz.parent / f"{gz.name}.{k:03d}").write_bytes(bloc)
+                    k += 1
+            gz.unlink()
+            print(f"  -> {k} morceaux de 19 Mo au plus : cat {gz.name}.* | zcat")

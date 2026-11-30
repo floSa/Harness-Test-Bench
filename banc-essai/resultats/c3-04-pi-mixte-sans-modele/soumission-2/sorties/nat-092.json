@@ -1,0 +1,15 @@
+{
+  "numero_serie": "BEL-6266-1",
+  "adresse_automate": "172.016.051.016",
+  "reference_rapport": "VER-2026-1721",
+  "site": "VER-01",
+  "constructeur": "BELVAN",
+  "modele": "CALIRIX 250",
+  "technicien": "O’CONNOR Hannah",
+  "date_intervention": "2026-10-17",
+  "date_validation": "2026-11-31",
+  "volume_dose_l": null,
+  "debit_l_h": 960.0,
+  "pression_bar": 2.04,
+  "statut": "CONFORME"
+}

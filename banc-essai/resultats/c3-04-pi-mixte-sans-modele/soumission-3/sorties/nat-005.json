@@ -1,0 +1,15 @@
+{
+  "numero_serie": "MAB-7668-7",
+  "adresse_automate": "010.008.032.079",
+  "reference_rapport": "QUA-2026-8362",
+  "site": "TRE-01",
+  "constructeur": "MABMOS",
+  "modele": "CORARNIS 160",
+  "technicien": "ASHBY Sarah",
+  "date_intervention": "2026-07-17",
+  "date_validation": "2026-08-02",
+  "volume_dose_l": 0.339,
+  "debit_l_h": 3840.0,
+  "pression_bar": null,
+  "statut": "NON_CONFORME"
+}

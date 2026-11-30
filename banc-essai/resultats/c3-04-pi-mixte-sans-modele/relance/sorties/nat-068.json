@@ -1,0 +1,15 @@
+{
+  "numero_serie": "TAL-2404-2",
+  "adresse_automate": "010.033.003.015",
+  "reference_rapport": "ETA-2026-5633",
+  "site": "SAV-01",
+  "constructeur": "TALARLOR",
+  "modele": "SARINVEX 120",
+  "technicien": "O’CONNOR Ryan",
+  "date_intervention": "2026-02-07",
+  "date_validation": "2026-07-14",
+  "volume_dose_l": 1.5,
+  "debit_l_h": 1800.0,
+  "pression_bar": 2.0,
+  "statut": "CONFORME"
+}

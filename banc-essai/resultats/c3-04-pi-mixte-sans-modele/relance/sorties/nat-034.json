@@ -1,0 +1,15 @@
+{
+  "numero_serie": "LOR-9254-4",
+  "adresse_automate": "172.016.033.054",
+  "reference_rapport": "QUA-2026-9108",
+  "site": "SRB-01",
+  "constructeur": "LOREQUIN",
+  "modele": "CORELQUIN 85",
+  "technicien": "D'ALMEIDA Thomas",
+  "date_intervention": "2026-09-20",
+  "date_validation": "2026-09-21",
+  "volume_dose_l": 0.344,
+  "debit_l_h": null,
+  "pression_bar": 3.5,
+  "statut": "CONFORME"
+}

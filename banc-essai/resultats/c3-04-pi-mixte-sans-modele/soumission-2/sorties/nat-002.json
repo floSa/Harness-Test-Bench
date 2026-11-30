@@ -1,0 +1,15 @@
+{
+  "numero_serie": "TEL-8056-4",
+  "adresse_automate": "192.168.007.054",
+  "reference_rapport": "REG-2026-0426",
+  "site": "SRA-01",
+  "constructeur": "TELIOVEX",
+  "modele": "VERMOS 40",
+  "technicien": "PERRIN Hugo",
+  "date_intervention": "2026-10-07",
+  "date_validation": "2026-10-11",
+  "volume_dose_l": null,
+  "debit_l_h": 5220.0,
+  "pression_bar": 2.5,
+  "statut": "CONFORME"
+}

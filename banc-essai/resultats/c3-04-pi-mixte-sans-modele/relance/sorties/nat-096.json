@@ -1,0 +1,15 @@
+{
+  "numero_serie": "FEN-0758-3",
+  "adresse_automate": "192.168.022.085",
+  "reference_rapport": null,
+  "site": "BEL-01",
+  "constructeur": "FENGEN",
+  "modele": null,
+  "technicien": "BARBIER Inès",
+  "date_intervention": "2026-02-19",
+  "date_validation": "2026-02-20",
+  "volume_dose_l": null,
+  "debit_l_h": 1200.0,
+  "pression_bar": 3.8,
+  "statut": "CONFORME"
+}

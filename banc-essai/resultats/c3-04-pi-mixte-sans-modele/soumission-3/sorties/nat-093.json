@@ -1,0 +1,15 @@
+{
+  "numero_serie": "ZEN-0464-8",
+  "adresse_automate": "010.009.046.004",
+  "reference_rapport": "REG-2026-8510",
+  "site": "SEN-01",
+  "constructeur": "ZENINLOR",
+  "modele": "SARAELOR 120",
+  "technicien": "ET Accepté",
+  "date_intervention": "2026-08-02",
+  "date_validation": null,
+  "volume_dose_l": 1.038,
+  "debit_l_h": null,
+  "pression_bar": 2.94,
+  "statut": "CONFORME"
+}

@@ -1,0 +1,15 @@
+{
+  "numero_serie": "MAB-3466-0",
+  "adresse_automate": "192.168.058.023",
+  "reference_rapport": "REG-2026-4097",
+  "site": "SYA-01",
+  "constructeur": "MABMOS",
+  "modele": "RILPAX 600",
+  "technicien": "L'HOSTIS Gaël",
+  "date_intervention": "2026-04-31",
+  "date_validation": "2026-06-31",
+  "volume_dose_l": 0.495,
+  "debit_l_h": 2700.0,
+  "pression_bar": 3.91,
+  "statut": "CONFORME"
+}

@@ -1,0 +1,15 @@
+{
+  "numero_serie": "ULV-4290-3",
+  "adresse_automate": "010.028.053.068",
+  "reference_rapport": "REP-2026-2056",
+  "site": "VDA-01",
+  "constructeur": "ULVELSOL",
+  "modele": "ULVARPAX 85",
+  "technicien": "O’BRIEN Hannah",
+  "date_intervention": "2026-06-30",
+  "date_validation": "2026-03-08",
+  "volume_dose_l": 4.878,
+  "debit_l_h": 4977.0,
+  "pression_bar": null,
+  "statut": "CONFORME"
+}

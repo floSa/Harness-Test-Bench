@@ -1,0 +1,52 @@
+{
+  "essai": "c3-04-pi-mixte-sans-modele",
+  "harnais": "pi",
+  "version_harnais": "pi 1.5.2",
+  "recette": "mixte-par-exemple-sans-modele",
+  "tache": "extraction",
+  "debut": "2026-11-30T03:42:30+01:00",
+  "fin": "2026-11-30T06:23:27+01:00",
+  "duree_s": 9656.6,
+  "code_retour": 0,
+  "garde_fou_s": 10800,
+  "garde_fou_atteint": false,
+  "espace": "/home/florian/banc-espaces/c3-04-pi-mixte-sans-modele/travail",
+  "modeles": [
+    "openrouter/deepseek/deepseek-v4.1-flash-1017"
+  ],
+  "fournisseurs": [],
+  "appels_modele": 364,
+  "appels_echoues": 0,
+  "appels_429": 0,
+  "attente_429_s": 0.0,
+  "appels_avec_image": 352,
+  "jetons_entree": 103971621,
+  "jetons_cache": 102331136,
+  "jetons_sortie": 236685,
+  "cout_usd": 0.460023,
+  "cout_openrouter_usd": 0.460023,
+  "depense_cle_usd": 0.4600231580000001,
+  "ecart_depense_journal_usd": 0.0,
+  "depense_cle_relance_usd": null,
+  "temps_modele_s": 3483.0,
+  "demandes_reseau": 505,
+  "demandes_reseau_refusees": 476,
+  "hotes_refuses": [
+    "mobile.events.data.microsoft.com"
+  ],
+  "telechargement_octets": 49220937,
+  "telechargement_par_hote_octets": {
+    "huggingface.co": 187898,
+    "us.aws.cdn.hf.co": 49033039
+  },
+  "telechargement_max_octets": 10000000000,
+  "telechargement_plafond_atteint": false,
+  "memoire_max": "16G",
+  "memoire_pic_octets": 14440194048,
+  "arrets_memoire": 0,
+  "gpu_memoire_avant_mio": 977,
+  "gpu_memoire_pic_essai_mio": 10,
+  "disque_pic_octets": 12593416073,
+  "disque_max_octets": 30000000000,
+  "disque_depasse": false
+}

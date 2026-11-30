@@ -1,0 +1,15 @@
+{
+  "numero_serie": "FEN-9025-8",
+  "adresse_automate": "010.028.007.006",
+  "reference_rapport": null,
+  "site": "SAU-01",
+  "constructeur": "FENGEN",
+  "modele": "CORELQUIN 40",
+  "technicien": "ROYER Steffie",
+  "date_intervention": "2026-08-02",
+  "date_validation": "2026-09-04",
+  "volume_dose_l": 0.333,
+  "debit_l_h": null,
+  "pression_bar": 1.6,
+  "statut": "CONFORME"
+}

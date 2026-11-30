@@ -1,0 +1,15 @@
+{
+  "numero_serie": "NER-2864-7",
+  "adresse_automate": "010.022.040.087",
+  "reference_rapport": "DEP-2026-2787",
+  "site": "SAV-01",
+  "constructeur": "NERULTON",
+  "modele": "TELTIK 300",
+  "technicien": "O'BRIEN Callum",
+  "date_intervention": null,
+  "date_validation": "2026-10-04",
+  "volume_dose_l": 0.128,
+  "debit_l_h": 2559.0,
+  "pression_bar": 2.6,
+  "statut": "CONFORME"
+}

@@ -1,0 +1,15 @@
+{
+  "numero_serie": "KAL-0565-2",
+  "adresse_automate": "010.035.009.028",
+  "reference_rapport": "QUA-2026-6080",
+  "site": "SGM-01",
+  "constructeur": "KALAEDOR",
+  "modele": "MIRVEX 160",
+  "technicien": "CALLOWAY Grâce",
+  "date_intervention": "2026-10-11",
+  "date_validation": "2026-10-25",
+  "volume_dose_l": 0.333,
+  "debit_l_h": 4680.0,
+  "pression_bar": null,
+  "statut": "CONFORME"
+}

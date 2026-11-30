@@ -1,0 +1,15 @@
+{
+  "numero_serie": "GAL-4911-4",
+  "adresse_automate": "010.001.018.035",
+  "reference_rapport": "DEP-2026-1638",
+  "site": "VER-02",
+  "constructeur": "GALAMOS",
+  "modele": "ULVORBEL 120",
+  "technicien": "THEZE Hugo",
+  "date_intervention": "2026-03-05",
+  "date_validation": "2026-04-31",
+  "volume_dose_l": null,
+  "debit_l_h": 960.0,
+  "pression_bar": 2.26,
+  "statut": "A_REVOIR"
+}

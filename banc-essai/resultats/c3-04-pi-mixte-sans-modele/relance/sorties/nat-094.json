@@ -1,0 +1,15 @@
+{
+  "numero_serie": "TAL-0949-8",
+  "adresse_automate": null,
+  "reference_rapport": "REP-2026-9746",
+  "site": "SAB-01",
+  "constructeur": "TALARLOR",
+  "modele": "SARINVEX 300",
+  "technicien": "O’NEILL Ryan",
+  "date_intervention": "2026-06-30",
+  "date_validation": "2026-09-08",
+  "volume_dose_l": 0.758,
+  "debit_l_h": 2930.0,
+  "pression_bar": 1.04,
+  "statut": "CONFORME"
+}

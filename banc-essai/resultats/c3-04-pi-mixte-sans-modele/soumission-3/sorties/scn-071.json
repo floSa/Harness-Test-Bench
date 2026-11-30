@@ -1,0 +1,15 @@
+{
+  "numero_serie": "TEL-8510-0",
+  "adresse_automate": "010.019.051.029",
+  "reference_rapport": "QUA-2026-4049",
+  "site": "SSS-01",
+  "constructeur": "TELIOVEX",
+  "modele": "QUENIOTON 300",
+  "technicien": "MARCHAL Claire",
+  "date_intervention": "2026-03-08",
+  "date_validation": "2026-03-19",
+  "volume_dose_l": null,
+  "debit_l_h": null,
+  "pression_bar": 2.0,
+  "statut": null
+}

@@ -1,0 +1,15 @@
+{
+  "numero_serie": "ZEN-6963-3",
+  "adresse_automate": "172.016.040.009",
+  "reference_rapport": "ETA-2026-0660",
+  "site": "SVD-01",
+  "constructeur": "ZENINLOR",
+  "modele": null,
+  "technicien": "DA SILVA Anaïs",
+  "date_intervention": "2026-03-13",
+  "date_validation": "2026-04-02",
+  "volume_dose_l": 0.103,
+  "debit_l_h": 4320.0,
+  "pression_bar": 1.9,
+  "statut": "NON_CONFORME"
+}

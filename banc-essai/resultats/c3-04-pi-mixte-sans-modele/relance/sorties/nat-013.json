@@ -1,0 +1,15 @@
+{
+  "numero_serie": "GAL-1899-4",
+  "adresse_automate": "010.031.060.025",
+  "reference_rapport": "REP-2026-9268",
+  "site": "BEL-03",
+  "constructeur": "GALAMOS",
+  "modele": "MIRVEX 450",
+  "technicien": "D’SOUZA Owen",
+  "date_intervention": "2026-03-06",
+  "date_validation": null,
+  "volume_dose_l": null,
+  "debit_l_h": 4860.0,
+  "pression_bar": 1.2,
+  "statut": "NON_CONFORME"
+}

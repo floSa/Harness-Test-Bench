@@ -1,0 +1,15 @@
+{
+  "numero_serie": "HEL-5262-1",
+  "adresse_automate": "172.016.000.028",
+  "reference_rapport": "VER-2026-6624",
+  "site": "ROS-01",
+  "constructeur": "HELVAN",
+  "modele": "POLMAR 250",
+  "technicien": "VASSEUR Delfine",
+  "date_intervention": "2026-02-31",
+  "date_validation": "2026-04-31",
+  "volume_dose_l": 0.013,
+  "debit_l_h": 2640.0,
+  "pression_bar": 2.63,
+  "statut": "CONFORME"
+}

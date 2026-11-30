@@ -1,0 +1,15 @@
+{
+  "numero_serie": "PYR-0300-4",
+  "adresse_automate": "010.007.002.020",
+  "reference_rapport": "REP-2026-1136",
+  "site": "SAA-01",
+  "constructeur": "PYRDOR",
+  "modele": "KALIOVAN 300",
+  "technicien": "HEBERT Lea",
+  "date_intervention": "2026-04-31",
+  "date_validation": "2026-06-31",
+  "volume_dose_l": null,
+  "debit_l_h": null,
+  "pression_bar": null,
+  "statut": "NON_CONFORME"
+}

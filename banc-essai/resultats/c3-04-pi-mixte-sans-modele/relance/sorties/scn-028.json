@@ -1,0 +1,15 @@
+{
+  "numero_serie": "TAL-3430-6",
+  "adresse_automate": "010.023.008.086",
+  "reference_rapport": "QUA-2026-4914",
+  "site": "KER-01",
+  "constructeur": "TALARLOR",
+  "modele": "CALIDAL 300",
+  "technicien": "MORVAN Anaïs",
+  "date_intervention": "2026-03-11",
+  "date_validation": null,
+  "volume_dose_l": 0.245,
+  "debit_l_h": null,
+  "pression_bar": 1.17,
+  "statut": "CONFORME"
+}

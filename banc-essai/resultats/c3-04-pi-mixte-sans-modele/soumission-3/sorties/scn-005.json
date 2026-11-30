@@ -1,0 +1,15 @@
+{
+  "numero_serie": "DRA-5957-6",
+  "adresse_automate": "192.168.035.084",
+  "reference_rapport": "DEP-2026-0149",
+  "site": "SYA-01",
+  "constructeur": "DRAPAX",
+  "modele": null,
+  "technicien": "DOYLE Owen",
+  "date_intervention": "2026-01-08",
+  "date_validation": "2027-01-30",
+  "volume_dose_l": 0.744,
+  "debit_l_h": null,
+  "pression_bar": null,
+  "statut": "NON_CONFORME"
+}

@@ -1,0 +1,15 @@
+{
+  "numero_serie": "ZEN-0202-6",
+  "adresse_automate": null,
+  "reference_rapport": "ETA-2026-0117",
+  "site": "SAA-01",
+  "constructeur": "ZENINLOR",
+  "modele": "SARAELOR 600",
+  "technicien": "VAN DYKE Daniel",
+  "date_intervention": "2026-06-28",
+  "date_validation": "2026-04-08",
+  "volume_dose_l": 4.94,
+  "debit_l_h": 5040.0,
+  "pression_bar": null,
+  "statut": "CONFORME"
+}

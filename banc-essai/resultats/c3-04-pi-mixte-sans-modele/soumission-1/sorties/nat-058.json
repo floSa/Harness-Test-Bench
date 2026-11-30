@@ -1,0 +1,15 @@
+{
+  "numero_serie": "NEV-0658-5",
+  "adresse_automate": "010.008.010.053",
+  "reference_rapport": "DEP-2026-4831",
+  "site": "GRA-01",
+  "constructeur": "NEVOTIK",
+  "modele": "SARAELOR 85",
+  "technicien": "O’NEILL Hannah",
+  "date_intervention": "2026-07-14",
+  "date_validation": "2026-08-01",
+  "volume_dose_l": 0.997,
+  "debit_l_h": null,
+  "pression_bar": null,
+  "statut": "CONFORME"
+}
