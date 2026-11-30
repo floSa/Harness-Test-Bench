@@ -82,7 +82,7 @@ def config(v):
         *p,
         "",
         "litellm_settings:",
-        "  callbacks: journal_appels.journal",
+        "  callbacks: [\"journal_appels.journal\", \"rappels.rappels\"]",
         "  drop_params: true",
         "",
         "general_settings:",

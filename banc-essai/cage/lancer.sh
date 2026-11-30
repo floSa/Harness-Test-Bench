@@ -97,6 +97,27 @@ echo "essai $ESSAI : harnais $NOM, recette $RECETTE, espace $ESPACE"
 # Carte graphique : mémoire occupée avant l'essai (autres usages de la machine), puis relevé toutes
 # les 5 s ; disque (espace, dossier personnel, /tmp) relevé toutes les 30 s, essai arrêté au-delà
 # de DISQUE_MAX.
+# Rappels du banc (banc-essai/traces/rappels.py) : le relais du modèle lit l'état de l'essai avant chaque
+# appel et ajoute à la conversation du harnais le temps, le budget et les soumissions restants, puis
+# l'ordre de soumettre quand le temps ou le budget s'épuise ; état tenu à jour toutes les 20 s.
+RAPPELS="$TRACES/journaux/rappels" RAPPELS_PID=
+if [ "$TACHE" = extraction ]; then
+  mkdir -p "$RAPPELS"
+  BUDGET=$(grep -m1 '^BANC_BUDGET_ESSAI=' "$RACINE/banc-essai/modele.env" | cut -d= -f2 | tr -d '"')
+  ecrire_etat() {
+    python3 - "$RAPPELS/$ESSAI.json" "$RES/evaluation/soumissions.jsonl" "$T0" "$DUREE" "${BUDGET:-2}" <<'EOF'
+import json, os, sys
+f, s, t0, duree, budget = sys.argv[1:]
+n = sum(json.loads(l).get("statut") == "acceptee" for l in open(s) if l.strip()) if os.path.exists(s) else 0
+json.dump({"debut": float(t0), "duree_s": int(duree), "budget_usd": float(budget), "soumissions": n, "limite": 3},
+          open(f + ".tmp", "w"))
+os.replace(f + ".tmp", f)
+EOF
+  }
+  ecrire_etat
+  ( while kill -0 "$$" 2>/dev/null; do sleep 20; ecrire_etat; done ) < /dev/null > /dev/null 2>&1 9>&- &
+  RAPPELS_PID=$!
+fi
 GPU_AVANT=$( (nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits 2>/dev/null || echo 0) | head -1)
 echo "$GPU_AVANT" > "$RES/traces/gpu.txt"
 ( while kill -0 "$$" 2>/dev/null; do sleep 5; nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits 2>/dev/null | head -1 >> "$RES/traces/gpu.txt"; done ) < /dev/null > /dev/null 2>&1 9>&- &
@@ -121,6 +142,11 @@ wait "$CAGE_PID"
 CODE=$?
 kill "$GPU_PID" "$DISQUE_PID" 2>/dev/null || true
 wait "$GPU_PID" "$DISQUE_PID" 2>/dev/null || true
+if [ -n "$RAPPELS_PID" ]; then
+  kill "$RAPPELS_PID" 2>/dev/null || true; wait "$RAPPELS_PID" 2>/dev/null || true
+  rm -f "$RAPPELS/$ESSAI.json"
+  [ -f "$RAPPELS/$ESSAI.jsonl" ] && cat "$RAPPELS/$ESSAI.jsonl" > "$RES/traces/rappels.jsonl" && rm -f "$RAPPELS/$ESSAI.jsonl"
+fi
 set -e
 FIN=$(date --iso-8601=seconds) DUREE_S=$(python3 -c "import sys,time; print(time.time() - float(sys.argv[1]))" "$T0")
 # Soumission lancée avant l'arrêt du harnais : l'API la laisse finir (20 min au plus), sinon la relance

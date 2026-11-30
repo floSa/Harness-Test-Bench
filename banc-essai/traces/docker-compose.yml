@@ -38,6 +38,7 @@ services:
     volumes:
       - ./config.yaml:/app/config.yaml:ro
       - ./journal_appels.py:/app/journal_appels.py:ro
+      - ./rappels.py:/app/rappels.py:ro   # rappels du banc : temps, budget, soumissions (lancer.sh tient l'état)
       - ./journaux:/journaux
       - ./certificats:/certificats:ro   # certificat de l'entreprise (BANC_CERTIFICAT), vide sinon
     ports:
