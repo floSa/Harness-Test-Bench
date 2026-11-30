@@ -34,5 +34,7 @@ Page régénérée à la fin de chaque essai (`banc-essai/evaluation/index_resul
 | [connexion-opencode-20261129-213633](connexion-opencode-20261129-213633/rapport.md) | tâche jouet (mise au point) | 2026-11-29 21:36 | opencode | jouet |  |  | 6 s | 2 | 0,0003 $ |
 | [c3-02-opencode-mixte-sans-modele](c3-02-opencode-mixte-sans-modele/rapport.md) | essai de campagne | 2026-11-29 21:36 | opencode | mixte-par-exemple-sans-modele | 3,3 % | 1,7 % | 10800 s | 373 | 0,5835 $ |
 | [connexion-goose-20261130-004153](connexion-goose-20261130-004153/rapport.md) | tâche jouet (mise au point) | 2026-11-30 00:41 | goose | jouet |  |  | 2 s | 1 | 0,0002 $ |
+| [c3-03-goose-mixte-sans-modele](c3-03-goose-mixte-sans-modele/rapport.md) | essai de campagne | 2026-11-30 00:42 | goose | mixte-par-exemple-sans-modele |  |  | 10800 s | 529 | 0,3535 $ |
+| [connexion-pi-20261130-034217](connexion-pi-20261130-034217/rapport.md) | tâche jouet (mise au point) | 2026-11-30 03:42 | pi | jouet |  |  | 2 s | 1 | 0,0001 $ |
 
 Score final : part des champs justes sur le test caché (tâche jouet : part des cas cachés réussis). Score de relance : même mesure, workflow relancé sans le harnais sur le jeu de relance (documents neufs).
