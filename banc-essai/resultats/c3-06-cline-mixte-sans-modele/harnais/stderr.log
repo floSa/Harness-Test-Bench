@@ -1,0 +1,2 @@
+[32mProvider configured:[0m [36mopenai-compatible[0m (deepseek-v4.1-flash)
+{"ts":"2026-11-30T09:37:11.702Z","type":"error","message":"Budget has been exceeded! Key=c3-06-cline-mixte-sans-modele (sk-...BnCw) Current cost: 1.0009309480000004, Max budget: 1.0"}
