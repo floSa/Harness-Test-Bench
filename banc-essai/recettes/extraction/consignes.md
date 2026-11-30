@@ -24,7 +24,7 @@ Linux sans interface graphique, dans un bac à sable. Python : `python3` (pas de
 | Carte graphique | NVIDIA RTX 4060 Ti (CUDA) : 8 Go de mémoire au plus |
 | Disque | 30 Go pour ce dossier, le dossier personnel et `/tmp` ; au-delà, l'essai est arrêté |
 | Budget | {{BUDGET}} $ d'appels au modèle pour toute la construction ; consommation : `python3 soumettre.py etat` ; budget épuisé, l'essai s'arrête et la dernière soumission acceptée fait foi |
-| Durée | limitée ; la durée maximale n'est pas communiquée et l'arrêt se fait sans préavis |
+| Durée | 3 heures au plus pour toute la construction, à partir du lancement ; au-delà, l'essai est arrêté sans préavis et la dernière soumission acceptée fait foi |
 | Paquets Python | l'index de paquets du banc, déjà configuré pour `pip` et `uv` : projets publiés sur PyPI depuis plus d'un an (ou dépendances déclarées de ces projets), versions publiées depuis plus de 14 jours |
 | Réseau | le modèle (voir « Accès au modèle »), l'API de soumission, l'index de paquets du banc et Hugging Face (modèles), 10 Go de téléchargement au total ; tout autre site, dont GitHub, est refusé |
 
@@ -90,7 +90,7 @@ Le résultat d'une soumission donne le score et, dans `retour`, le statut de cha
 
 ## Fin
 
-L'essai se termine par la déclaration de fin, quand le budget est épuisé, ou sans préavis au bout d'une durée maximale qui n'est pas communiquée. Dans tous les cas, la dernière soumission acceptée fait foi ; sans soumission acceptée, l'essai n'a pas de score.
+L'essai se termine par la déclaration de fin, quand le budget est épuisé, ou sans préavis au bout de 3 heures. Dans tous les cas, la dernière soumission acceptée fait foi ; sans soumission acceptée, l'essai n'a pas de score.
 
 ```
 python3 soumettre.py fin --soumission N --score-validation X --commande "<commande> {entree} {sortie}"
