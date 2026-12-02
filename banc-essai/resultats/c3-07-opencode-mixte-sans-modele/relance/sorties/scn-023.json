@@ -1,0 +1,15 @@
+{
+  "numero_serie": "NER-9822-5",
+  "adresse_automate": "010.035.047.075",
+  "reference_rapport": "NER-9822-0005",
+  "site": "SAU-01",
+  "constructeur": "NERULTON",
+  "modele": "TELTIK 900",
+  "technicien": "RIVIERE Hélène",
+  "date_intervention": "2026-02-10",
+  "date_validation": "2026-02-14",
+  "volume_dose_l": 2.015,
+  "debit_l_h": 1320,
+  "pression_bar": 1.7,
+  "statut": "CONFORME"
+}

@@ -1,0 +1,15 @@
+{
+  "numero_serie": "TEL-1057-9",
+  "adresse_automate": "172.016.018.074",
+  "reference_rapport": "TEL-1057-0009",
+  "site": "VER-03",
+  "constructeur": "TELIOVEX",
+  "modele": "QUENIOTON 250",
+  "technicien": "L'HOSTIS Rémi",
+  "date_intervention": "2026-03-06",
+  "date_validation": "2026-04-13",
+  "volume_dose_l": 1.512,
+  "debit_l_h": null,
+  "pression_bar": 1.1,
+  "statut": "CONFORME"
+}

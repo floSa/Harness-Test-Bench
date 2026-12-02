@@ -1,0 +1,15 @@
+{
+  "numero_serie": "GAL-0001-6",
+  "adresse_automate": "192.168.033.046",
+  "reference_rapport": "REG-2026-9190",
+  "site": "VIL-01",
+  "constructeur": "GALAMOS",
+  "modele": "ULVORBEL 900",
+  "technicien": "VASSEUR Inès",
+  "date_intervention": null,
+  "date_validation": "2026-04-13",
+  "volume_dose_l": 1.01,
+  "debit_l_h": null,
+  "pression_bar": 3.5,
+  "statut": "CONFORME"
+}

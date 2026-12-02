@@ -1,0 +1,15 @@
+{
+  "numero_serie": "TEL-4562-5",
+  "adresse_automate": "172.016.001.076",
+  "reference_rapport": "VER-2026-4343",
+  "site": "SEN-02",
+  "constructeur": "TELIOVEX",
+  "modele": "VERMOS 120",
+  "technicien": "BARBIER Anaïs",
+  "date_intervention": null,
+  "date_validation": "2026-04-23",
+  "volume_dose_l": 5.073,
+  "debit_l_h": 1530,
+  "pression_bar": 1.7,
+  "statut": "NON_CONFORME"
+}

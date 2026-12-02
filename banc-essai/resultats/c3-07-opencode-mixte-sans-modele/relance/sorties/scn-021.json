@@ -1,0 +1,15 @@
+{
+  "numero_serie": "GAL-3541-0",
+  "adresse_automate": "010.027.021.082",
+  "reference_rapport": "REG-2026-3248",
+  "site": "SEA-01",
+  "constructeur": "GALAMOS",
+  "modele": "ULVORBEL 250",
+  "technicien": "HEBERT Hélène",
+  "date_intervention": null,
+  "date_validation": null,
+  "volume_dose_l": 0.9,
+  "debit_l_h": null,
+  "pression_bar": 5.05,
+  "statut": "NON_CONFORME"
+}

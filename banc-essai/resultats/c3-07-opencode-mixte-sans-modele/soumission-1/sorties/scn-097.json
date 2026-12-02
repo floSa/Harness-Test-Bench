@@ -1,0 +1,15 @@
+{
+  "numero_serie": "ZEN-8094-5",
+  "adresse_automate": "010.008.002.042",
+  "reference_rapport": "REP-2026-8129",
+  "site": "SAV-02",
+  "constructeur": "ZENINLOR",
+  "modele": "JUVNIS 160",
+  "technicien": "REDDING Rhys",
+  "date_intervention": null,
+  "date_validation": "2026-08-12",
+  "volume_dose_l": 0.736,
+  "debit_l_h": null,
+  "pression_bar": 3.6,
+  "statut": "CONFORME"
+}

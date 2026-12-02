@@ -1,0 +1,15 @@
+{
+  "numero_serie": "TEL-9273-4",
+  "adresse_automate": "172.016.010.091",
+  "reference_rapport": "ETA-2026-1465",
+  "site": "GBR-01",
+  "constructeur": "TELIOVEX",
+  "modele": "QUENIOTON 40",
+  "technicien": "ROYER Firmin",
+  "date_intervention": "2026-02-07",
+  "date_validation": "2026-02-27",
+  "volume_dose_l": 0.989,
+  "debit_l_h": 32,
+  "pression_bar": null,
+  "statut": "CONFORME"
+}

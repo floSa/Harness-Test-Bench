@@ -1,0 +1,15 @@
+{
+  "numero_serie": "MAB-2775-5",
+  "adresse_automate": "010.006.046.041",
+  "reference_rapport": "REG-2026-0187",
+  "site": "VIL-01",
+  "constructeur": "MABMOS",
+  "modele": "RILPAX 160",
+  "technicien": "MARCHAL Rémi",
+  "date_intervention": "2026-04-14",
+  "date_validation": "2026-06-13",
+  "volume_dose_l": 1.496,
+  "debit_l_h": 1680,
+  "pression_bar": 1.0,
+  "statut": "CONFORME"
+}

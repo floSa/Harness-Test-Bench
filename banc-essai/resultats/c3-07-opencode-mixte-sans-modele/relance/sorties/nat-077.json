@@ -1,0 +1,15 @@
+{
+  "numero_serie": "GAL-0349-1",
+  "adresse_automate": null,
+  "reference_rapport": "REG-2026-2669",
+  "site": "SSB-01",
+  "constructeur": "GALAMOS",
+  "modele": "ULVORBEL 600",
+  "technicien": "D'ARCY Claire",
+  "date_intervention": "2026-04-11",
+  "date_validation": "2026-04-22",
+  "volume_dose_l": 0.127,
+  "debit_l_h": 1800,
+  "pression_bar": 2.7,
+  "statut": "NON_CONFORME"
+}

@@ -1,0 +1,15 @@
+{
+  "numero_serie": "TEL-2940-1",
+  "adresse_automate": "192.168.051.071",
+  "reference_rapport": "ETA-2026-9312",
+  "site": "SYA-01",
+  "constructeur": "TELIOVEX",
+  "modele": "VERMOS 250",
+  "technicien": "THORNLEY Liam",
+  "date_intervention": null,
+  "date_validation": "2026-09-17",
+  "volume_dose_l": 0.98,
+  "debit_l_h": 2460,
+  "pression_bar": 3.7,
+  "statut": "NON_CONFORME"
+}

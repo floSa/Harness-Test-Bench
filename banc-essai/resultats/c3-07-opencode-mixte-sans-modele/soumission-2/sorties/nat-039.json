@@ -1,0 +1,15 @@
+{
+  "numero_serie": "TEL-2107-1",
+  "adresse_automate": "192.168.044.101",
+  "reference_rapport": "DEP-2026-0921",
+  "site": "SGM-01",
+  "constructeur": "TELIOVEX",
+  "modele": "QUENIOTON 40",
+  "technicien": "O'BRIEN Ethan",
+  "date_intervention": "2026-08-17",
+  "date_validation": "2026-09-08",
+  "volume_dose_l": 0.0,
+  "debit_l_h": 2880,
+  "pression_bar": null,
+  "statut": "NON_CONFORME"
+}

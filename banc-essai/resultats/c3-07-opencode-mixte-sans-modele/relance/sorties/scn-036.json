@@ -1,0 +1,15 @@
+{
+  "numero_serie": "KAL-8424-4",
+  "adresse_automate": "010.030.022.012",
+  "reference_rapport": "QUA-2026-5325",
+  "site": "SEA-01",
+  "constructeur": "KALAEDOR",
+  "modele": "LORILOR 300",
+  "technicien": null,
+  "date_intervention": "2026-02-14",
+  "date_validation": "2026-03-04",
+  "volume_dose_l": 1.986,
+  "debit_l_h": 3,
+  "pression_bar": null,
+  "statut": "CONFORME"
+}

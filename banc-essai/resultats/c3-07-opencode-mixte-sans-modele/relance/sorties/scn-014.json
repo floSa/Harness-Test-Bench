@@ -1,0 +1,15 @@
+{
+  "numero_serie": "TAL-7510-1",
+  "adresse_automate": "010.035.009.060",
+  "reference_rapport": "REP-2026-3644",
+  "site": "VAA-01",
+  "constructeur": "TALARLOR",
+  "modele": "SARINVEX 85",
+  "technicien": "STROUD Liam",
+  "date_intervention": "2026-07-01",
+  "date_validation": "2026-07-22",
+  "volume_dose_l": 0.502,
+  "debit_l_h": 0,
+  "pression_bar": 2.3,
+  "statut": "CONFORME"
+}

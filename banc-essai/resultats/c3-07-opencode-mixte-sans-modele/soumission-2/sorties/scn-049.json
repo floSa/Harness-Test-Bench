@@ -1,0 +1,15 @@
+{
+  "numero_serie": "ULV-8775-9",
+  "adresse_automate": "010.012.032.007",
+  "reference_rapport": "REP-2026-9952",
+  "site": "SRB-01",
+  "constructeur": "ULVELSOL",
+  "modele": "ULVARPAX 600",
+  "technicien": "PERRIN Bastien",
+  "date_intervention": "2026-10-06",
+  "date_validation": "2026-10-11",
+  "volume_dose_l": 0.324,
+  "debit_l_h": 1740,
+  "pression_bar": 1.0,
+  "statut": "NON_CONFORME"
+}

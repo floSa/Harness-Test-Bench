@@ -1,0 +1,15 @@
+{
+  "numero_serie": "DRA-2600-5",
+  "adresse_automate": "172.016.048.059",
+  "reference_rapport": "VER-2026-1475",
+  "site": "AMR-01",
+  "constructeur": "DRAPAX",
+  "modele": "BELULVAN 40",
+  "technicien": null,
+  "date_intervention": "2026-08-26",
+  "date_validation": "2026-09-12",
+  "volume_dose_l": 0.336,
+  "debit_l_h": 5,
+  "pression_bar": null,
+  "statut": "A_REVOIR"
+}

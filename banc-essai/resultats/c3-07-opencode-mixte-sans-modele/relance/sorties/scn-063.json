@@ -1,0 +1,15 @@
+{
+  "numero_serie": "FEN-2969-4",
+  "adresse_automate": "192.168.006.019",
+  "reference_rapport": "REP-2026-6630",
+  "site": "SYB-01",
+  "constructeur": "FENGEN",
+  "modele": "MIRGEN 300",
+  "technicien": "ROBNI Camille",
+  "date_intervention": "2026-04-13",
+  "date_validation": "2026-05-12",
+  "volume_dose_l": 0.739,
+  "debit_l_h": 3,
+  "pression_bar": 0.94,
+  "statut": "CONFORME"
+}

@@ -1,0 +1,15 @@
+{
+  "numero_serie": "KAL-7318-9",
+  "adresse_automate": "192.168.041.018",
+  "reference_rapport": "REP-2026-9782",
+  "site": "SSB-01",
+  "constructeur": "KALAEDOR",
+  "modele": "LORILOR 85",
+  "technicien": "O'BRIEN Ryan",
+  "date_intervention": "2026-08-06",
+  "date_validation": "2026-08-27",
+  "volume_dose_l": 1.522,
+  "debit_l_h": 4,
+  "pression_bar": 2.0,
+  "statut": "CONFORME"
+}

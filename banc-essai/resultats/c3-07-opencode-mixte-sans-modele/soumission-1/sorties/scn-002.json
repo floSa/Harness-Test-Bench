@@ -1,0 +1,15 @@
+{
+  "numero_serie": "MAB-1187-4",
+  "adresse_automate": "010.016.022.076",
+  "reference_rapport": "QUA-2026-2641",
+  "site": "GRA-01",
+  "constructeur": "MABMOS",
+  "modele": "CORARNIS 160",
+  "technicien": "DSOUZA Ethan",
+  "date_intervention": "2026-06-13",
+  "date_validation": "2026-06-17",
+  "volume_dose_l": 0.991,
+  "debit_l_h": 4320,
+  "pression_bar": 0.82,
+  "statut": "NON_CONFORME"
+}

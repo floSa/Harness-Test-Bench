@@ -1,0 +1,15 @@
+{
+  "numero_serie": "NER-9001-9",
+  "adresse_automate": "010.037.015.048",
+  "reference_rapport": "ETA-2026-4237",
+  "site": "SAA-01",
+  "constructeur": "NERULTON",
+  "modele": "TELTIK 450",
+  "technicien": "D'ARCY Jérôme",
+  "date_intervention": "2026-04-13",
+  "date_validation": "2026-06-13",
+  "volume_dose_l": 1.485,
+  "debit_l_h": 1980,
+  "pression_bar": 2.63,
+  "statut": "CONFORME"
+}

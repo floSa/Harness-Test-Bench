@@ -1,0 +1,15 @@
+{
+  "numero_serie": "VER-0005-5",
+  "adresse_automate": "010.016.042.087",
+  "reference_rapport": "REP-2026-2940",
+  "site": "VER-01",
+  "constructeur": "VERPAX",
+  "modele": "NERNET 85",
+  "technicien": "VASSEUR Rémi",
+  "date_intervention": "2026-02-13",
+  "date_validation": "2026-02-27",
+  "volume_dose_l": 0.332,
+  "debit_l_h": 2040,
+  "pression_bar": 2.9,
+  "statut": "CONFORME"
+}

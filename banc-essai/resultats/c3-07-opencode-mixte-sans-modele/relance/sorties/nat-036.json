@@ -1,0 +1,15 @@
+{
+  "numero_serie": "GAL-5049-2",
+  "adresse_automate": "172.016.013.097",
+  "reference_rapport": "REP-2026-7396",
+  "site": "QAU-01",
+  "constructeur": "GALAMOS",
+  "modele": "DRAIMAR 450",
+  "technicien": "LE ROUX Margot",
+  "date_intervention": "2026-04-13",
+  "date_validation": "2026-04-23",
+  "volume_dose_l": 1.006,
+  "debit_l_h": 2520,
+  "pression_bar": 2.9,
+  "statut": "CONFORME"
+}

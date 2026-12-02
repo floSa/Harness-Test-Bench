@@ -1,0 +1,15 @@
+{
+  "numero_serie": "GAL-0285-7",
+  "adresse_automate": null,
+  "reference_rapport": "DEP-2026-9603",
+  "site": "SSB-01",
+  "constructeur": "GALAMOS",
+  "modele": "ULVORBEL 450",
+  "technicien": "ROYER Yann",
+  "date_intervention": "2026-10-08",
+  "date_validation": "2026-10-11",
+  "volume_dose_l": 2.036,
+  "debit_l_h": 3720,
+  "pression_bar": null,
+  "statut": "NON_CONFORME"
+}

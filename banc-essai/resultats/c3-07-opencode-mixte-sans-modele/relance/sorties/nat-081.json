@@ -1,0 +1,15 @@
+{
+  "numero_serie": "VER-8450-9",
+  "adresse_automate": "010.024.012.054",
+  "reference_rapport": "VER-8450-0009",
+  "site": "SRA-01",
+  "constructeur": "VERPAX",
+  "modele": "QUENIOZOR 160",
+  "technicien": "TANGUY Hugo",
+  "date_intervention": "2026-02-10",
+  "date_validation": null,
+  "volume_dose_l": 1.485,
+  "debit_l_h": 6360,
+  "pression_bar": 2.9,
+  "statut": "NON_CONFORME"
+}

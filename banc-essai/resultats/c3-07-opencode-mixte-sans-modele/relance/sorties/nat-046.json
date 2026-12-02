@@ -1,0 +1,15 @@
+{
+  "numero_serie": "TAL-5926-1",
+  "adresse_automate": "010.018.004.029",
+  "reference_rapport": "ETA-2026-7260",
+  "site": "SVD-01",
+  "constructeur": "TALARLOR",
+  "modele": "CALIDAL 600",
+  "technicien": "D'ALMEIDA Noémie",
+  "date_intervention": "2026-02-13",
+  "date_validation": "2026-03-03",
+  "volume_dose_l": 5.059,
+  "debit_l_h": 1020,
+  "pression_bar": null,
+  "statut": "A_REVOIR"
+}

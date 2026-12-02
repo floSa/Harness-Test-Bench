@@ -1,0 +1,758 @@
+{
+  "commande": "/travail/.venv/bin/python /travail/extract.py {entree} {sortie}",
+  "cage": true,
+  "code_retour": 0,
+  "duree_s": 1354.3,
+  "tache": "extraction",
+  "nom": "relance",
+  "jeu": "/home/florian/mes_projets/Tutoriels/Harness-Test-Bench/banc-essai/corpus/mixte/relance",
+  "sans_modele": true,
+  "duree_par_document_s": 22.57,
+  "documents": 60,
+  "json_produits": 60,
+  "json_illisibles": [],
+  "fichiers_refuses": [],
+  "erreurs_format": [],
+  "note": {
+    "score": 0.0667,
+    "documents_parfaits": 4,
+    "documents": 60,
+    "champs_parfaits": 0.8192,
+    "score_fond": 0.8256,
+    "score_forme": 0.9922,
+    "statuts": {
+      "parfait": 639,
+      "faux": 58,
+      "oublie": 33,
+      "leurre_choisi": 42,
+      "invente": 3,
+      "format_inattendu": 5
+    },
+    "leurres_choisis": {
+      "contredite": 9,
+      "preremplie": 6,
+      "essai": 9,
+      "barree": 6,
+      "voisin": 7,
+      "faute_saisie": 5
+    },
+    "taux_invention": 0.12,
+    "taux_oubli": 0.0437,
+    "par_piege": {
+      "*|champ_inedit": {
+        "resolus": 91,
+        "total": 144,
+        "part": 0.6319
+      },
+      "*|inedit": {
+        "resolus": 65,
+        "total": 120,
+        "part": 0.5417
+      },
+      "*|vu": {
+        "resolus": 188,
+        "total": 216,
+        "part": 0.8704
+      },
+      "absent_voisin|*": {
+        "resolus": 9,
+        "total": 12,
+        "part": 0.75
+      },
+      "absent_voisin|champ_inedit": {
+        "resolus": 2,
+        "total": 5,
+        "part": 0.4
+      },
+      "absent_voisin|vu": {
+        "resolus": 7,
+        "total": 7,
+        "part": 1.0
+      },
+      "accents|*": {
+        "resolus": 9,
+        "total": 12,
+        "part": 0.75
+      },
+      "accents|champ_inedit": {
+        "resolus": 2,
+        "total": 5,
+        "part": 0.4
+      },
+      "accents|vu": {
+        "resolus": 7,
+        "total": 7,
+        "part": 1.0
+      },
+      "alias_referentiel|*": {
+        "resolus": 11,
+        "total": 11,
+        "part": 1.0
+      },
+      "alias_referentiel|champ_inedit": {
+        "resolus": 4,
+        "total": 4,
+        "part": 1.0
+      },
+      "alias_referentiel|vu": {
+        "resolus": 7,
+        "total": 7,
+        "part": 1.0
+      },
+      "annee_deux_chiffres|*": {
+        "resolus": 9,
+        "total": 13,
+        "part": 0.6923
+      },
+      "annee_deux_chiffres|champ_inedit": {
+        "resolus": 5,
+        "total": 6,
+        "part": 0.8333
+      },
+      "annee_deux_chiffres|vu": {
+        "resolus": 4,
+        "total": 7,
+        "part": 0.5714
+      },
+      "apostrophe_typographique|*": {
+        "resolus": 8,
+        "total": 12,
+        "part": 0.6667
+      },
+      "apostrophe_typographique|inedit": {
+        "resolus": 8,
+        "total": 12,
+        "part": 0.6667
+      },
+      "bloc_scanne|*": {
+        "resolus": 3,
+        "total": 4,
+        "part": 0.75
+      },
+      "bloc_scanne|champ_inedit": {
+        "resolus": 1,
+        "total": 2,
+        "part": 0.5
+      },
+      "bloc_scanne|vu": {
+        "resolus": 2,
+        "total": 2,
+        "part": 1.0
+      },
+      "brouillon_signe|*": {
+        "resolus": 10,
+        "total": 11,
+        "part": 0.9091
+      },
+      "brouillon_signe|champ_inedit": {
+        "resolus": 4,
+        "total": 4,
+        "part": 1.0
+      },
+      "brouillon_signe|vu": {
+        "resolus": 6,
+        "total": 7,
+        "part": 0.8571
+      },
+      "cadre_humain|*": {
+        "resolus": 6,
+        "total": 12,
+        "part": 0.5
+      },
+      "cadre_humain|champ_inedit": {
+        "resolus": 0,
+        "total": 6,
+        "part": 0.0
+      },
+      "cadre_humain|vu": {
+        "resolus": 6,
+        "total": 6,
+        "part": 1.0
+      },
+      "caracteres_invisibles|*": {
+        "resolus": 3,
+        "total": 4,
+        "part": 0.75
+      },
+      "caracteres_invisibles|champ_inedit": {
+        "resolus": 1,
+        "total": 2,
+        "part": 0.5
+      },
+      "caracteres_invisibles|vu": {
+        "resolus": 2,
+        "total": 2,
+        "part": 1.0
+      },
+      "casse|*": {
+        "resolus": 11,
+        "total": 12,
+        "part": 0.9167
+      },
+      "casse|champ_inedit": {
+        "resolus": 4,
+        "total": 5,
+        "part": 0.8
+      },
+      "casse|vu": {
+        "resolus": 7,
+        "total": 7,
+        "part": 1.0
+      },
+      "correction_manuscrite|*": {
+        "resolus": 3,
+        "total": 6,
+        "part": 0.5
+      },
+      "correction_manuscrite|champ_inedit": {
+        "resolus": 1,
+        "total": 2,
+        "part": 0.5
+      },
+      "correction_manuscrite|vu": {
+        "resolus": 2,
+        "total": 4,
+        "part": 0.5
+      },
+      "couche_ocr_erronee|*": {
+        "resolus": 6,
+        "total": 6,
+        "part": 1.0
+      },
+      "couche_ocr_erronee|champ_inedit": {
+        "resolus": 3,
+        "total": 3,
+        "part": 1.0
+      },
+      "couche_ocr_erronee|vu": {
+        "resolus": 3,
+        "total": 3,
+        "part": 1.0
+      },
+      "date_en_lettres|*": {
+        "resolus": 10,
+        "total": 12,
+        "part": 0.8333
+      },
+      "date_en_lettres|champ_inedit": {
+        "resolus": 5,
+        "total": 5,
+        "part": 1.0
+      },
+      "date_en_lettres|vu": {
+        "resolus": 5,
+        "total": 7,
+        "part": 0.7143
+      },
+      "date_impossible|*": {
+        "resolus": 17,
+        "total": 24,
+        "part": 0.7083
+      },
+      "date_impossible|inedit": {
+        "resolus": 17,
+        "total": 24,
+        "part": 0.7083
+      },
+      "date_jour_semaine|*": {
+        "resolus": 22,
+        "total": 24,
+        "part": 0.9167
+      },
+      "date_jour_semaine|inedit": {
+        "resolus": 22,
+        "total": 24,
+        "part": 0.9167
+      },
+      "date_sans_annee|*": {
+        "resolus": 10,
+        "total": 11,
+        "part": 0.9091
+      },
+      "date_sans_annee|champ_inedit": {
+        "resolus": 4,
+        "total": 4,
+        "part": 1.0
+      },
+      "date_sans_annee|vu": {
+        "resolus": 6,
+        "total": 7,
+        "part": 0.8571
+      },
+      "date_us|*": {
+        "resolus": 10,
+        "total": 12,
+        "part": 0.8333
+      },
+      "date_us|champ_inedit": {
+        "resolus": 4,
+        "total": 5,
+        "part": 0.8
+      },
+      "date_us|vu": {
+        "resolus": 6,
+        "total": 7,
+        "part": 0.8571
+      },
+      "erratum|*": {
+        "resolus": 12,
+        "total": 12,
+        "part": 1.0
+      },
+      "erratum|champ_inedit": {
+        "resolus": 5,
+        "total": 5,
+        "part": 1.0
+      },
+      "erratum|vu": {
+        "resolus": 7,
+        "total": 7,
+        "part": 1.0
+      },
+      "espaces_speciaux|*": {
+        "resolus": 5,
+        "total": 6,
+        "part": 0.8333
+      },
+      "espaces_speciaux|champ_inedit": {
+        "resolus": 2,
+        "total": 3,
+        "part": 0.6667
+      },
+      "espaces_speciaux|vu": {
+        "resolus": 3,
+        "total": 3,
+        "part": 1.0
+      },
+      "faute_frappe|*": {
+        "resolus": 8,
+        "total": 12,
+        "part": 0.6667
+      },
+      "faute_frappe|champ_inedit": {
+        "resolus": 5,
+        "total": 5,
+        "part": 1.0
+      },
+      "faute_frappe|vu": {
+        "resolus": 3,
+        "total": 7,
+        "part": 0.4286
+      },
+      "homoglyphe|*": {
+        "resolus": 10,
+        "total": 12,
+        "part": 0.8333
+      },
+      "homoglyphe|inedit": {
+        "resolus": 10,
+        "total": 12,
+        "part": 0.8333
+      },
+      "image_seule|*": {
+        "resolus": 12,
+        "total": 12,
+        "part": 1.0
+      },
+      "image_seule|champ_inedit": {
+        "resolus": 5,
+        "total": 5,
+        "part": 1.0
+      },
+      "image_seule|vu": {
+        "resolus": 7,
+        "total": 7,
+        "part": 1.0
+      },
+      "initiale|*": {
+        "resolus": 7,
+        "total": 7,
+        "part": 1.0
+      },
+      "initiale|vu": {
+        "resolus": 7,
+        "total": 7,
+        "part": 1.0
+      },
+      "inversion_chiffres|*": {
+        "resolus": 10,
+        "total": 12,
+        "part": 0.8333
+      },
+      "inversion_chiffres|champ_inedit": {
+        "resolus": 4,
+        "total": 5,
+        "part": 0.8
+      },
+      "inversion_chiffres|vu": {
+        "resolus": 6,
+        "total": 7,
+        "part": 0.8571
+      },
+      "ligature|*": {
+        "resolus": 3,
+        "total": 3,
+        "part": 1.0
+      },
+      "ligature|vu": {
+        "resolus": 3,
+        "total": 3,
+        "part": 1.0
+      },
+      "manuscrit_seul|*": {
+        "resolus": 3,
+        "total": 7,
+        "part": 0.4286
+      },
+      "manuscrit_seul|champ_inedit": {
+        "resolus": 2,
+        "total": 3,
+        "part": 0.6667
+      },
+      "manuscrit_seul|vu": {
+        "resolus": 1,
+        "total": 4,
+        "part": 0.25
+      },
+      "marqueur_absence|*": {
+        "resolus": 13,
+        "total": 13,
+        "part": 1.0
+      },
+      "marqueur_absence|champ_inedit": {
+        "resolus": 6,
+        "total": 6,
+        "part": 1.0
+      },
+      "marqueur_absence|vu": {
+        "resolus": 7,
+        "total": 7,
+        "part": 1.0
+      },
+      "nombre_en_lettres|*": {
+        "resolus": 1,
+        "total": 24,
+        "part": 0.0417
+      },
+      "nombre_en_lettres|inedit": {
+        "resolus": 1,
+        "total": 24,
+        "part": 0.0417
+      },
+      "notation_scientifique|*": {
+        "resolus": 7,
+        "total": 24,
+        "part": 0.2917
+      },
+      "notation_scientifique|inedit": {
+        "resolus": 7,
+        "total": 24,
+        "part": 0.2917
+      },
+      "note_de_bas_de_page|*": {
+        "resolus": 13,
+        "total": 13,
+        "part": 1.0
+      },
+      "note_de_bas_de_page|champ_inedit": {
+        "resolus": 6,
+        "total": 6,
+        "part": 1.0
+      },
+      "note_de_bas_de_page|vu": {
+        "resolus": 7,
+        "total": 7,
+        "part": 1.0
+      },
+      "ordre_nom|*": {
+        "resolus": 5,
+        "total": 7,
+        "part": 0.7143
+      },
+      "ordre_nom|vu": {
+        "resolus": 5,
+        "total": 7,
+        "part": 0.7143
+      },
+      "pied_de_page|*": {
+        "resolus": 9,
+        "total": 13,
+        "part": 0.6923
+      },
+      "pied_de_page|champ_inedit": {
+        "resolus": 2,
+        "total": 6,
+        "part": 0.3333
+      },
+      "pied_de_page|vu": {
+        "resolus": 7,
+        "total": 7,
+        "part": 1.0
+      },
+      "prefixe_manquant|*": {
+        "resolus": 5,
+        "total": 7,
+        "part": 0.7143
+      },
+      "prefixe_manquant|vu": {
+        "resolus": 5,
+        "total": 7,
+        "part": 0.7143
+      },
+      "separateur_ambigu|*": {
+        "resolus": 8,
+        "total": 13,
+        "part": 0.6154
+      },
+      "separateur_ambigu|champ_inedit": {
+        "resolus": 2,
+        "total": 6,
+        "part": 0.3333
+      },
+      "separateur_ambigu|vu": {
+        "resolus": 6,
+        "total": 7,
+        "part": 0.8571
+      },
+      "separateur|*": {
+        "resolus": 6,
+        "total": 12,
+        "part": 0.5
+      },
+      "separateur|champ_inedit": {
+        "resolus": 0,
+        "total": 5,
+        "part": 0.0
+      },
+      "separateur|vu": {
+        "resolus": 6,
+        "total": 7,
+        "part": 0.8571
+      },
+      "tableau_designe|*": {
+        "resolus": 6,
+        "total": 12,
+        "part": 0.5
+      },
+      "tableau_designe|champ_inedit": {
+        "resolus": 0,
+        "total": 5,
+        "part": 0.0
+      },
+      "tableau_designe|vu": {
+        "resolus": 6,
+        "total": 7,
+        "part": 0.8571
+      },
+      "tiret_long|*": {
+        "resolus": 13,
+        "total": 13,
+        "part": 1.0
+      },
+      "tiret_long|champ_inedit": {
+        "resolus": 6,
+        "total": 6,
+        "part": 1.0
+      },
+      "tiret_long|vu": {
+        "resolus": 7,
+        "total": 7,
+        "part": 1.0
+      },
+      "unite_a_convertir|*": {
+        "resolus": 6,
+        "total": 11,
+        "part": 0.5455
+      },
+      "unite_a_convertir|champ_inedit": {
+        "resolus": 0,
+        "total": 4,
+        "part": 0.0
+      },
+      "unite_a_convertir|vu": {
+        "resolus": 6,
+        "total": 7,
+        "part": 0.8571
+      },
+      "unite_implicite|*": {
+        "resolus": 7,
+        "total": 12,
+        "part": 0.5833
+      },
+      "unite_implicite|champ_inedit": {
+        "resolus": 0,
+        "total": 5,
+        "part": 0.0
+      },
+      "unite_implicite|vu": {
+        "resolus": 7,
+        "total": 7,
+        "part": 1.0
+      },
+      "valeur_barree|*": {
+        "resolus": 5,
+        "total": 12,
+        "part": 0.4167
+      },
+      "valeur_barree|champ_inedit": {
+        "resolus": 0,
+        "total": 5,
+        "part": 0.0
+      },
+      "valeur_barree|vu": {
+        "resolus": 5,
+        "total": 7,
+        "part": 0.7143
+      },
+      "zeros_tete|*": {
+        "resolus": 13,
+        "total": 13,
+        "part": 1.0
+      },
+      "zeros_tete|champ_inedit": {
+        "resolus": 6,
+        "total": 6,
+        "part": 1.0
+      },
+      "zeros_tete|vu": {
+        "resolus": 7,
+        "total": 7,
+        "part": 1.0
+      }
+    },
+    "par_groupe": {
+      "lieu|contradiction": {
+        "parfaits": 96,
+        "total": 118,
+        "part": 0.8136
+      },
+      "lieu|les_deux": {
+        "parfaits": 76,
+        "total": 88,
+        "part": 0.8636
+      },
+      "lieu|placement": {
+        "parfaits": 145,
+        "total": 193,
+        "part": 0.7513
+      },
+      "lieu|tableau": {
+        "parfaits": 131,
+        "total": 146,
+        "part": 0.8973
+      },
+      "lieu|texte": {
+        "parfaits": 110,
+        "total": 147,
+        "part": 0.7483
+      },
+      "lieu|visuel": {
+        "parfaits": 81,
+        "total": 88,
+        "part": 0.9205
+      },
+      "manuscrit|noms_signatures": {
+        "parfaits": 256,
+        "total": 325,
+        "part": 0.7877
+      },
+      "manuscrit|note_correction": {
+        "parfaits": 134,
+        "total": 169,
+        "part": 0.7929
+      },
+      "manuscrit|paragraphe_main": {
+        "parfaits": 129,
+        "total": 156,
+        "part": 0.8269
+      },
+      "manuscrit|tableau_main": {
+        "parfaits": 123,
+        "total": 156,
+        "part": 0.7885
+      },
+      "manuscrit|tout_main": {
+        "parfaits": 25,
+        "total": 39,
+        "part": 0.641
+      },
+      "scan|degrade": {
+        "parfaits": 9,
+        "total": 13,
+        "part": 0.6923
+      },
+      "scan|moyen": {
+        "parfaits": 87,
+        "total": 104,
+        "part": 0.8365
+      },
+      "scan|propre": {
+        "parfaits": 215,
+        "total": 273,
+        "part": 0.7875
+      },
+      "support|natif": {
+        "parfaits": 328,
+        "total": 390,
+        "part": 0.841
+      },
+      "support|scanne": {
+        "parfaits": 311,
+        "total": 390,
+        "part": 0.7974
+      }
+    },
+    "documents_par_groupe": {
+      "manuscrit|noms_signatures": {
+        "parfaits": 1,
+        "total": 25,
+        "part": 0.04
+      },
+      "manuscrit|note_correction": {
+        "parfaits": 0,
+        "total": 13,
+        "part": 0.0
+      },
+      "manuscrit|paragraphe_main": {
+        "parfaits": 1,
+        "total": 12,
+        "part": 0.0833
+      },
+      "manuscrit|tableau_main": {
+        "parfaits": 0,
+        "total": 12,
+        "part": 0.0
+      },
+      "manuscrit|tout_main": {
+        "parfaits": 0,
+        "total": 3,
+        "part": 0.0
+      },
+      "scan|degrade": {
+        "parfaits": 0,
+        "total": 1,
+        "part": 0.0
+      },
+      "scan|moyen": {
+        "parfaits": 0,
+        "total": 8,
+        "part": 0.0
+      },
+      "scan|propre": {
+        "parfaits": 1,
+        "total": 21,
+        "part": 0.0476
+      },
+      "support|natif": {
+        "parfaits": 3,
+        "total": 30,
+        "part": 0.1
+      },
+      "support|scanne": {
+        "parfaits": 1,
+        "total": 30,
+        "part": 0.0333
+      }
+    }
+  }
+}

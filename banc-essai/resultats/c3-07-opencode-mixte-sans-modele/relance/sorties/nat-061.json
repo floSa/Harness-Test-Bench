@@ -1,0 +1,15 @@
+{
+  "numero_serie": "KAL-5005-4",
+  "adresse_automate": "010.014.009.000",
+  "reference_rapport": "REP-2026-8457",
+  "site": "SMD-01",
+  "constructeur": "KALAEDOR",
+  "modele": "MIRVEX 120",
+  "technicien": null,
+  "date_intervention": "2026-05-02",
+  "date_validation": "2026-06-07",
+  "volume_dose_l": 0.974,
+  "debit_l_h": 4,
+  "pression_bar": 2.0,
+  "statut": "CONFORME"
+}

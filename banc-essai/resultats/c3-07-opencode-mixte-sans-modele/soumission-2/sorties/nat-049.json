@@ -1,0 +1,15 @@
+{
+  "numero_serie": "PYR-9746-9",
+  "adresse_automate": "010.016.049.047",
+  "reference_rapport": "PYR-7946-0009",
+  "site": "BEL-01",
+  "constructeur": "PYRDOR",
+  "modele": "GALINIS 40",
+  "technicien": "DELMAS Élodie",
+  "date_intervention": "2026-09-23",
+  "date_validation": "2026-10-09",
+  "volume_dose_l": 0.246,
+  "debit_l_h": 1020,
+  "pression_bar": 4.4,
+  "statut": "CONFORME"
+}

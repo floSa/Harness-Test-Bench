@@ -1,0 +1,40 @@
+[32m[INFO] 2026-11-30 13:37:47,460 [RapidOCR] base.py:23: Using engine_name: onnxruntime[0m
+[32m[INFO] 2026-11-30 13:37:47,467 [RapidOCR] base.py:23: Using engine_name: onnxruntime[0m
+[0;93m2026-11-30 13:37:47.478953210 [W:onnxruntime:Default, telemetry_1ds.cc:613 operator()] Failed to persist telemetry device ID; using an in-memory identifier[m
+[0;93m2026-11-30 13:37:47.479271692 [W:onnxruntime:Default, telemetry_1ds.cc:613 operator()] Failed to persist telemetry device ID; using an in-memory identifier[m
+[32m[INFO] 2026-11-30 13:37:47,492 [RapidOCR] download_file.py:60: File exists and is valid: /travail/.venv/lib/python3.12/site-packages/rapidocr/models/PP-OCRv6_det_small.onnx[0m
+[32m[INFO] 2026-11-30 13:37:47,492 [RapidOCR] download_file.py:60: File exists and is valid: /travail/.venv/lib/python3.12/site-packages/rapidocr/models/PP-OCRv6_det_small.onnx[0m
+[32m[INFO] 2026-11-30 13:37:47,492 [RapidOCR] main.py:63: Using /travail/.venv/lib/python3.12/site-packages/rapidocr/models/PP-OCRv6_det_small.onnx[0m
+[32m[INFO] 2026-11-30 13:37:47,492 [RapidOCR] main.py:63: Using /travail/.venv/lib/python3.12/site-packages/rapidocr/models/PP-OCRv6_det_small.onnx[0m
+[32m[INFO] 2026-11-30 13:37:47,523 [RapidOCR] base.py:23: Using engine_name: onnxruntime[0m
+[0;93m2026-11-30 13:37:47.568603278 [W:onnxruntime:Default, telemetry_1ds.cc:613 operator()] Failed to persist telemetry device ID; using an in-memory identifier[m
+[32m[INFO] 2026-11-30 13:37:47,577 [RapidOCR] base.py:23: Using engine_name: onnxruntime[0m
+[0;93m2026-11-30 13:37:47.592019035 [W:onnxruntime:Default, telemetry_1ds.cc:613 operator()] Failed to persist telemetry device ID; using an in-memory identifier[m
+[32m[INFO] 2026-11-30 13:37:47,592 [RapidOCR] download_file.py:60: File exists and is valid: /travail/.venv/lib/python3.12/site-packages/rapidocr/models/PP-OCRv6_det_small.onnx[0m
+[32m[INFO] 2026-11-30 13:37:47,593 [RapidOCR] main.py:63: Using /travail/.venv/lib/python3.12/site-packages/rapidocr/models/PP-OCRv6_det_small.onnx[0m
+[32m[INFO] 2026-11-30 13:37:47,608 [RapidOCR] download_file.py:60: File exists and is valid: /travail/.venv/lib/python3.12/site-packages/rapidocr/models/PP-OCRv6_det_small.onnx[0m
+[32m[INFO] 2026-11-30 13:37:47,609 [RapidOCR] main.py:63: Using /travail/.venv/lib/python3.12/site-packages/rapidocr/models/PP-OCRv6_det_small.onnx[0m
+[32m[INFO] 2026-11-30 13:37:49,689 [RapidOCR] base.py:23: Using engine_name: onnxruntime[0m
+[32m[INFO] 2026-11-30 13:37:49,691 [RapidOCR] download_file.py:60: File exists and is valid: /travail/.venv/lib/python3.12/site-packages/rapidocr/models/ch_ppocr_mobile_v2.0_cls_mobile.onnx[0m
+[32m[INFO] 2026-11-30 13:37:49,691 [RapidOCR] main.py:63: Using /travail/.venv/lib/python3.12/site-packages/rapidocr/models/ch_ppocr_mobile_v2.0_cls_mobile.onnx[0m
+[32m[INFO] 2026-11-30 13:37:49,846 [RapidOCR] base.py:23: Using engine_name: onnxruntime[0m
+[32m[INFO] 2026-11-30 13:37:49,890 [RapidOCR] download_file.py:60: File exists and is valid: /travail/.venv/lib/python3.12/site-packages/rapidocr/models/PP-OCRv6_rec_small.onnx[0m
+[32m[INFO] 2026-11-30 13:37:49,891 [RapidOCR] main.py:63: Using /travail/.venv/lib/python3.12/site-packages/rapidocr/models/PP-OCRv6_rec_small.onnx[0m
+[32m[INFO] 2026-11-30 13:37:50,922 [RapidOCR] base.py:23: Using engine_name: onnxruntime[0m
+[32m[INFO] 2026-11-30 13:37:50,923 [RapidOCR] download_file.py:60: File exists and is valid: /travail/.venv/lib/python3.12/site-packages/rapidocr/models/ch_ppocr_mobile_v2.0_cls_mobile.onnx[0m
+[32m[INFO] 2026-11-30 13:37:50,938 [RapidOCR] main.py:63: Using /travail/.venv/lib/python3.12/site-packages/rapidocr/models/ch_ppocr_mobile_v2.0_cls_mobile.onnx[0m
+[32m[INFO] 2026-11-30 13:37:50,950 [RapidOCR] base.py:23: Using engine_name: onnxruntime[0m
+[32m[INFO] 2026-11-30 13:37:50,951 [RapidOCR] download_file.py:60: File exists and is valid: /travail/.venv/lib/python3.12/site-packages/rapidocr/models/ch_ppocr_mobile_v2.0_cls_mobile.onnx[0m
+[32m[INFO] 2026-11-30 13:37:50,951 [RapidOCR] main.py:63: Using /travail/.venv/lib/python3.12/site-packages/rapidocr/models/ch_ppocr_mobile_v2.0_cls_mobile.onnx[0m
+[32m[INFO] 2026-11-30 13:37:51,079 [RapidOCR] base.py:23: Using engine_name: onnxruntime[0m
+[32m[INFO] 2026-11-30 13:37:51,092 [RapidOCR] download_file.py:60: File exists and is valid: /travail/.venv/lib/python3.12/site-packages/rapidocr/models/PP-OCRv6_rec_small.onnx[0m
+[32m[INFO] 2026-11-30 13:37:51,093 [RapidOCR] main.py:63: Using /travail/.venv/lib/python3.12/site-packages/rapidocr/models/PP-OCRv6_rec_small.onnx[0m
+[32m[INFO] 2026-11-30 13:37:51,389 [RapidOCR] base.py:23: Using engine_name: onnxruntime[0m
+[32m[INFO] 2026-11-30 13:37:51,471 [RapidOCR] download_file.py:60: File exists and is valid: /travail/.venv/lib/python3.12/site-packages/rapidocr/models/PP-OCRv6_rec_small.onnx[0m
+[32m[INFO] 2026-11-30 13:37:51,471 [RapidOCR] main.py:63: Using /travail/.venv/lib/python3.12/site-packages/rapidocr/models/PP-OCRv6_rec_small.onnx[0m
+[32m[INFO] 2026-11-30 13:37:52,319 [RapidOCR] base.py:23: Using engine_name: onnxruntime[0m
+[32m[INFO] 2026-11-30 13:37:52,322 [RapidOCR] download_file.py:60: File exists and is valid: /travail/.venv/lib/python3.12/site-packages/rapidocr/models/ch_ppocr_mobile_v2.0_cls_mobile.onnx[0m
+[32m[INFO] 2026-11-30 13:37:52,334 [RapidOCR] main.py:63: Using /travail/.venv/lib/python3.12/site-packages/rapidocr/models/ch_ppocr_mobile_v2.0_cls_mobile.onnx[0m
+[32m[INFO] 2026-11-30 13:37:52,847 [RapidOCR] base.py:23: Using engine_name: onnxruntime[0m
+[32m[INFO] 2026-11-30 13:37:52,927 [RapidOCR] download_file.py:60: File exists and is valid: /travail/.venv/lib/python3.12/site-packages/rapidocr/models/PP-OCRv6_rec_small.onnx[0m
+[32m[INFO] 2026-11-30 13:37:52,927 [RapidOCR] main.py:63: Using /travail/.venv/lib/python3.12/site-packages/rapidocr/models/PP-OCRv6_rec_small.onnx[0m

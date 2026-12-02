@@ -1,0 +1,15 @@
+{
+  "numero_serie": "MAB-6073-1",
+  "adresse_automate": "192.168.030.011",
+  "reference_rapport": "ETA-2026-5632",
+  "site": "SEA-01",
+  "constructeur": "MABMOS",
+  "modele": "CORARNIS 600",
+  "technicien": "ROBIN Margot",
+  "date_intervention": "2026-07-10",
+  "date_validation": null,
+  "volume_dose_l": 1.243,
+  "debit_l_h": 6,
+  "pression_bar": 1.8,
+  "statut": "CONFORME"
+}

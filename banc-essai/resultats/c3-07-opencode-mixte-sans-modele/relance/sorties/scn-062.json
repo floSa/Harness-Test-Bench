@@ -1,0 +1,15 @@
+{
+  "numero_serie": "GAL-9280-9",
+  "adresse_automate": "010.018.000.051",
+  "reference_rapport": "CDE-2026-9144",
+  "site": "SRB-01",
+  "constructeur": "GALAMOS",
+  "modele": "DRAIMAR 300",
+  "technicien": "MENARD Élodie",
+  "date_intervention": "2026-07-13",
+  "date_validation": "2026-07-21",
+  "volume_dose_l": 1.488,
+  "debit_l_h": 2100,
+  "pression_bar": 2.22,
+  "statut": "A_REVOIR"
+}

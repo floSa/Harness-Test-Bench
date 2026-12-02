@@ -1,0 +1,15 @@
+{
+  "numero_serie": "FEN-0081-2",
+  "adresse_automate": "192.168.022.085",
+  "reference_rapport": "VER-2026-5657",
+  "site": "BEL-01",
+  "constructeur": "FENGEN",
+  "modele": "CORELQUIN 900",
+  "technicien": "BARBIER Inès",
+  "date_intervention": "2026-02-19",
+  "date_validation": "2026-03-02",
+  "volume_dose_l": 0.003,
+  "debit_l_h": 1200,
+  "pression_bar": 3.8,
+  "statut": "CONFORME"
+}

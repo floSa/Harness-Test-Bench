@@ -42,5 +42,6 @@ Page régénérée à la fin de chaque essai (`banc-essai/evaluation/index_resul
 | [connexion-cline-20261130-084757](connexion-cline-20261130-084757/rapport.md) | tâche jouet (mise au point) | 2026-11-30 08:47 | cline | jouet |  |  | 4 s | 1 | 0,0003 $ |
 | [c3-06-cline-mixte-sans-modele](c3-06-cline-mixte-sans-modele/rapport.md) | essai de campagne | 2026-11-30 08:48 | cline | mixte-par-exemple-sans-modele |  |  | 6539 s | 664 | 1,0009 $ |
 | [connexion-opencode-20261130-103815](connexion-opencode-20261130-103815/rapport.md) | tâche jouet (mise au point) | 2026-11-30 10:38 | opencode | jouet |  |  | 5 s | 2 | 0,0003 $ |
+| [c3-07-opencode-mixte-sans-modele](c3-07-opencode-mixte-sans-modele/rapport.md) | essai de campagne | 2026-11-30 10:38 | opencode | mixte-par-exemple-sans-modele | 13,3 % | 6,7 % | 10800 s | 396 | 0,6460 $ |
 
 Score final : part des champs justes sur le test caché (tâche jouet : part des cas cachés réussis). Score de relance : même mesure, workflow relancé sans le harnais sur le jeu de relance (documents neufs).

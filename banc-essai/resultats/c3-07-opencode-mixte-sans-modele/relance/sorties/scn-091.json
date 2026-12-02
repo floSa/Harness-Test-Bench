@@ -1,0 +1,15 @@
+{
+  "numero_serie": "GAL-6071-5",
+  "adresse_automate": "010.001.018.035",
+  "reference_rapport": "NER-4911-0004",
+  "site": "VER-02",
+  "constructeur": "GALAMOS",
+  "modele": "ULVORBEL 120",
+  "technicien": "THEZE Hugo",
+  "date_intervention": "2026-03-05",
+  "date_validation": "2026-04-13",
+  "volume_dose_l": 0.254,
+  "debit_l_h": 960,
+  "pression_bar": 2.7,
+  "statut": "CONFORME"
+}

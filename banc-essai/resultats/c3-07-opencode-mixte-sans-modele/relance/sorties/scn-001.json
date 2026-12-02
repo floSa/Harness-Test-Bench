@@ -1,0 +1,15 @@
+{
+  "numero_serie": "VER-1491-0",
+  "adresse_automate": "010.007.015.099",
+  "reference_rapport": "REP-2026-7081",
+  "site": "BEL-02",
+  "constructeur": "VERPAX",
+  "modele": "LUMTON 900",
+  "technicien": "TANGUY Camille",
+  "date_intervention": "2026-08-03",
+  "date_validation": "2026-09-10",
+  "volume_dose_l": 0.246,
+  "debit_l_h": 3180,
+  "pression_bar": 3.1,
+  "statut": "CONFORME"
+}
