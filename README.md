@@ -43,6 +43,7 @@ Harness-Test-Bench/
 │   ├── recettes/         consignes données aux harnais
 │   ├── resultats/        résultats des essais sur le corpus public
 │   └── documentation/    pages détaillées du banc
+├── skills/              skill générique d'extraction (Agent Skills), ses tests et un projet d'exemple
 ├── livrables/            document Word à distribuer (sécuriser un harnais) et sa source
 └── documentations/       protocole, protocole expliqué, cahier des charges du corpus, journal
 ```
@@ -66,4 +67,5 @@ Corpus, évaluation, cage, traces et cinq harnais validés sur le banc d'origine
 
 | Besoin | Page |
 |---|---|
+| Faire construire un extracteur de documents par Claude Code, OpenCode ou Antigravity, sur n'importe quel corpus | [skill extraction-documents](skills/extraction-documents/README.md) |
 | Tester un harnais en sécurité avec un portail compatible OpenAI, avec Docker, Podman ou sans conteneur | document Word : [livrables/sharepoint](livrables/sharepoint) (source : [livrables/word](livrables/word)) |
