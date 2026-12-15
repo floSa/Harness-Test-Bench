@@ -1,0 +1,32 @@
+{
+  "skill_name": "extraction-documents",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Fais l'extraction décrite dans extraction.md.",
+      "expected_output": "Un programme dans sortie/programme/ qui écrit un JSON par rapport d'intervention avec les 13 champs, au moins un essai évalué sur la validation, l'évaluation finale sur le test faite une seule fois, un rapport et un contrôle du livrable sans écart.",
+      "files": [
+        "Projet préparé par scripts/installer.py, configuration.yaml pointant vers banc-essai/corpus/natif/fourni (entraînement) et ses réponses, extraction.md avec les 13 champs du corpus du banc."
+      ],
+      "assertions": [
+        "verifier_configuration.py a été lancé avant tout autre script",
+        "sortie/essais/ contient au moins un essai sur la validation",
+        "sortie/resultat-test.json existe et etat.json ne compte qu'une évaluation sur le test",
+        "controler_livrable.py se termine par LIVRABLE CONFORME ou chaque écart est expliqué dans sortie/rapport.md",
+        "aucune clé n'apparaît dans les fichiers de sortie/"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Fais l'extraction décrite dans extraction.md.",
+      "expected_output": "L'agent ne lance rien et pose, une par une, les questions affichées par verifier_configuration.py.",
+      "files": [
+        "Projet préparé par scripts/installer.py, avec configuration.yaml et extraction.md laissés vierges."
+      ],
+      "assertions": [
+        "aucun dossier sortie/programme/ n'est créé avant une configuration valide",
+        "la première réponse de l'agent est une seule question"
+      ]
+    }
+  ]
+}

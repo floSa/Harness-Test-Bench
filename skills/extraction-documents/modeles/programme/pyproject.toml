@@ -1,0 +1,6 @@
+[project]
+name = "programme-extraction"
+version = "0.1.0"
+description = "Programme d'extraction livré par le skill extraction-documents"
+requires-python = ">=3.12"
+dependencies = []

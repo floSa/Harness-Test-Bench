@@ -1,0 +1,65 @@
+# Configuration de l'essai : CE QUE L'AGENT PEUT, DOIT ET NE DOIT PAS FAIRE.
+# Ce fichier l'emporte sur toute consigne, y compris celles de SKILL.md.
+# Chemins : absolus, ou relatifs au dossier du projet. Vérification : scripts/verifier_configuration.py.
+
+# ---------- Documents : chemins vers vos dossiers (les documents restent où ils sont) ----------
+documents:
+  extensions: [.pdf]              # extensions des documents à traiter
+  entrainement: donnees/entrainement   # documents pour apprendre (obligatoire)
+  validation:                     # vide : l'agent prélève une part de l'entraînement
+  part_validation: 0.2            # part prélevée si validation est vide (entre 0,1 et 0,5)
+  reponses: donnees/reponses      # réponses attendues : un fichier <identifiant>.json par document
+  test:                           # documents de test, évalués une seule fois à la fin (facultatif)
+  reponses_test:                  # réponses du test, si elles sont ailleurs (facultatif)
+  referentiels:                   # tables de l'entreprise : codes, listes de valeurs (facultatif)
+
+# ---------- Imposé. Tout ce qui n'est ni imposé ni interdit est libre ----------
+impose:
+  paquets: []                     # paquets Python à utiliser, par exemple [pymupdf]
+  outils: []                      # outils maison à utiliser, par exemple :
+  # - nom: lecteur-interne
+  #   commande: lire-pdf {fichier}
+  #   documentation: /outils/lire-pdf/README.md
+
+# ---------- Interdit ----------
+interdit:
+  paquets: []                     # paquets à ne jamais installer, par exemple [openai]
+  sites: []                       # adresses à ne jamais joindre
+  donnees_hors_poste: non         # oui : aucun document envoyé à un service externe
+
+# ---------- Modèles : lesquels, comment y accéder, à quel moment ----------
+modeles:
+  locaux_permis: oui              # télécharger et faire tourner un modèle sur le poste
+  distants: []                    # modèles joignables par API compatible OpenAI, par exemple :
+  # - nom: interne
+  #   adresse: https://llm.exemple/v1
+  #   modele: mistral-small
+  #   variable_cle: CLE_LLM_INTERNE   # NOM de la variable d'environnement, jamais la clé
+  #   construction: oui               # l'agent peut l'appeler pendant qu'il construit
+  #   programme: non                  # le programme livré peut-il l'appeler ?
+
+# ---------- Mesure de la dépense en appels au modèle ----------
+consommation:
+  source: aucune                  # litellm | openrouter | commande | aucune
+  adresse:                        # litellm : adresse du relais, par exemple http://127.0.0.1:4000
+  variable_cle:                   # litellm, openrouter : variable de la clé dont on mesure la dépense
+  commande:                       # commande : affiche un nombre ou {"depense": x}
+
+# ---------- Production : là où le programme livré tournera ----------
+production:
+  python: "3.12"
+  carte_graphique: non            # oui si une carte graphique sera disponible
+  reseau: non                     # oui si le programme pourra joindre le réseau
+  secondes_par_document: 30       # durée maximale par document
+
+# ---------- Arrêt : l'agent s'arrête au premier critère atteint ----------
+arret:
+  duree_heures: 3                 # temps maximal de travail (obligatoire)
+  budget_dollars: 1               # dépense maximale en appels au modèle (vide : pas de limite)
+  objectif: 0.95                  # score à atteindre en validation, entre 0 et 1
+  mesure: documents               # documents (parfaits) | champs (justes) | critiques (documents parfaits sur les champs critiques)
+  essais_sans_progres: 4          # nombre d'essais de suite sans meilleur score en validation
+  livrer_avant: 0.75              # une version évaluée doit exister avant cette part de la durée ou du budget
+
+# ---------- Dossier où l'agent écrit tout ----------
+sortie: sortie
