@@ -215,6 +215,17 @@ def test_controle_paquet_interdit(projet):
     assert "paquet interdit présent : openai" in r.stdout and "le code semble appeler" not in r.stdout
 
 
+@pytest.mark.parametrize("valeur,signale", [("non", True), ("false", True), ("oui", False)])
+def test_controle_production_sans_reseau(projet, valeur, signale):
+    assert lancer("verifier_configuration.py", projet).returncode == 0
+    prog = installer_programme(projet)
+    (prog / "extraction" / "reseau.py").write_text("import httpx\n")
+    f = projet / "configuration.yaml"
+    f.write_text(f.read_text().replace("production:\n", f"production:\n  reseau: {valeur}\n"))
+    r = lancer("controler_livrable.py", projet)
+    assert ("production sans réseau" in r.stdout) is signale, r.stdout + r.stderr
+
+
 def test_plusieurs_enregistrements(tmp_path):
     champs = [{"nom": "a", "type": "texte"}, {"nom": "b", "type": "nombre", "precision": "0"}]
     pred, rep = tmp_path / "pred", tmp_path / "rep"

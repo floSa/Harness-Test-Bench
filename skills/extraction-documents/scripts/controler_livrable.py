@@ -78,7 +78,7 @@ def main() -> int:
         trouves = sorted({i for i in indices if i and i.lower() in code.lower()})
         constat(not trouves, "aucun appel à un modèle distant dans le code",
                 f"le code semble appeler un modèle alors qu'aucun n'y est permis : {', '.join(trouves)}")
-    if (conf.get("production") or {}).get("reseau") is False:
+    if not commun.oui((conf.get("production") or {}).get("reseau", "oui")):
         trouves = sorted({m for m in ("requests", "httpx", "urllib.request", "aiohttp") if m in code})
         if trouves:
             ecarts.append(f"production sans réseau, mais le code importe : {', '.join(trouves)}")

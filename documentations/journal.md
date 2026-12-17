@@ -350,3 +350,8 @@
 - Vérifié : 20 tests réussis (`uv run --python 3.12 --with pytest --with pyyaml pytest skills/tests`) ; sur le corpus réel, configuration de l'exemple valide (32 documents d'entraînement, 8 de validation), squelette du programme noté 0 % de documents parfaits, réponses attendues notées 100 %, contrôle du livrable qui signale le test non fait et le rapport absent. Aucun essai de harnais lancé avec le skill.
 - Reste : essai par l'utilisateur avec un harnais ; second problème de validation du skill (plusieurs enregistrements par document, autre format d'entrée) ; notes de méthode par format d'entrée dans `references/`.
 - Recette avant transfert (15/12) : 20 tests réussis ; chaîne complète hors du dépôt sur le corpus réel, sans aucun appel au modèle (projet vierge : questions posées ; configuration remplie : valide ; essai en validation ; consommation ; test évalué puis second passage refusé ; contrôle du livrable conforme ; reprise de session). Archive à transférer : `livrables/skill/extraction-documents.zip`, vérifiée par extraction puis installation dans un projet neuf.
+
+## 2026-12-17 — Skill : dépôt privé et correction du contrôle réseau
+
+- Correction : `controler_livrable.py` ne signalait jamais un programme utilisant le réseau quand `production.reseau` valait `non` (valeur lue comme un texte) ; 3 cas de test ajoutés, 23 tests réussis ; archive régénérée. L'archive du 15/12 contient le défaut.
+- Dépôt privé `floSa/extraction-documentaire` : skill, archive, tests, exemple autonome (40 PDF natifs fictifs), consignes et conception.
