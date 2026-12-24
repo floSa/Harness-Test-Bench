@@ -4,7 +4,7 @@ Relais entre les harnais et OpenRouter, propre au banc : LLM-Service et les cont
 
 | Élément | Valeur |
 |---|---|
-| Conteneurs | `harness-litellm` (`ghcr.io/berriai/litellm:v1.106.4`), `harness-litellm-db` (`postgres:17.7-alpine`, exigé par les clés virtuelles) |
+| Conteneurs | `harness-litellm` (`ghcr.io/berriai/litellm:v1.114.2`, v1.106.4 pour les essais publiés), `harness-litellm-db` (`postgres:17.7-alpine`, exigé par les clés virtuelles) |
 | Adresse | `http://127.0.0.1:4100` (API compatible OpenAI, `/v1/chat/completions`) |
 | Modèle exposé | `deepseek-v4.1-flash` -> `openrouter/deepseek/deepseek-v4.1-flash-1017`, fournisseur Pearl Research seul (fp8, sans repli) ; prix déclarés au relais : 0,05 $ par million de jetons envoyés, 0,003 $ lus dans le cache, 0,30 $ produits (relevés le 19/11/2026) |
 | Clés | `OPENROUTER_API_KEY` dans `.env` (racine, hors git), recopiée seule par `demarrer.sh` dans `secrets/fournisseur.env` sous le nom `BANC_OPENROUTER_KEY` (le reste du `.env` n'entre pas dans le conteneur ; les routes de transfert direct de LiteLLM ne trouvent aucune clé de fournisseur) ; clé maître et mot de passe de la base dans `secrets/` (hors git), créés au premier démarrage ; une clé virtuelle par essai (alias = nom de l'essai, plafond de 2 $, modèle `deepseek-v4.1-flash` seulement, routes d'appel au modèle seulement), supprimée dès la sortie du harnais ; limite de 10 $ posée sur la clé OpenRouter |
