@@ -25,6 +25,8 @@ services:
     image: ghcr.io/berriai/litellm:v1.114.2@sha256:bbd6a42197374609fba9da8ca2e4a48d96cae2c60662d94ecd4627fe3481bec3
     container_name: harness-litellm
     command: ["--config", "/app/config.yaml", "--port", "4000"]
+    # L'image ne tourne plus en root : sans cette ligne, elle ne peut pas écrire dans ./journaux.
+    user: "${BANC_UID:-1000}:${BANC_GID:-1000}"
     # Seule la clé du fournisseur entre dans le conteneur, sous un nom propre au banc
     # (secrets/fournisseur.env, écrit par demarrer.sh, avec l'adresse du portail, le mandataire et
     # le certificat éventuels) : les routes de transfert direct de LiteLLM (/openrouter/...,
